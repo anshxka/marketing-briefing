@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Monday, 23 November 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Monday, 23 November 2026 · <b>7 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Generative AI&#x27;s saturation is forcing a market correction, evidenced by Canva introducing an opt-out feature and the &#x27;AI Marketing Paradox&#x27; highlighting decision fatigue among consumers and creators alike.</li><li>Indian D2C and new-age brands are hitting a tough ceiling around the Rs 1,000 crore revenue mark, proving that capturing Gen Z mindshare is no longer enough to sustain aggressive business scaling without deeper operational moats.</li><li>Macroeconomic resilience driven by robust corporate spending and leadership shifts across giants like Diageo and agile startups like Scaler signal a high-stakes environment where traditional execution must balance with rapid technological adaptation.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s current content output to identify where AI-driven volume might be causing consumer fatigue, and test introducing &#x27;human-crafted&#x27; or deliberately simplified messaging to stand out in a noisy feed.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>7</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>2</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>1</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>2</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>2</span></button></nav>
+  <main><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Marketing-Interactive</small><b>Canva</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=256" alt="Canva" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Canva</em></div></div>
+  <div class="body">
+    <h3>Canva introduces a feature to let users switch off AI in their designs</h3>
+    <p>Popular design platform Canva has introduced a new feature that allows users to switch off artificial intelligence features in their designs. The update gives creators who prefer traditional design methods the option to avoid AI-generated tools within the workspace.</p><p>This development comes as platforms increasingly integrate automated and generative AI capabilities into standard creative workflows. By providing a toggle to turn off AI, Canva is addressing user preferences for manual control over their creative outputs.</p><p>As platforms continue to roll out diverse customization options, brands will need to monitor how user adoption of AI tools evolves versus traditional workflows in design software.</p>
+    <div class="why"><b>Why it matters</b>This update highlights the growing consumer pushback against forced automation and the value of giving users control over their creative tools. Brands must respect user preferences by offering flexibility rather than forcing AI adoption across all workflows.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPSnZmUEZpZFJ3bzJjcXVIcGM0RVVkVElEeUMwSFNaaXpfX0xfd2Y1R1g5bDZpSUU2dC1kTTF6VWRtM1ZJQmZiWnl5S0pSbUcwemFSMGE0ME9Oek5wSXhDY1hxX3ZlUWpHcXllNWNYbzlpTzg5Z28tNlJvZG1VLTBQVWlLOWNxYU5helFkblJ4VGRud3pGdDRLSWE1Mi1DWGotQXc?oc=5" target="_blank" rel="noopener">Marketing-Interactive ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>BW Marketing World</small><b>AI in marketing &amp; martech</b></div></div>
+  <div class="body">
+    <h3>The AI Marketing Paradox highlights the challenge of increased content and harder decisions</h3>
+    <p>The integration of artificial intelligence into marketing has introduced a new dynamic known as the AI Marketing Paradox. While AI tools enable brands to generate higher volumes of content with greater speed, they also complicate decision-making processes for marketers.</p><p>With vast amounts of automated material being produced, marketing teams face mounting hurdles in curation, strategic alignment, and measuring genuine impact. The sheer abundance of output requires more sophisticated filtering and governance to maintain brand consistency.</p><p>Organizations must navigate this trade-off between operational efficiency and strategic clarity as AI adoption deepens across the industry.</p>
+    <div class="why"><b>Why it matters</b>Marketers must realize that generating more content does not automatically equate to better results or easier campaigns. The real competitive advantage lies in strategic curation and decision-making rather than sheer output volume.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZHRFWnY4UnBiLUhxWDZJWUFTbWQ2MC1zcHFpQ2c1THVXY3dYcEhQNXhObzFWQ01LNFh0RFlBT01VbDJSMDVLNld2Y1M0NHpxNmJndHQzN2tkYzU0cWJIOWE1cm1xM0ludHRYLVJfSkdMbTFyZE4wbEhBem5WVVNKQmRLZl9uTjdDYUNIazdIR3FMall0OTFreVZKUlZaTEpXT3Bmaw?oc=5" target="_blank" rel="noopener">BW Marketing World ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>ET BrandEquity</small><b>Redseer Strategy Consultants</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136087442,imgsize-36306,width-1200,height=627,overlay-etbrandequity,resizemode-75/business-of-brands/new-age-brands-have-a-significant-advantage-in-their-connection-with-gen-z-redseers-anil-kumar.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>New-Age Brands Struggle to Scale Beyond Rs 1,000 Crore Despite Gen Z Advantage</h3>
+    <p>India continues to be an underserved market, giving new-age brands a strong opportunity to connect with Gen Z and challenge legacy players. According to Redseer Strategy Consultants founder and CEO Anil Kumar, while many disruptive startups in beauty, fashion, and fintech have successfully scaled to revenues between Rs 100 crore and Rs 500 crore, breaking past the Rs 1,000 crore mark remains a major growth paradox.</p><p>The structural challenges halting this transition include limited access to capital and the realization that early growth capabilities are often insufficient for managing a large, sustainable business. Redseer, which has advised traditional and new-age companies for over 17 years, utilizes a &#x27;research-to-recommendation&#x27; model and a marketing intelligence tool called &#x27;Benchmarks&#x27; to help navigate these disruptive sectors where historical data is scarce.</p><p>Moving forward, new-age brands will need to adapt their operational and financial strategies to overcome these barriers. Bridging the gap between entrepreneurial disruption and enterprise-level scaling will determine which startups successfully capture India&#x27;s evolving consumer market.</p>
+    <div class="why"><b>Why it matters</b>New-age brands must evolve their playbooks beyond initial Gen Z appeal and early traction to tackle capital and scaling hurdles. Marketers need to build robust, long-term operational capabilities to transition from niche challengers to mass-scale enterprises.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/business-of-brands/new-age-brands-have-a-significant-advantage-in-their-connection-with-gen-z-redseers-anil-kumar/136087442" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Storyboard18</small><b>Diageo</b></div></div>
+  <div class="body">
+    <h3>Diageo overtakes Pernod Ricard to become India&#x27;s largest alco-bev company</h3>
+    <p>Diageo has officially overtaken Pernod Ricard to claim the position of India&#x27;s largest alcohol-beverage company. The milestone marks a significant shift in the competitive landscape of the Indian beverage market.</p><p>Key details regarding the exact financial metrics or market share percentages of this transition were noted in the industry development, highlighting Diageo&#x27;s growing dominance in the region. This change reflects shifting consumer preferences and strategic execution by the company.</p><p>Looking ahead, Diageo will need to maintain its competitive edge against rivals like Pernod Ricard as the Indian market continues to evolve and expand rapidly.</p>
+    <div class="why"><b>Why it matters</b>This shift highlights the intense competition and changing dynamics within India&#x27;s lucrative alco-bev sector. Marketers must monitor how category leaders adapt their portfolios to shifting consumer tastes and regulatory environments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxQTXBOLWJfV1BJR1Ruc085SlVDWFlrcHd1RUpXRnd6U01SdGF2QUFfaHNVSEFWUUtiVHYtN2tqaV9rWG04bXJLdEg0R0cwbUNkYVI4Q0lZS2QyYmdkNjZEbjVTUkh6SnN1Tmh2VXFTWGhlam1KTzUzOXlUTmlXcDRnNGxqTVoxd2JqRFNicDhqR0xDOU5ycDhnQXktbFRyaE5kdGMzdDhXWC1sMnpPUHhmUnZZNG4td2ZBbTFoQmNR0gHDAUFVX3lxTFB4NmF4VVZyQkVHbF9lbXZJQ2RqYlFmR1VsQ2hNa0x5SlJtbndGT1Bwd2ZPQTB5ZnhuWXp0Z1hTV1hqV0w5cFRiMk05aG9VdHZCcFlYOHh2UkJuYTZ3bXppMEh0bFUyRXZoSnpreDFOQzRLWVctUjE2MHhFSXpnSjVKLVNJRzE3Vmp3WFBHTWN6NWRydW0tTHU2UlQwSThoM0NmNFZsem9oTXdMcmlhWUVWSDRNQ1c3eC1JQjEtZ3FFdkJZTQ?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>cfo.economictimes.indiatimes.com</small><b>JPMorgan Chase</b></div></div>
+  <div class="body">
+    <h3>JPMorgan projects government and corporate spending to sustain global growth in 2027 as inflation eases</h3>
+    <p>According to JPMorgan, government and corporate spending will play a critical role in sustaining global economic growth by the year 2027. This anticipated stabilization is largely driven by easing inflation pressures worldwide.</p><p>The projections suggest a shift in macroeconomic drivers as monetary policies adjust and corporate confidence returns. These factors combined are expected to provide a reliable foundation for broader economic expansion over the coming years.</p><p>As inflation cools, businesses and public sectors will likely look toward long-term strategic investments. Analysts will closely monitor upcoming fiscal policies and corporate capital allocation trends to confirm this trajectory.</p>
+    <div class="why"><b>Why it matters</b>A macroeconomic environment with easing inflation and steady institutional spending signals predictable B2B demand and stable consumer purchasing power. Brand marketers should align their long-term growth and media investment strategies with these stabilizing global economic forecasts.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi9wFBVV95cUxNdVVGS2o1MDAwNUZCbVd0dU95SXpDYVctaVdYYjhRWGdjVDNMdVpsbE1vdWZKSFBheVpWcmRfX3dYWXpzTS1Kek9LVFF3NHpKcFhjOXhPVVl4YldNN2p2NFZQNXZObjZsZVJoVjQ3d3JIcjlvOEFwRTYtZk82MnA3TzFpN2hiNUFoYmgtTm9ZV3AwcXEzc3I2cVpvSFJRa1VxUGdIMXE2c2FoWXJsejhreDhiOFBNcmMycm4zTkxkVG5icE1nOTJLYlZ1cUZmX1lnRDgtTUt0cEJLQll0amZBa292djlkQnRFb3ZOSlJJQUQ5TXc0dndJ0gH8AUFVX3lxTE1QclY0MkVxbXY2OHNtQ0pMVXlEcDJpQkthU21wLTlQekd0UTIzMXpmN0l0WkNFWEhZZTVqVllUMDV0Wnp4WjZwZnI1NGtpbkdrSUVueGEyR3RQaVFIN2ZuQklta1IyQldmcDE0WUxhUWpRdC1mb0xBN1lMNVVlenlfZ0pJd1VRaEJPTFpKaGl1aHJqbkxSRjBsdi0tbF9kRlhzWTBSVlFwT2k0YUdRSmJTWDBjN2hmRXB2TVJJSlhBbEpOcG5xRHFDaFVkRE1aYW9yaW4tQmtneFlRaUQyN3VhNTd3ODdkLUFjZUVOS3ZuZU4zUVdSTDJ4eG5ZLQ?oc=5" target="_blank" rel="noopener">cfo.economictimes.indiatimes.com ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Exchange4Media</small><b>Scaler</b></div></div>
+  <div class="body">
+    <h3>Scaler Appoints New CEO</h3>
+    <p>Edtech platform Scaler has announced a new Chief Executive Officer appointment, marking a significant leadership update for the company.</p><p>The announcement outlines the timeline and insights surrounding the leadership transition as the brand navigates the evolving edtech landscape in India.</p><p>Further details on the strategic direction under the new CEO are expected to unfold as the company scales its operations.</p>
+    <div class="why"><b>Why it matters</b>Leadership changes at major edtech startups signal shifting business priorities and strategic pivots. Marketers should monitor how new executive leadership impacts brand positioning and acquisition budgets.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUF9qVDg0b1EyS2dYM3MzNW8wTERTUElCWjBsVXFpUzgwOTdEVExUcTZobHBJMUJ3b3R5b2xKNDctczZJMEdVRG1qa2x0Q1VnYUFBYVBacnFnU2FFbEc0amNQN1V3cEdBbExxS3ZfOGg4cXcwdE1NcXkxOWR4eENWREltSUw4c2Nw?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>EventFAQs</small><b>Jio Studios</b></div></div>
+  <div class="body">
+    <h3>Prerna Jha Returns to Jio Studios as AVP – Marketing</h3>
+    <p>Prerna Jha has rejoined Jio Studios in the role of Assistant Vice President – Marketing. The move brings back an experienced marketing leader to the studio&#x27;s fold.</p><p>Jio Studios continues to strengthen its core team as it drives marketing initiatives across its entertainment and content slate.</p>
+    <div class="why"><b>Why it matters</b>Talent movements within major entertainment studios indicate upcoming content pushes and strategic marketing expansions. Brands should watch for new campaign rollouts from key players in the media sector.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikAFBVV95cUxOR21GRG5LZ19fVVFISDRCNVJxc2hYOW5LeFgwUzBhLW5NWjZGZ0g2SXdGUUI1VUlpa2h1TmMzTXh0QzFrOWk4dW45V2YxTVpRQ0otbFdSd0RLbFUzX3B4Ujk5WE4xbWRVb0VESGc5ZlVsZ0RRdW00MEJpeXZFZDEtT0Q4LWs0cUNEM3lDTGVNNmI?oc=5" target="_blank" rel="noopener">EventFAQs ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-11-23.html">Today</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a><a href="2026-11-02.html">Mon, 02 Nov</a><a href="2026-11-01.html">Sun, 01 Nov</a><a href="2026-10-31.html">Sat, 31 Oct</a><a href="2026-10-30.html">Fri, 30 Oct</a><a href="2026-10-28.html">Wed, 28 Oct</a><a href="2026-10-27.html">Tue, 27 Oct</a><a href="2026-10-25.html">Sun, 25 Oct</a></div>
+  </section>
+  <footer>Updated 23 Nov 2026, 01:29 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
