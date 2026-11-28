@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Saturday, 28 November 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Saturday, 28 November 2026 · <b>19 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Indian retail is undergoing radical structural shifts driven by quick commerce expansion, AI-led internal restructuring at companies like Swiggy, and volatile weather disrupting traditional supply chains. At the same time, regulatory crackdowns on dark patterns and complex legal precedents around personality rights demand heightened compliance and caution from brand custodians.</li><li>The creator economy and influencer ecosystem are maturing rapidly in India, highlighted by milestone monetization records from creators like Samay Raina, LinkedIn&#x27;s new tools, and major global accounts consolidating at agencies like Omnicom. Meanwhile, executive shuffles at top spenders like Britannia and Jio Ads signal shifting leadership priorities as brands balance rigorous performance marketing demands with long-term brand equity.</li><li>Macroeconomic and geopolitical pressures, from massive automotive tax disputes and cross-border tariff impacts to consumer pushback against premium pricing, are forcing businesses to adapt swiftly. Despite these friction points, robust D2C spending during BFCM sales and rapid AI adoption in customer-facing roles show that nimble brands can still capture high consumer intent.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your current digital user journeys for potential dark patterns to stay ahead of strict CCPA regulations, while simultaneously testing AI-driven conversational agents to optimize both customer service and campaign efficiency.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>19</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>2</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>1</span></button><button class="chip" data-cat="ai_world" style="--c:#A855F7">🤖 AI in India &amp; global <span>1</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>2</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>2</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>2</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>2</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>2</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>2</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>afaqs!</small><b>Coca-Cola</b></div></div>
+  <div class="body">
+    <h3>Coca-Cola Introduces Zero Zero Variant in India via Zepto</h3>
+    <p>Beverage major Coca-Cola has launched its Zero Zero variant in the Indian market. To roll out the new product, the company has partnered with quick-commerce platform Zepto.</p><p>The launch underscores the strategic importance of rapid delivery channels for legacy beverage brands aiming to seed new product variants directly with digital-first consumers.</p>
+    <div class="why"><b>Why it matters</b>Quick-commerce platforms are increasingly serving as essential launch partners for FMCG giants seeking rapid sampling and urban distribution. For marketers, leveraging platforms like Zepto allows for targeted product debuts that capitalize on instant gratification and impulse purchases.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQbmpGNlRQN0tucUNpRm9SdFd6NVpMOXNyUnlKak5ZY29wWFhIWUJQNmR2ZFl3Yk1NTWo5cjE1M1RRblBIQVFza0ZCNl9ZOG8yaEtOX2ZiR3dQN3AzdG9IUU9VdURjRGhzZURwZ0NyOHBOT0Zabk1xUGtqUUN3WnpXMktxbU5wNktLcFduZVVmYzdseVNSZ3IyU3JwcVhTMWZ2?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Campaign India</small><b>Aeroplane Rice</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=aeroplanerice.com&amp;sz=256" alt="Aeroplane Rice" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Aeroplane Rice</em></div></div>
+  <div class="body">
+    <h3>Aeroplane Rice &amp; FMCG Names Rashmika Mandanna as Brand Ambassador</h3>
+    <p>Aeroplane Rice &amp; FMCG has signed actor Rashmika Mandanna as its official brand ambassador. The partnership aims to enhance the company&#x27;s visibility and brand presence across Indian households.</p><p>By bringing Mandanna on board, the packaged food brand seeks to build stronger consumer recall within the competitive staples and packaged rice sector.</p>
+    <div class="why"><b>Why it matters</b>Enlisting pan-India celebrities remains a critical lever for staple and commodity brands looking to differentiate themselves and premiumize their offerings. For FMCG marketers, national ambassadors help bridge regional market divides to drive mass household adoption.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNdVlIOC1fTHhKcnotNFA0TnplcGRDUmNtSzZldTFKOU94cnNrTVlUWUFyQ2JRS2VUUzdIV2RRM3pSb2NUeDhUZUtSSXJEQng1UnBsekJncUVOMUFQNXJIdUtFcmR2azJGVjJkamdvUU9RbGhPVWk2aXNnazlKRk53SnpUNUJNb3E1ODMtczNOUjlobFN5Z1l6eUZnajhFMFI3V0dLU3FodUlIWWplTlF5TVlWbnAwOUlLX3owS0RZdXZKUFc5WEE?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Adgully</small><b>The Glenwalk</b></div></div>
+  <div class="body">
+    <h3>Sanjay Dutt-Backed The Glenwalk Casts Sunny Leone and Tanuj Virwani in New Campaign</h3>
+    <p>Alcobev brand The Glenwalk, which is backed by actor Sanjay Dutt, has rolled out a new marketing campaign. The initiative brings together actors Sunny Leone and Tanuj Virwani to represent the brand.</p><p>The campaign pairs the two actors to build consumer engagement and expand the brand&#x27;s footprint in the premium spirits landscape.</p>
+    <div class="why"><b>Why it matters</b>High-profile celebrity alignments remain a key strategy for emerging alcobev brands navigating stringent promotional environments. Marketers can use notable lifestyle and entertainment figures to quickly generate conversational buzz and carve out a distinct identity in a crowded market.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNczFITXkwVXpuMV9SNzVTcTM3ckFFcDRwTDE4aF83MEpMWGQtWDRvUlFSQWVqWngwSTdlWjR5YVdkUy1lUVkwLWFyT09YaTY3S04yaXJ3UHM5TnFDZGk0V25ETVh4R3ZhX0RaNDE4blhXZFZTMXJnTHE0MnE1bWNhcVY5dEtjUkh2S2c?oc=5" target="_blank" rel="noopener">Adgully ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Net Influencer</small><b>L&#x27;Oréal</b></div></div>
+  <div class="body">
+    <h3>Omnicom Media Secures L’Oréal’s Influencer Marketing Mandate in India</h3>
+    <p>Omnicom Media Group has won the influencer marketing mandate for beauty major L’Oréal in India. Under the new partnership, the agency will oversee influencer-led strategies, campaigns, and partnerships across L’Oréal&#x27;s brand portfolio in the country.</p><p>The appointment points to the growing significance of creator ecosystems in driving beauty and personal care commerce in India. As consumer discovery increasingly shifts toward digital creators, the mandate will focus on scaling L&#x27;Oréal&#x27;s brand presence and advocacy across social platforms.</p>
+    <div class="why"><b>Why it matters</b>As influencer marketing matures into a core performance and brand channel, major advertisers are consolidating creator strategies with large agency networks to drive governance and measurable returns. Marketers must build structured, scalable influencer playbooks rather than relying on fragmented, one-off creator activations.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMimgFBVV95cUxOUC1PcDNjWGVqNGlIX1NjSFNIM3ctRHpaRFdfTm5haDJGYm1ZOGt2UXdvUnhweHBGX2NjR0xkUXJmb08zaTVDbm5reS10YmVxZmxzRWxiNUVRNTJjUUduUHYtdUlOUjlEdF9VM2pucE01Wmh3VlotektMQzZkaXR6X0pLdGsybmhZTzljNlJFRDExbERuTlpJc01R?oc=5" target="_blank" rel="noopener">Net Influencer ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Exchange4Media</small><b>Jio Ads</b></div></div>
+  <div class="body">
+    <h3>Jio Ads Vice President Vignesh Narayanan Steps Down</h3>
+    <p>Vignesh Narayanan, Vice President at Jio Ads, has parted ways with the company. The executive movement marks a senior leadership change within the advertising technology arm of Reliance Jio.</p><p>Jio Ads operates as the proprietary advertising and monetization platform tapping into Reliance Jio&#x27;s extensive digital, telecom, and retail footprint across India. Further information regarding Narayanan’s next move or his replacement has not yet been announced.</p>
+    <div class="why"><b>Why it matters</b>Senior exits at major platform and telco-driven ad networks can lead to adjustments in go-to-market strategies and agency relationship management. Marketers leveraging walled gardens and telco inventory should keep watch on how leadership changes impact product roadmap rollouts and ad offerings.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPei1BLWpjNnZIM2NEdHRCVU1JYkVFcE5uamZKT1J2Z3lWWHJRYlBTWUR5NVd5Q3l1REZ6X0tZSllNVWNqaVltQ0pTbzMtdFp2MVU5YkNFRzV0VW1HdmRCLXNVNkZacDJSSVlBeHZ6THhIMFBpRnJXZW02MHI0Vjc3OHFkTFZjbGFWVElaVy10OU5Ca0huZm4wRXAxN1BodUZ2a09FWmRDSkRvZHdMbHQtTUw3UmdJUGdMdzd3TUhjbnhpUlht?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>MediaBrief</small><b>Netcore</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=netcorecloud.com&amp;sz=256" alt="Netcore" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Netcore</em></div></div>
+  <div class="body">
+    <h3>Netcore launches Zeno AI super agent with outcome-based pricing</h3>
+    <p>Martech firm Netcore has launched Zeno, a new AI super agent designed to assist brands in customer engagement and marketing automation. A key differentiator of this launch is Netcore&#x27;s decision to tie a portion of its fee directly to customer outcomes rather than relying solely on traditional subscription or usage-based pricing models.</p><p>This outcome-linked pricing structure shifts the financial risk more toward the technology vendor and aligns their success with the actual performance metrics delivered to the client brand. It reflects a growing demand in the enterprise software market for accountability and measurable return on investment from AI deployments.</p>
+    <div class="why"><b>Why it matters</b>Marketers should look for martech vendors willing to tie costs to performance outcomes, reducing financial risk on AI investments. This trend signals a shift toward accountability where software providers must prove tangible business impact.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNdDQxOTJ0aGZtcWp6TXFVMnhBN19DZG9SYUxUY2RhZWRfODk0REJMcjF3OWZPSEV3R1AxNEVmTXBlREk1bDlCeHgzWXIxQTFQX0k2UmNFZTRyZ3Y2Yjk1WF9hTDNfNVpteE8tVkY2S1Z2OU9fOXZoR015LVpLaFptVUpLZGJaTU1RdUh2ak9DOVlEbjJuWnhIMm10aVZ0WmZQYkJlSw?oc=5" target="_blank" rel="noopener">MediaBrief ↗</a>
+  </div>
+</article>
+  
+</section><section class="cat" data-cat="ai_world" style="--c:#A855F7">
+  <h2><i>🤖</i>AI in India &amp; global</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>BusinessLine</small><b>Scaler</b></div></div>
+  <div class="body">
+    <h3>Scaler deploys Sarvam AI voice agents for learner counselling</h3>
+    <p>Tech upskilling platform Scaler has integrated generative AI voice agents developed by Sarvam AI to handle its learner counselling processes. The deployment has already scaled significantly, successfully managing over two lakh interactions with prospective and enrolled students.</p><p>The AI voice agents are designed to assist with student queries, streamline communication, and handle large-scale counseling operations efficiently. This implementation highlights the growing adoption of vernacular and localized generative AI technologies by Indian edtech startups to optimize operational workflows.</p><p>Moving forward, Scaler is expected to further refine its AI-driven customer engagement models to handle higher volumes of interactions. Companies across sectors will likely monitor this integration to assess the scalability and effectiveness of Indian-built AI voice solutions in high-touch service industries.</p>
+    <div class="why"><b>Why it matters</b>This move demonstrates how Indian brands can leverage localized generative AI to scale customer service and lead management efficiently. Marketers should explore vernacular AI voice agents to reduce operational friction and improve engagement velocity with diverse consumer segments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxOcU5ERHQ0YjRTMWx0SzFwd19MYnpWa2JtdzlTWDdTdWNrNEdKUXJYdlpwdjJkTllEM3U4S0xMQ2Z3WXN3NUxzWTYtc0VFUDhnb05QN2hRU1ZMVzhFU3RWek5UNEYzMTFiTG1XTmhNNk13MUU1bU5UU0k1cjFNaEFwVTNOYmplZTVrMFgxSXEyYmM3M3dlVEdFZ3FyOE5CZGpSVXpONHhjVDBPMU13S044U2Z5ZzdQZkdHdHR2NnBSSGJINlU1S0pyZWlmTUhjbnIxMmhKNTBTVWZkTU0xSUpJNl9HSGhBRkHSAe4BQVVfeXFMTkJyeDBZXzNtZHFkTERtS3ZSeW5tZGxOM3VTbTdLc19YcnNpY1FjeVZzOTNGcDZKaGRwMkxSOUZTeVZMaFZITXNTemN1T1VWZU51STVrVk1lUHJnVnpEdExuaUFMRzM2RnlfUk9mc19STlNkaFBiVHJHaEdhRHhHcnA2NjgzdkswTDFDXzhjX1UyNUZtRFFiT1VnckM2eERQWjBRUExVWWpBd0M4dVBBZWgyc1MteVFYbjRMLVFJbm9ydXJfMmNDQ21iMDZvT3JwcTBPRml0Qk1LRkVnclk0R2haejJjand0TFJTNW4zUQ?oc=5" target="_blank" rel="noopener">BusinessLine ↗</a>
+  </div>
+</article>
+  
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Cinema Express</small><b>YouTube</b></div></div>
+  <div class="body">
+    <h3>Samay Raina Becomes First Creator to Hit One Million Paid YouTube Channel Members</h3>
+    <p>Indian comedian and digital creator Samay Raina has made platform history by crossing one million paid channel members on YouTube. The milestone sets a new benchmark for creator-led subscription communities in India.</p><p>The achievement highlights the expanding scale of direct-to-creator monetization on YouTube, signaling a shift where audiences are increasingly willing to pay recurring subscription fees for exclusive content, community access, and perks.</p>
+    <div class="why"><b>Why it matters</b>The milestone proves that high-affinity Indian audiences are ready to directly fund digital talent, pointing to deeply committed micro-communities. Marketers evaluating creator partnerships can look beyond raw view counts to identify creators who drive genuine, transaction-ready loyalty.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNT3pQeDRoa0t5Z1JxNnZVX3ZyeU1oODllVnNFZkV1LUY5VGg4WUtyNWhYUHZ4R19MNy1pdExzS3M0NkZNajdVX3hESlBfQXh0Z1dJbHpoeFQ1TkVmTmttREtUZHVOem9XNGxNanZCbUVWY3dWYmlNOFdjY3lzVXhzRWY1Z09zakRXUUZHU3U5Z2k3dVd5amlPcDRJOVdGQjM3SGg4VXVHNlM1RkNfcWFnV3lGdmtJUS1CYk5Xbk4zZE9aeDRGcFHSAdMBQVVfeXFMTUJScEh0NnRiZUt2M0t3clFZTlVLOERzSHE0NWtqYVpwTVpiSS1OWGxueXppdFlpZVJtVC1xTTBPWl9BeWFPMTRJa2ZSTU5SVDlaeV9IMDZGR1VXd05fNlpBZ3I4QjFlbmZwUnM3RXBhaUZmaVVjNlVqbE52azBBV19WcUVxREJ6MDQ3V1BDN0NnT0Z1QmU1c2Y4dW1rbnp4SjZYX05IcnVWampVbHhibW1iX1dSSHZOMmh3ZnhLZlZHRzlnWnYwU1IwNWdyQmIxLW9BVQ?oc=5" target="_blank" rel="noopener">Cinema Express ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Social Samosa</small><b>LinkedIn</b></div></div>
+  <div class="body">
+    <h3>LinkedIn Introduces Dedicated Monetization Tab to Profile Analytics for Creators</h3>
+    <p>LinkedIn has rolled out a dedicated monetization tab within its profile analytics dashboard for creators. The new feature is designed to give digital talent direct visibility into their earnings and commercial performance on the professional network.</p><p>The addition comes as LinkedIn continues to expand its creator-focused tooling, providing users with clearer data on how their professional content and audience engagement translate into revenue streams.</p>
+    <div class="why"><b>Why it matters</b>LinkedIn&#x27;s continued rollout of creator tools signals that professional influencer marketing is maturing into a measurable, formalized channel. Brand marketers working in B2B and corporate brand-building should expect more structured sponsorship and collaboration opportunities as creator analytics improve.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOZ2dNWVNRWi1kMjZYT0dYTjdFUXhpWTdkSkUwc1J0dEFGMHRiX182bl8yMGZxVTZtNWlLWnhhVlBzbmMwd1NxOHgxVEpOYmI0b0xfNkJsWHJzMm1FUlRacHJKQllqcHB1cDg3MnZ5NHFLc0d0bGFHcVlwNjdFbzJ2UjNvTDBpakd1N2xvVWROamN4a05TZ3lvZ2VRN2VaZDFuazdrLdIBpAFBVV95cUxOZ2dNWVNRWi1kMjZYT0dYTjdFUXhpWTdkSkUwc1J0dEFGMHRiX182bl8yMGZxVTZtNWlLWnhhVlBzbmMwd1NxOHgxVEpOYmI0b0xfNkJsWHJzMm1FUlRacHJKQllqcHB1cDg3MnZ5NHFLc0d0bGFHcVlwNjdFbzJ2UjNvTDBpakd1N2xvVWROamN4a05TZ3lvZ2VRN2VaZDFuazdrLQ?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>ET BrandEquity</small><b>GoKwik</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136224158,imgsize-33846,width-1200,height=627,overlay-etbrandequity,resizemode-75/research/d2c-spending-rises-63-during-the-first-12-hours-of-black-friday-to-cyber-monday-sale.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>D2C Spending Surges 63% in First 12 Hours of BFCM Sales</h3>
+    <p>Shoppers buying from Indian direct-to-consumer (D2C) brands spent 63% more during the first 12 hours of this year&#x27;s Black Friday to Cyber Monday (BFCM) sale compared to the same window last year, according to data from commerce enablement platform GoKwik. Around 2.26 lakh shoppers placed 2.38 lakh orders between 11 pm on Thursday and 11 am on Friday, driving a 55% increase in total order volume. Sales across GoKwik&#x27;s network ran 35% higher than a typical Thursday night.</p><p>The initial surge was largely propelled by non-metro consumers, with shoppers from smaller cities contributing 61% of the total spending growth. Shoppers also exhibited a more intentional approach, reflected in an increased average order value and a rise in prepaid transactions. Although fashion remained the dominant category at 42% of total spend, its share declined from 52% recorded during the previous year&#x27;s sale window.</p><p>Consumer demand notably diversified into home, gifting, and lifestyle segments. Cookware and bakeware recorded sales 3.9 times their typical overnight volume, while kitchen and dining doubled its share of total spending to 3.8%. Fragrances accounted for 6.4% of total spend, up from 3.6% last year, alongside strong momentum in winter wear, gift hampers, heels, kurtas, and audio accessories.</p>
+    <div class="why"><b>Why it matters</b>BFCM in India has evolved past western fashion novelty into a broad, high-intent shopping festival driven largely by Tier-2+ consumers. Brands in personal care, kitchenware, and gifting should scale performance spends and incentivize prepaid checkouts to capture early demand during this window.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/research/d2c-spending-rises-63-during-the-first-12-hours-of-black-friday-to-cyber-monday-sale/136224158" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>YourStory.com</small><b>Swiggy</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=swiggy.com&amp;sz=256" alt="Swiggy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Swiggy</em></div></div>
+  <div class="body">
+    <h3>Swiggy&#x27;s Instamart to Lay Off 340 Employees in AI Restructuring</h3>
+    <p>Swiggy is laying off 340 employees at its quick-commerce division, Instamart, amid an artificial intelligence-led restructuring exercise.</p>
+    <div class="why"><b>Why it matters</b>Quick commerce platforms are turning toward AI-driven automation to reduce operating overheads and streamline back-end operations. Brand partners may increasingly interact with algorithm-led cataloging, vendor management, and support systems as these platforms automate core functions.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPZXBfczNXMk1MZDhNNURGUzFOazJ0c1FzNWtnd0dnQXFrRWJRMVpZcFNJaG80bkdPcGJqZzBkMElfUnFpdmJSQ2tleGZxZFh2VEhwZW4yVEEwdHU2R0NIeGNEaTBnbU1RNXpxdngwN2VwXzJIY25mNUtZNGY3ZXNwTFR6TWVzWFJnYTB5QmQ5RkdOWHRNUXpHUm9YVzQyOE0?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>ET BrandEquity</small><b>Consumer behaviour &amp; trends</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136207935,imgsize-407748,width-1200,height=627,overlay-etbrandequity,resizemode-75/business-of-brands/the-climate-confused-winter-when-seasons-no-longer-behave-like-seasons.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Unpredictable Winter Weather and Climate Shifts Disrupt Retail and Supply Chains in India</h3>
+    <p>Unpredictable winter weather patterns and inconsistent temperatures are severely challenging retailers, supply chains, and procurement strategies across India. Traditional seasonal forecasting is losing its reliability as sudden climate shifts create erratic consumer demand for winter apparel and goods. Retailers now face the complex task of managing inventory without the steady predictability of historical calendar trends.</p><p>The commercial impact is further compounded by extreme regional weather variations. While northern India deals with falling night temperatures, dense fog, and severe air quality issues, southern states like Kerala and Tamil Nadu experience heavy rainfall and thunderstorms. For instance, Delhi&#x27;s average AQI stood at 228 with very poor air quality ratings, while transport networks faced fog-related warnings. This fragmented climate reality means businesses must navigate multiple distinct weather conditions simultaneously.</p><p>Looking ahead, commerce can no longer rely on fixed seasonal assumptions. Retailers and brands must adopt weather-responsive inventory planning and integrate climate intelligence into their commercial decision-making to handle ongoing supply chain disruptions.</p>
+    <div class="why"><b>Why it matters</b>Brands must move away from rigid, calendar-driven campaign planning and adopt agile, real-time demand forecasting. Incorporating climate intelligence into supply chains ensures inventory is responsive to localized, unpredictable weather patterns.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/business-of-brands/the-climate-confused-winter-when-seasons-no-longer-behave-like-seasons/136207935" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Reuters</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>China&#x27;s Premium Puffer Jacket Push Meets Consumer Resistance</h3>
+    <p>Brands pushing for premium-priced puffer jackets in the Chinese market are encountering notable consumer resistance amid shifting economic sentiments. Shoppers are becoming increasingly cautious with discretionary spending, pushing back against high-cost winter wear.</p><p>As consumers prioritize value over luxury branding, retailers in the sector face mounting pressure to rethink their pricing strategies and product positioning.</p>
+    <div class="why"><b>Why it matters</b>Marketers must recognize when macroeconomic pressures cause consumers to pull back from premium pricing. Brands need to balance high-end offerings with value-driven messaging to maintain consumer interest during periods of economic caution.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxOTlExbWltNnJEdUNzdzVrMGN1M29qbkc5d3l4MnVFd01fOXBiZFAwS2dVRHB1NmdHb3FLLWVwOV9BUEpwWndDc2lwdGt5T05HdDYwVC1pRllMMk93cGRyM3ZMSUxHM2owcUFRRjZmVzhVdWp3NEJmbFNoQndxNWhJQmdVYk03SkwtN29vT2dMekY5SjBVNlZibWFtVkkyUHBqdXBNd09WQnJiQnRBQTVLQWNRR1FNUUNvdUd4UQ?oc=5" target="_blank" rel="noopener">Reuters ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Storyboard18</small><b>Volkswagen</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=volkswagen.com&amp;sz=256" alt="Volkswagen" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Volkswagen</em></div></div>
+  <div class="body">
+    <h3>Volkswagen drags Mercedes, BMW, and Kia into a ₹10,000-crore tax dispute</h3>
+    <p>Volkswagen has involved fellow major automotive players Mercedes-Benz, BMW, and Kia in a massive ₹10,000-crore tax dispute. The situation highlights mounting regulatory and financial friction within the Indian automotive sector regarding tax compliances and liabilities.</p><p>Key stakeholders are now entangled in this high-stakes financial disagreement, which centers on substantial tax claims amounting to ₹10,000 crores. Such massive fiscal disputes underscore the complex regulatory hurdles that multinational car manufacturers face while operating and scaling their businesses within the market.</p><p>As the legal and corporate proceedings unfold, the involved automakers will need to navigate these severe financial claims carefully. The resolution of this dispute could set a significant precedent for how tax authorities assess and handle large-scale corporate operations in the future.</p>
+    <div class="why"><b>Why it matters</b>This massive dispute highlights the critical need for brands to maintain rigorous compliance and proactive risk management in complex regulatory environments. Automotive marketers and leadership must closely monitor legal precedents that could impact operational costs and pricing strategies.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPRGxheFg2LXNaMFdpcDV0VDlkZ3Z1cWxTa0FBQXJUMXFmQndJVGhqVENJNjBVYlNnU283andIVVFLYmdrS0xmV3p5b2NUanVNTmNhN2l4ZlNQd0ZneGhFblcxRlczQmxZamR4OVBhR2N3TXJ5cjIwbVpNaDdXRVdqYjZ2eDNjRFc3UVdsSjFSYzZBQnJZU2VnaUZnMjZrcmZpenRvdEtMZUp3R2g1MmFteVlCOFlraU1ocUs0RjhvczNjcUhNZ2hpSmxCS1rSAdIBQVVfeXFMTzAwT0RIMFRWT3pTLW9GaEduVnYzWndrQks5andCTnJlME9mRFBSQWxCUDRVbEFoWDhBdzhxSTdkVk9odjRBbU5OQ3IxTmR0dl9qLXloal9xb3NKT3JKRmNzbTFJNmhDWWU2VS1pSnNUQ25UV3NEZEZsZjR2bVhQREkxRm93M0xKVzAtY1pCMEJ1Um1ZVXNJQkN5eS1HdklLM1F2Skd6eWJ3cnpnLWJMeUNDUExqTEdKYnFtQnRwTE5kamZZQzlYVFhhTnRqWVYtaXpn?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>CBC</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>Niagara family business shifts production to the U.S. due to $500K weekly Trump tariffs</h3>
+    <p>A family-owned business in Niagara has stated that incoming tariffs under Donald Trump are costing them $500,000 weekly, forcing the company to shift its production operations directly into the United States. The heavy financial burden of these tariffs made maintaining the previous cross-border manufacturing model economically unviable.</p><p>The drastic shift highlights the immediate, tangible pressures that shifting trade policies and protectionist economic measures place on mid-sized manufacturing businesses. Companies heavily reliant on cross-border supply chains are being forced to rethink their geographical footprints to protect their bottom lines.</p><p>Looking ahead, this business must complete its relocation process to mitigate the weekly losses caused by the trade barriers. Other businesses facing similar geopolitical shifts may similarly be forced to restructure their manufacturing and supply strategies to survive.</p>
+    <div class="why"><b>Why it matters</b>Rapidly shifting geopolitical and trade policies can instantly disrupt traditional supply chains and force drastic operational pivots. Brand and business leaders must build resilient supply models that can withstand sudden tariff implementations and trade friction.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcnk4dVpxT3Raa003UEVUUV9WMGJvY3FPNEY2U2xKd0ZDbWVrN01lQWtRRnQtV0h1ZzFnZWZWdXE0WEFyenJrWkw5RU1waWRYWFhDcWY2MElaTGM0Z0xrMWc2UWZMSzlMYlVOVjNvRVpDU3dtc3B0dzRJYW9UTGtNYlc5djdVR0Mx?oc=5" target="_blank" rel="noopener">CBC ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Storyboard18</small><b>Regulation &amp; policy</b></div></div>
+  <div class="body">
+    <h3>Delhi High Court Clarifies Legal Boundaries of Privacy, Publicity, and Personality Rights</h3>
+    <p>The Delhi High Court has established a distinct legal differentiation between privacy rights, publicity rights, and personality rights in a recent legal development reported by Storyboard18. The ruling addresses how public figures and celebrities can legally protect their names, images, and likenesses from unauthorized commercial exploitation.</p><p>This judicial clarification provides a structured framework for addressing intellectual property and celebrity rights within the Indian legal system. It separates personal privacy concerns from the commercial value attached to a famous personality&#x27;s public persona.</p><p>As this legal landscape matures, brands and advertisers will need to navigate these defined boundaries carefully when utilizing recognizable figures, voices, or likenesses in promotional campaigns to avoid potential litigation.</p>
+    <div class="why"><b>Why it matters</b>Marketers must understand that securing proper legal clearances for celebrity endorsements and likeness usage is now more critical than ever. This ruling reinforces that commercial exploitation of a persona is distinct from privacy, setting clear rules for brand campaigns.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMzJ4X2VzeHZGM05jWWY3bzZadUNPdTk1andFQkpFcmlDZ2pWYTl6SDJoMDJZZDBMWDN5emNGSzlpRDM1bG9WSUx3emRmcVByMXBBZlFPOWVwaEExc0llMHFvTm9rdnphbGNZTkFOa0Q4M2R5ZWgzYkxGT1EtWVJlMDlfR1ZwZUhDVmx5OEowNDlPa3Rmd2p2S2ExOEJZeFRuREx5Skl0SzJhcFRfQXdYUDV4d0tMb01lb0U0SVdVaU8yZkxmUi03Tlc1Rkh0cm0zNDQ4WUdYOV84T1XSAdsBQVVfeXFMTzMyeF9lc3h2RjNOY1lmN282WnVDT3U5NWp3RUJKRXJpQ2dqVmE5ekgyaDAyWWQwTFgzeXpjRks5aUQzNWxvVklMd3pkZnFQcjFwQWZRTzllcGhBMXNJZTBxb05va3Z6YWxjWU5BTmtEODNkeWVoM2JMRk9RLVlSZTA5X0dWcGVIQ1ZseThKMDQ5T2t0ZndqdkthMThCWXhUbkRMeUpJdEsyYXBUX0F3WFA1eHdLTG9NZW9FNElXVWlPMmZMZlItN05XNUZIdHJtMzQ0OFlHWDlfOE9V?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>DD News</small><b>SpiceJet</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=spicejet.com&amp;sz=256" alt="SpiceJet" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>SpiceJet</em></div></div>
+  <div class="body">
+    <h3>CCPA Fines SpiceJet ₹1 Lakh for Using Dark Patterns on Flight Booking Platform</h3>
+    <p>The Central Consumer Protection Authority (CCPA) has imposed a penalty of ₹1 lakh on airline carrier SpiceJet for utilizing deceptive user interface designs, commonly known as &#x27;dark patterns&#x27;, on its flight booking platform.</p><p>Regulatory scrutiny on consumer-facing digital platforms has intensified as authorities crack down on deceptive interface designs that manipulate user choices during online transactions. The CCPA&#x27;s action highlights the regulatory zero-tolerance policy toward practices that mislead customers into buying additional services or insurance during the checkout process.</p><p>Digital platforms and booking engines will likely face stricter audits of their user experience flows to ensure transparency and compliance with consumer protection laws moving forward.</p>
+    <div class="why"><b>Why it matters</b>Performance marketers and UX designers must audit their digital checkout funnels to eliminate manipulative design patterns. Regulatory bodies are actively penalizing deceptive practices that compromise transparent consumer choice.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPeHJCUmRETnZNbHpyMzBXNU8tOWtZX0dtY2hoTWxWeE9WVDQxMlZobmk3c091WGNsMmd3X1ZqXzV0Z1JubEZaQW1hMkN6LUkySHJUdUVVX1FkUnRJRFk0Wl9ULXBtbVgxVVNPVXl0R0d5b1J2Zkx5VFc4eG9DODFYc29tOEVTa1JlZ19TTUxWS1N0cHgyRWx2XzlPWnZlR0xwWE1EbnlLYm5IV0lxQTIwd3lB?oc=5" target="_blank" rel="noopener">DD News ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>ET BrandEquity</small><b>Britannia Industries</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136215681,imgsize-40536,width-1200,height=627,overlay-etbrandequity,resizemode-75/the-people-report/puneet-das-resigns-as-chief-marketing-officer-of-britannia-industries.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Puneet Das resigns as Chief Marketing Officer of Britannia Industries</h3>
+    <p>Puneet Das, the chief marketing officer of Britannia Industries, has submitted his resignation to pursue an external opportunity. According to a regulatory filing submitted to the BSE and NSE on November 27, Das will officially leave his position at the close of business hours on December 9, 2026.</p><p>Das originally joined Britannia Industries in February 2026, bringing an extensive FMCG background spanning several major corporations. Prior to Britannia, he spent over six years at Tata Consumer Products, serving most recently as president for packaged beverages in India and South Asia, and earlier as senior vice president for marketing in beverages. His extensive career also features senior commercial and marketing leadership roles at Marico, PepsiCo, and GSK Consumer Healthcare, where he managed prominent brands such as 7Up, Boost, Horlicks, Tata Tea, and Tetley. Additionally, he served as the chairperson of the ASSOCHAM India Council on Branding &amp; Marketing from 2023 to 2025.</p><p>Britannia has not yet announced a successor to take over the chief marketing officer role following Das&#x27;s departure in December. The company will need to transition its marketing leadership amidst its ongoing strategic initiatives in the competitive Indian fast-moving consumer goods market.</p>
+    <div class="why"><b>Why it matters</b>High-profile executive movements in legacy FMCG giants often signal shifts in marketing strategy and campaign execution. Marketers should monitor Britannia&#x27;s upcoming leadership appointments to anticipate changes in the brand&#x27;s positioning and media investments.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/the-people-report/puneet-das-resigns-as-chief-marketing-officer-of-britannia-industries/136215681" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Exchange4Media</small><b>Indian Society of Advertisers</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=isaglobal.org&amp;sz=256" alt="Indian Society of Advertisers" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Indian Society of Advertisers</em></div></div>
+  <div class="body">
+    <h3>Brands must not go short-term in a performance era: ISA&#x27;s Sunil Kataria</h3>
+    <p>Sunil Kataria of the Indian Society of Advertisers (ISA) has emphasized that brands must avoid becoming overly focused on short-term metrics during the current performance marketing era. Speaking on industry dynamics, Kataria highlighted the risks associated with sacrificing long-term brand building for immediate performance gains.</p><p>The warning comes as digital and performance-driven marketing command a larger share of budgets in India, often prioritizing immediate conversions over sustained brand equity. Kataria&#x27;s perspective calls for a balanced approach that safeguards brand health while leveraging performance tools.</p>
+    <div class="why"><b>Why it matters</b>Performance and brand marketers must balance immediate conversion tactics with long-term brand equity to ensure sustainable growth. Neglecting upper-funnel brand building in favor of pure performance metrics can erode pricing power and customer loyalty over time.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNZW9VX3N0clE2dC1LVm9xc1N0djc4d3NPMW5xMFlRWDZyM1p5X0l3ZV9XekFjR0NPS2g0b2hvZUNLU1UwUFd2RDc0RWNULW9RaFFMRnlkWlltSW9ra2NPaUMydlNGLWhrM2h2U3lBVGZ0WHN3alpxUC11a2o4dnN5MGtCNVlFVnY2cFBtVEVJeUxjcWVLZ05Tb3BNRktZbW1xZGhKendLQV9fME5aMXIxaEExUGluMjJuR2xYYld5dGQxczNvX2c?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-11-28.html">Today</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a><a href="2026-11-02.html">Mon, 02 Nov</a><a href="2026-11-01.html">Sun, 01 Nov</a><a href="2026-10-31.html">Sat, 31 Oct</a><a href="2026-10-30.html">Fri, 30 Oct</a><a href="2026-10-28.html">Wed, 28 Oct</a></div>
+  </section>
+  <footer>Updated 28 Nov 2026, 01:45 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
