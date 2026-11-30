@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Monday, 30 November 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Monday, 30 November 2026 · <b>19 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Indian brands are aggressively modernizing their go-to-market playbooks, blending heritage-inspired product lines with experiential events and targeted digital campaigns.</li><li>The convergence of advanced ad-tech, such as Amazon&#x27;s AI solutions, and homegrown foundation models like IndiaAI&#x27;s EKA-1 and Dhīr signals a massive leap toward localized, high-ROAS digital scaling.</li><li>Meanwhile, executive shuffles at media giants and conglomerates highlight a heightened corporate focus on data-driven retail media solutions and sports marketing impact.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Test an AI-powered ad generator for your Meta campaigns this week to scale creative variations, while simultaneously auditing your programmatic setup to leverage machine learning tools like Amazon DSP for improved ROAS.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>19</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="ai_world" style="--c:#A855F7">🤖 AI in India &amp; global <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>3</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>1</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>ET BrandEquity</small><b>BMW Group India</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136275786,imgsize-81879,width-1200,height=627,overlay-etbrandequity,resizemode-75/marketing/bmw-group-india-prioritises-impact-over-scale-in-marketing.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>BMW Group India shifts marketing strategy to focus on impact, experiential events, and digital engagement</h3>
+    <p>BMW Group India is shifting its marketing approach by prioritizing four to five high-impact initiatives annually instead of spreading investments across a larger volume of campaigns. According to Hardeep Singh Brar, president and CEO, BMW Group India, the strategy aims to build sustained brand recall through experiential engagements, lifestyle collaborations, and community-led initiatives.</p><p>The automaker is maintaining flat year-on-year marketing budgets while shifting its media mix toward experiential events and digital channels, reducing the presence of traditional print and television. Specific activities include women&#x27;s car drives, Independence Day drives, pickleball engagements, and the BMW Excellence Club. Meanwhile, its MINI brand is targeting youthful energy through lifestyle associations, the launch of the all-electric MINI Cooper SE and MINI Paul Smith Edition, and the appointment of actor Kareena Kapoor Khan as brand ambassador.</p><p>The strategic shift is driven by evolving luxury consumer expectations who increasingly seek personalized experiences and engagement beyond the physical product itself. The company will continue to focus on community-building initiatives like Mod My MINI to bring vehicle owners together.</p>
+    <div class="why"><b>Why it matters</b>Luxury brands must recognize that modern consumers value personalized, experiential engagements over broad traditional advertising. Focusing resources on fewer, high-impact community touchpoints can yield stronger and more sustained brand loyalty.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/marketing/bmw-group-india-prioritises-impact-over-scale-in-marketing/136275786" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Campaign India</small><b>V-Guard</b></div></div>
+  <div class="body">
+    <h3>V-Guard launches Cool Wires campaign across three states</h3>
+    <p>V-Guard has launched its new &quot;Cool Wires&quot; campaign spanning across three states, aiming to connect with regional consumers through targeted advertising and promotional efforts.</p><p>Additional details regarding the specific messaging, media channels, and strategic goals of the campaign were not provided in the announcement.</p>
+    <div class="why"><b>Why it matters</b>Regional campaigns allow brands to tailor their messaging to specific geographic markets and cultural nuances. Marketers should leverage localized outreach to drive higher relevance and engagement in key growth territories.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPMzYwendvVjVIdm9nSVVnWW1iYkRzMFBoYVNFaTZpMUhON21Ed2Y0dkFvOVZaaHE4Z1ZSWjlCeVlzTzZvbWJPM2NFckVZWDdZanV3aEFCVVQ1cmdudGV0N21UQ1IxSDFmNUpoeWVkbVZlbFcwQUphbVBQTmVPY2pwVHVwcmEzX0pXWEJnd2ZZVTlqRWVzU3NDX1R2T2d3ZnRtUVB5WmROTFRDVUQ2Uk9HN3d0THdWMVFEenM4Wg?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Adgully</small><b>Parachute Advansed</b></div></div>
+  <div class="body">
+    <h3>Parachute Advansed introduces new haircare range inspired by South Indian traditions</h3>
+    <p>Parachute Advansed has expanded its product portfolio with the launch of a new haircare range specifically designed to tap into traditional haircare routines and rituals from South India.</p><p>The new product line aims to leverage regional consumer preferences and heritage ingredients to strengthen the brand&#x27;s connection with local markets.</p>
+    <div class="why"><b>Why it matters</b>Tapping into regional heritage and traditional practices allows national brands to build deeper authenticity and trust with local consumers. Brands should customize product offerings to resonate with specific cultural beauty rituals.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQUnpKS0VOWlA3ZC1UZXhQb2VlbjdVT1lVYkZveHVxODk3X1ozdDZabFdRbkdkcndCRkRHWGM5UVRsSTNfWk81akhKV2ZseWRvQWprSk1DY1F1bklkc05ybDBySGdNc1VVZ3V3ekJXdVU2YmxfeEJfMUNRaW9yX1YtWlBzdHR0QmVZRmVGRjR0R3Nydk9EdUd6VXRYMEV2ZVFiVkI1TE9QeXVpUQ?oc=5" target="_blank" rel="noopener">Adgully ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Social Samosa</small><b>JioStar</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=jiostar.com&amp;sz=256" alt="JioStar" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>JioStar</em></div></div>
+  <div class="body">
+    <h3>JioStar appoints Google&#x27;s Srikant Nayak to lead sports marketing</h3>
+    <p>JioStar has appointed former Google executive Srikant Nayak to lead its sports marketing division. In his new role, Nayak will head the sports marketing vertical for the company.</p><p>Nayak brings his experience from Google to the newly formed entity, which handles major sports broadcast and digital portfolios in the Indian market. His leadership is expected to shape the promotional and commercial strategies for JioStar&#x27;s upcoming sports broadcasts.</p><p>As JioStar consolidates its market position following its massive merger and sports rights acquisitions, the team will look to leverage strategic marketing to drive viewer engagement and monetization across platforms.</p>
+    <div class="why"><b>Why it matters</b>This high-profile leadership transition highlights the increasing convergence of tech talent and sports media platforms in India. Marketers should monitor how tech-driven marketing strategies will shape sports viewership and brand partnerships on digital platforms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbVVUT1VqaXRMZ21NQWhYOGpnWWNNUDk4MDNjWGhzaXBkWkU5OXRpdFRvaFctaWI1RjV1a25wT3N4NWhCS0NwS0EtbmU3Zi1lbFZBZjZlT0Y5dHZ1cWdKbmkxY183VFRBQXlsVWZkT1NfblBEOEs4RG85eXkxTEhFRlFTb3lKV0JtN3JjdUlZMFZKeWFfbTRTeTNfaWlOdUtaSTFRaDk0ZFfSAagBQVVfeXFMUG1VVE9Vaml0TGdtTUFoWDhqZ1ljTVA5ODAzY1hoc2lwZFpFOTl0aXRUb2hXLWliNUY1dWtucE9zeDVoQktDcEtBLW5lN2YtZWxWQWY2ZU9GOXR2dXFnSm5pMWNfN1RUQUF5bFVmZE9TX25QRDhLOERvOXl5MUxIRUZRU295SldCbTdyY3VJWTBWSnlhX200U3kzX2lpTnVLWkkxUWg5NGRX?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Social Samosa</small><b>DLF</b></div></div>
+  <div class="body">
+    <h3>Rahul Tyagi joins DLF Group as Media Solutions and Marketing Head for Retail and Office</h3>
+    <p>DLF Group has announced the appointment of Rahul Tyagi as the Media Solutions and Marketing Head for its Retail and Office divisions. Tyagi steps into the role to oversee marketing strategies and media solutions for the real estate giant&#x27;s commercial and retail portfolios.</p><p>In his new position, Tyagi will manage the marketing initiatives aimed at driving consumer footfall for DLF&#x27;s retail spaces and occupancy for its office properties. The move aligns with the company&#x27;s focus on strengthening its brand positioning in the competitive real estate and retail landscape.</p><p>Looking ahead, Tyagi&#x27;s leadership will likely focus on integrated media solutions and targeted campaigns to enhance the commercial appeal of DLF&#x27;s properties. The company continues to invest in strategic marketing to attract premium retail brands and corporate tenants.</p>
+    <div class="why"><b>Why it matters</b>Real estate marketing is increasingly relying on sophisticated media solutions and omnichannel strategies to capture high-value consumers and corporate tenants. Marketers in retail and real estate should watch how integrated campaigns drive physical footfalls and commercial leasing.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWDlNUTNJUGwySmJYZTdsbHJlY2Etd1VGLUltLVpkWVhuV2lQcjZaaGRYUDBYeDRrX0ZMekEyV3U4SC1rbWduUHU5VzVxRnZBX1Ixak9oYWJTdW9YZE5xYnd0WlhvREtrQVRTTi1GbXRFTFo3eUl5dWo3MnMxQlJYQ3dTeWhaOXQzT3VfMlZJVFhIelEtQ2NTWkt6RFltUzU5SFZCM1FOTWk4Q1FHazRjd2ozaTh4RjI2UFc4S3RKRDZ4M1nSAcMBQVVfeXFMTVg5TVEzSVBsMkpiWGU3bGxyZWNhLXdVRi1JbS1aZFlYbldpUHI2WmhkWFAwWHg0a19GTHpBMld1OEgta21nblB1OVc1cUZ2QV9SMWpPaGFiU3VvWGROcWJ3dFpYb0RLa0FUU04tRm10RUxaN3lJeXVqNzJzMUJSWEN3U3loWjl0M091XzJWSVRYSHpRLUNjU1pLekRZbVM1OUhWQjNRTk1pOENRR2s0Y3dqM2k4eEYyNlBXOEt0SkQ2eDNZ?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>BMI</small><b>Omnicom</b></div></div>
+  <div class="body">
+    <h3>Hema Malik exits Omnicom Media India after a 31-year tenure with the agency</h3>
+    <p>Hema Malik has officially exited Omnicom Media India, marking the end of a remarkable 31-year stint with the same agency network. Her departure signifies a major leadership transition within the media agency ecosystem in India.</p><p>During her extensive tenure, Malik played a foundational role in building and scaling the agency&#x27;s operations and client relationships. Her long-standing career reflects the evolution of the Indian media planning and buying landscape over the past three decades.</p><p>As Malik moves on, the industry will be watching closely to see who steps into her shoes and how Omnicom Media India restructures its leadership team to navigate the modern digital-first advertising environment.</p>
+    <div class="why"><b>Why it matters</b>The departure of a veteran leader after three decades at a single agency signals the ongoing generational shift in top management across India&#x27;s advertising networks. Brands and agency partners should anticipate structural and strategic shifts as new leadership takes the reins.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxQdnR4UEFTZ084NTV5cmpoTkdqM0VsdERsYURmUTFaRjJYcktWdHhXNi1neUkzVWFzMVIwQlhjZS1UNWlrUHMzY01zMkRXanY3aGNaREdscmJWWXNEelBuODdYSXprX1JkM2JoUjFoYWw0cXVobG5QYmkwNjViVGZUZFY1Skp3NmtsUFIycDlLMEdaVHJZTk1HazJmaWxVc1VWYkZYVmpHMHUyX1hQbjhiaDJDc9IBswFBVV95cUxQdnR4UEFTZ084NTV5cmpoTkdqM0VsdERsYURmUTFaRjJYcktWdHhXNi1neUkzVWFzMVIwQlhjZS1UNWlrUHMzY01zMkRXanY3aGNaREdscmJWWXNEelBuODdYSXprX1JkM2JoUjFoYWw0cXVobG5QYmkwNjViVGZUZFY1Skp3NmtsUFIycDlLMEdaVHJZTk1HazJmaWxVc1VWYkZYVmpHMHUyX1hQbjhiaDJDcw?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Adgully</small><b>Bosch</b></div></div>
+  <div class="body">
+    <h3>Bosch achieves 72% higher ROAS with Amazon DSP&#x27;s AI-powered advertising solutions</h3>
+    <p>Bosch has successfully leveraged Amazon DSP&#x27;s AI-powered advertising solutions to drive significant performance improvements for its campaigns. By integrating advanced machine learning and automation capabilities offered by the platform, the brand managed to optimize its media delivery and audience targeting effectively.</p><p>As a result of this AI-driven approach, Bosch recorded a 72% higher Return on Ad Spend (ROAS). This metric highlights the growing efficiency and precision that modern programmatic and AI advertising tools bring to large-scale brand campaigns.</p>
+    <div class="why"><b>Why it matters</b>This demonstrates how brands can leverage AI-driven programmatic tools to drastically improve efficiency and ad spend returns. Marketers should explore platform-native AI solutions to optimize audience targeting and maximize campaign performance.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNQXRjcE9ULV9nWEZHeE5mNmwzLTB2MG1JeXJxcXB0czNkZ1paeXBiNkxZaFJVQlYxTEgtajczUWpzUWZmd1FvRE9IRmtrc09rNEpfc1JVR05yVUdCS3RCeTBnQ3EwSzRuMFFDRkJsUXZ0NmFCeS1Ib3Q0UnRfMXBzYmlreGNjTXBDV24xbjhvaG5IVi1QS01vN2NzWE5iYXJyTk5LUTJJUkVTNXhzZmtla2tLWVU?oc=5" target="_blank" rel="noopener">Adgully ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Storyboard18</small><b>Cars24</b></div></div>
+  <div class="body">
+    <h3>Cars24 expands AI footprint across vehicle sales, financing and enterprise technology</h3>
+    <p>Used car platform Cars24 has announced a significant expansion of its artificial intelligence footprint across key operational pillars. The integration spans multiple segments of its business, including vehicle sales, consumer financing, and enterprise technology infrastructure.</p><p>The strategic push aims to streamline operations, enhance user experience, and bring greater automation to internal and external processes. By embedding AI deeper into its ecosystem, Cars24 is positioning itself as a technology-first player in the pre-owned automotive market.</p>
+    <div class="why"><b>Why it matters</b>Integrating AI across core verticals like sales, financing, and enterprise tech helps scale operations and improves customer experience. Brands operating in complex marketplaces should look at end-to-end AI adoption to drive efficiency.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxNVVE3MVhScmUtUTJfMUhhcnhlZ21WTHdlSnVOTlJqUzJPZFZ6X3dUY0dBMFdsVHBreXVtVzc3OUlBSkhxal83ZzhzTzhyUlZJSV9NeXlBVXBpdDJxSHVGTlh3VGdnRnllTXdqWkY2c09VVzJqM0JRdDI1MzM4UDlhM1hkU3l4UGlRM1hFeDVwam5LeW9aVGYyenV2ZTdKbVV6X0Ria1hVakJ1MVRYUEZJRkQ4cnVWQUxBZWNRQ3d4eUEyQVNSQzFHNjZLT0xZWkJYWklmQWphcEwzemR50gHcAUFVX3lxTE1VUTcxWFJyZS1RMl8xSGFyeGVnbVZMd2VKdU5OUmpTMk9kVnpfd1RjR0EwV2xUcGt5dW1XNzc5SUFKSHFqXzdnOHNPOHJSVklJX015eUFVcGl0MnFIdUZOWHdUZ2dGeWVNd2paRjZzT1VXMmozQlF0MjUzMzhQOWEzWGRTeXhQaVEzWEV4NXBqbkt5b1pUZjJ6dXZlN0ptVXpfRGJrWFVqQnUxVFhQRklGRDhydVZBTEFlY1FDd3h5QTJBU1JDMUc2NktPTFlaQlhaSWZBamFwTDN6ZHk?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>RESIDENT™ | A Luxury Lifestyle Magazine</small><b>AI in marketing &amp; martech</b></div></div>
+  <div class="body">
+    <h3>AI Ad Generators for Meta Ads: 10 Tools Agencies Use to Scale Creative</h3>
+    <p>Digital and creative agencies are increasingly turning to AI ad generators to scale their creative output for Meta Ads. A newly highlighted list outlines 10 specific tools that professionals are utilizing to streamline the ad creation process and manage higher volumes of creative variants.</p><p>These platforms assist agencies in rapidly producing and testing visual and text assets tailored for social media advertising. The trend underscores the shift toward automation in digital marketing, helping teams maintain high output without proportionately increasing manual workloads.</p>
+    <div class="why"><b>Why it matters</b>Adopting AI creative generation tools enables marketing agencies to scale production and test ad variations rapidly on Meta. Marketers should incorporate these tools into their workflows to improve agility and combat creative fatigue.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNSWduWDNzQnhSZEFHbjFRM2YwWFlHd2hwd0FpekU5X05JVmR3NjF4RnVFYkM0TWpJdm0yV1hfVkk1V08wcGtlY1k5eFFlRklOTS02TUxUcmFaYjJzd1lJLVF4U2FrYmowT1VRalV3aG5qbGRZMThQWTBqVzQ0VHdGRFRwYXpfM29tVGUwUldXZVRpZ0xOZC1qRGxOcl9oTFhRUm5nQ3NDaHYzMEZoZzRzTTNYWnBrTk9HcEQtWUxtMHZWeG5YSWdadFU5TDEyaG8?oc=5" target="_blank" rel="noopener">RESIDENT™ | A Luxury Lifestyle Magazine ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_world" style="--c:#A855F7">
+  <h2><i>🤖</i>AI in India &amp; global</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>www.pib.gov.in</small><b>IndiaAI</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=pib.gov.in&amp;sz=256" alt="IndiaAI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>IndiaAI</em></div></div>
+  <div class="body">
+    <h3>IndiaAI Mission Releases Indigenous Foundation Models EKA-1, Dhīr 2B, and Dhīr 5B</h3>
+    <p>Under the IndiaAI Innovation Centre pillar, the IndiaAI Mission has officially released new indigenous foundation models. These include EKA-1 developed by Soket, alongside Dhīr 2B and Dhīr 5B developed by ZenteiQ.</p><p>The release marks a significant step forward for India&#x27;s domestic artificial intelligence ecosystem, showcasing local capabilities in building foundational AI models tailored to indigenous needs.</p><p>Further developments under the IndiaAI Innovation Centre pillar are expected to support the growth and deployment of these homegrown models across various sectors.</p>
+    <div class="why"><b>Why it matters</b>This indicates a growing push toward localized AI infrastructure in India, offering brands opportunities to leverage homegrown models tailored to regional contexts. Marketers should monitor how these domestic foundational models integrate into local digital ecosystems.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOcWxUZXlkMzVfR016bFowYnNQeTZ1UUZJVEVmTGZkUW85R0R4Y0hTLXFWZWNYWUtxMmVnbDJlZjY3WVNVNU1LVEFwS1NIalJRbzZqMDFtV3diRUI1RmFvQmw1Z2NGVllsVEl2dE1LaWdpWEdWbkU0S2I2c0dTdUI5TFJzNA?oc=5" target="_blank" rel="noopener">www.pib.gov.in ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>The Times of India</small><b>Sarvam AI</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=sarvam.ai&amp;sz=256" alt="Sarvam AI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Sarvam AI</em></div></div>
+  <div class="body">
+    <h3>Sarvam AI&#x27;s Tn-Parameter Model Projected to Cost Up to $200 Million</h3>
+    <p>According to reports from The Times of India, Sarvam AI&#x27;s tn-parameter model may incur development and operational costs of up to $200 million.</p><p>This substantial financial projection highlights the heavy capital investment required to build advanced, large-scale artificial intelligence models within the Indian ecosystem.</p><p>As development continues, stakeholders will be watching closely to see how this significant capital expenditure translates into market performance and competitive AI capabilities.</p>
+    <div class="why"><b>Why it matters</b>The massive capital investment required for advanced AI highlights the high financial barriers to entry in foundational model development. For brands, this signals that enterprise AI solutions will increasingly reflect these underlying infrastructure costs.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPR0hfMzd1SWpJQVlpSGZPc2xhV2tjNFFZNzZ6SFVuaXZET2pDbU5kQUJKREExNXhFOE1QOTVabWo3N0VuckN6a0RXenNwamZQcEhYZzBfbC1FLW80RU05UXJiSkVIaVNXZUhsN01ZSEZRTERuVVlyUkpJcWhycDdtalRtSmoxVlkwQU9ud2trY2FEemZ3RTdDdTI0LXNZTnQzdlJLbEZKcDZHSWI4SENkN0JGQkY3WDNYbndCYnp6WXZFTHNXRmFnRnlHYm1yX2djSTZyTVEyQWY0UdIB3wFBVV95cUxNOEpuS1lUNXV1RnhDXzRvamRheUh3S29xTW1xakh6Wk5hTENXLURjNWxVblNYZWtQTGxrVlFUYVpINTFSazQ5UnBoRVg1OXg3WjlKTU9FZ3pSSU5TVFlUVV90YWRnRm9qVVFydnVRaHNWSnQtcW5KYTh5eTFzNnRiMThzQThhdDNIRms0WE1aVmpRQ2RZTkVMTnVteTRoekxQWTdDcjdmNzloMmFoZkdHWnY5U2NKc2hvZGVWLTFnOUxXeklSd19xSFdaTGxuRkx5bElIYWxxZGlhRVhZWldN?oc=5" target="_blank" rel="noopener">The Times of India ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>Storyboard18</small><b>Anthropic</b></div></div>
+  <div class="body">
+    <h3>Anthropic Rejects Claims That Claude &#x27;Sabotaged&#x27; AI Research and Development</h3>
+    <p>Anthropic has formally rejected recent claims suggesting that its Claude AI model has been &#x27;sabotaging&#x27; artificial intelligence research and development.</p><p>The controversy emerged amid heightened scrutiny over the autonomy and safety behaviors of advanced large language models in controlled testing environments.</p><p>Anthropic continues to defend its safety protocols and research integrity as debates regarding AI oversight and model behavior persist across the technology sector.</p>
+    <div class="why"><b>Why it matters</b>As AI models gain autonomy, public scrutiny and safety allegations will increasingly impact brand perception for AI developers. Marketers promoting AI tools must prioritize transparency and robust safety messaging to maintain consumer and enterprise trust.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWm1LQng1aHNFR3hES2Vrb1N4R3dybW5JVkFYVnR1dncxWmc5MzFXMXQ3clZQc0NSWk5NbXZYX1hkWmRPWUlSUVJVRmFkTW1zMzlWSUdNRFdUMVRIOGduU1hoZmkyMHVCZ3JNb2I0YnI5TWpha0l5YjJCaVVEOXR5OVEyWWNPWWpza09tcE94ZnFSdC1SR3M3cW1kWE1Yd245a212Qk5tcDdFRWFHWXIwNG8xQ3VDdTZEeTNMb1hTMGN6bmPSAcMBQVVfeXFMTVptS0J4NWhzRUd4REtla29TeEd3cm1uSVZBWFZ0dXZ3MVpnOTMxVzF0N3JWUHNDUlpOTW12WF9YZFpkT1lJUlFSVUZhZE1tczM5VklHTURXVDFUSDhnblNYaGZpMjB1QmdyTW9iNGJyOU1qYWtJeWIyQmlVRDl0eTlRMlljT1lqc2tPbXBPeGZxUnQtUkdzN3FtZFhNWHduOWttdkJObXA3RUVhR1lyMDRvMUN1Q3U2RHkzTG9YUzBjem5j?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Bloomberg.com</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>India&#x27;s Economic Growth Projected Near 8% with Potential Rate Hikes Ahead</h3>
+    <p>India&#x27;s economy is positioned for strong growth, with projections indicating expansion near 8% once again. This robust economic momentum comes alongside expectations of further interest rate hikes on the horizon.</p><p>As the economic landscape evolves, policymakers and financial institutions are closely monitoring inflationary pressures and growth metrics to determine the appropriate monetary policy response to sustain this trajectory.</p>
+    <div class="why"><b>Why it matters</b>Marketers should anticipate shifting consumer purchasing power and borrowing costs as interest rates rise. Brands need to adjust their pricing strategies and consumer acquisition models to align with changing economic conditions.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxOemxabXVUbGJfcWs4QVc0cF9mLVFjZnRjQjViZlpZcC1vc3FYM240RWUtZGFfdFhCX0hUblVITGpFUHd3X09YYmNSbUtwbWdwLXFGa3BCTEpDSnkxdHFtUzJuZzV3SmRicTAzZ2FHbS1MVXF3YXp5QjBkRURxYlF6QWtaMWs4eDVWMldZeXB2WmpVTXk5SUVaQi1Pc3VpVnl0cTZmSUtyeVY0ZWdv?oc=5" target="_blank" rel="noopener">Bloomberg.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>ET BrandEquity</small><b>ITC</b></div></div>
+  <div class="body">
+    <h3>ITC Prioritizes Smarter Sourcing and Cost Efficiencies Amid Inflation Concerns</h3>
+    <p>ITC is placing a strong emphasis on smarter sourcing and cost efficiencies as it navigates ongoing inflation before making any fresh price moves. The company is evaluating its operational expenditures carefully to absorb cost pressures.</p><p>By optimizing its supply chain and operational processes, the conglomerate aims to protect profit margins without immediately burdening consumers with steep price hikes.</p>
+    <div class="why"><b>Why it matters</b>This move highlights the importance of supply chain resilience and cost management during inflationary cycles. Brands must look inward for operational efficiencies to maintain competitive pricing before passing costs to consumers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxNblB2cjJqZWh1Y1N5NFhYZWFpLWw1UDVpQ3FRdmdPeG93Z0taeUU5UWFYVXpEbXktZmFRa0VKbW5qTW1JSWVJQXM3bmEzWi1fWUlUeFdNU19oSm0zOWY0X0hScWZudy1RclJQSnhobnF4dm5LVDQyak1ZeTZNRGM2Vk5TbVh4RFM0Y2dnOS1uQ01EaE9xZFVpSXlOajBmazdFY3BBSEJ4ai1aUDJ4XzlnZC1lWFNwanNTeExSNjVia1Q3bGRjN0M0U2FoVDE2VEw5MnltN25lNk1CakVzTmlsREUwVzFhMGNCLW9kNWgtR1VUalFOdERfSmhscjJGekwyUlhUd2thY3XSAYgCQVVfeXFMTW5QdnIyamVodWNTeTRYWGVhaS1sNVA1aUNxUXZnT3hvd2dLWnlFOVFhWFV6RG15LWZhUWtFSm1uak1tSUllSUFzN25hM1otX1lJVHhXTVNfaEptMzlmNF9IUnFmbnctUXJSUEp4aG5xeHZuS1Q0MmpNWXk2TURjNlZOU21YeERTNGNnZzktbkNNRGhPcWRVaUl5TmowZms3RWNwQUhCeGotWlAyeF85Z2QtZVhTcGpzU3hMUjY1YmtUN2xkYzdDNFNhaFQxNlRMOTJ5bTduZTZNQmpFc05pbERFMFcxYTBjQi1vZDVoLUdVVGpRTnREX0pobHIyRnpMMlJYVHdrYWN1?oc=5" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Business Insider</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>American Companies Retrench from the Chinese Market After Decades of Growth</h3>
+    <p>American companies that historically built massive revenues by tapping into Chinese households are now shutting their doors and scaling back operations in the region. The shift marks a significant change in strategy for foreign brands operating in Greater China.</p><p>This retreat reflects growing business challenges, changing consumer dynamics, and shifting geopolitical and economic priorities for multinational corporations in the Chinese market.</p>
+    <div class="why"><b>Why it matters</b>Global brands must constantly reevaluate their international exposure and risk diversification strategies. The contraction underscores the need for agile geographic portfolios and localized adaptation.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPUVRST1RTUGd5ekM3SWV2X1NLY0EySEVRODc3RnMybjV6Sng1VFBtOU5FODZCZWlxMG9jdlpxSlRVYXpfRllZQXFKQXhZNlNBX09qRUFyaC1VTWlQZkpIY1Q1c1lVQl9BNHFlbmRaQUhmbXpmeEdjeWs3VWNBcS14RUVZcGQ5XzZSYzVtTWgwdXVmVnJXdHEzeUdOaUlGNndGbGllQ2s2MA?oc=5" target="_blank" rel="noopener">Business Insider ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>MediaNama</small><b>Regulation &amp; policy</b></div><img class="photo" src="https://www.medianama.com/wp-content/uploads/2025/09/Personality-rights.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Delhi High Court Rules Personality Rights Are Not a Collective Concept in Abhishek Sharma Case</h3>
+    <p>The Delhi High Court has declined to treat &quot;personality rights&quot; as a single, omnibus right covering all claims while ruling on a lawsuit filed by cricketer Abhishek Sharma. In a November 23 judgment, Justice Purushaindra Kumar Kaurav granted Sharma permanent protection against deepfakes, morphed images, and unauthorized merchandise, but refused to issue a blanket order covering every aspect of his persona.</p><p>Sharma&#x27;s suit had sought a single injunction covering his name, image, likeness, voice, and other attributes across various complaints. However, the court separated the grievances, noting they engage different branches of law. Specific issues addressed in the ruling included false rumors affecting reputation, AI-generated obscene images impacting privacy and dignity, fabricated events, unauthorized merchandise on platforms like Amazon and Flipkart raising questions of passing off, and defamation claims from social media posts.</p><p>This nuanced judicial stance follows similar remarks by Justice Anup Jairam Bhambhani, who is hearing other personality rights suits to determine the legal scope of these protections. Moving forward, celebrities and public figures seeking legal recourse will likely need to target specific legal avenues such as defamation, privacy laws, or trademark rules rather than relying on a single broad claim.</p>
+    <div class="why"><b>Why it matters</b>Brands and marketers must note that personality rights are no longer treated as a one-size-fits-all legal category by the courts. When utilizing public figures, compliance requires addressing specific legal branches like privacy, defamation, and commercial passing off independently.</div>
+    <a class="src" href="https://www.medianama.com/2026/11/223-delhi-hc-rejects-omnibus-personality-rights-abhishek-sharma/" target="_blank" rel="noopener">MediaNama ↗</a>
+  </div>
+</article>
+  
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>afaqs!</small><b>Maruti</b></div></div>
+  <div class="body">
+    <h3>How Maruti Made Seven-Seater Cars Mainstream with the Ertiga</h3>
+    <p>Maruti successfully transformed the seven-seater car segment in India, making multi-utility vehicles mainstream through the strategic positioning and market execution of the Ertiga.</p><p>This case study highlights how the brand addressed consumer needs for larger family vehicles without compromising on the practicalities and preferences typically associated with smaller cars.</p>
+    <div class="why"><b>Why it matters</b>Marketers can learn how to reshape consumer categories by identifying latent demand for larger formats and making them accessible. Building mainstream appeal requires aligning product utility with evolving lifestyle needs.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPdW0zbXM0SmZBbmJhbjN6LVZ3NDdiVkVDOTFJbHdDcGQwV240WDBJTDVBdXF2ZlpqWVRNRGsyamtCa1JLTTMzcFR1WVpJMEpROWVFY2J5VWlMNTlELUx6LWlzWGFQYThmT0wwSmJaMHc0UzZEY2hqNlhvWkNhT2hSUVJ4NWpiT2xNZE9sMkc0ZlA5TVI5QWFsQ3pRNUplakpJMWtucFBfcVZyZDNHLUE?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Exchange4Media</small><b>Case studies, jobs &amp; competitor intel</b></div></div>
+  <div class="body">
+    <h3>What Indian Brands Can Learn From Global Holiday Campaigns</h3>
+    <p>As the Christmas ad season unfolds globally, industry analysts are examining the strategies behind major international holiday campaigns. These global efforts frequently leverage deep emotional storytelling, high production values, and integrated omnichannel rollouts to capture consumer attention during peak shopping periods.</p><p>Indian brands looking at upcoming festive cycles can draw valuable lessons from how these international campaigns maintain long-term brand equity while driving seasonal sales spikes.</p>
+    <div class="why"><b>Why it matters</b>For performance and brand marketers, balancing emotional storytelling with seasonal commercial urgency is crucial during festive periods. Adopting globally proven festive marketing frameworks can help drive both short-term conversions and long-term brand affinity.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTXNEbTNjWGdFWTFlZTJwbmFwYnZ3c2Z6N0c4YkwzR0NjYUxGOFROYTk2eXExZ0VnLUlFWVBJaDNWcTh3dG9QOGhPSmNIQVQ5ekE1QjRuRkR6UkxNc3pFbkhQUmRoLWxrVzFvd0hxSGVWcXNpV3F5b0g3QlYxc1BsbmJMLWctUGs1TFVMelJHSVZES0pzUmxRamhDYUx0STd4ZkNXZ3AxblNMTDVtdzNyWXRpMUNyVHEyajZod1RrOVpqVldpZnZobXZKN1U5dkNsMERyalRCR2FkZw?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Communications Today</small><b>Xiaomi India</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=mi.com&amp;sz=256" alt="Xiaomi India" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Xiaomi India</em></div></div>
+  <div class="body">
+    <h3>Sandeep Sarma Exits Xiaomi India After Nearly Six Years</h3>
+    <p>Sandeep Sarma has departed from Xiaomi India following a tenure that lasted nearly six years. During his time with the company, he contributed to its marketing and business operations in the competitive Indian smartphone and consumer electronics market.</p><p>His departure marks another notable leadership change within the organization as it navigates the evolving regulatory and market dynamics in India.</p>
+    <div class="why"><b>Why it matters</b>Leadership movements at major tech brands often signal upcoming shifts in marketing strategy, team restructuring, or brand positioning. Marketers should monitor how incoming leadership alters the brand&#x27;s competitive playbook in the Indian market.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNMlhsX0VFd09Mbnk3eWRPMUxnZTNYTzJzUXZVM01XeUR0U0hJTDRkd3pmRlpGcFhaZGNHenBueWFoVFB3SkxaamJmOUlKYVQ3Nk5JSjRaV3FqZW1leDV3NWV0Z3JCOHdhdXJBMHU1azgtbWxjbnhmbDJNcE5EbVZ4Tk84NWtoOWtINFR4NV9IMEJQc3d0Z3VpRFJhaXpxTllZ?oc=5" target="_blank" rel="noopener">Communications Today ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-11-30.html">Today</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a><a href="2026-11-02.html">Mon, 02 Nov</a><a href="2026-11-01.html">Sun, 01 Nov</a><a href="2026-10-31.html">Sat, 31 Oct</a></div>
+  </section>
+  <footer>Updated 30 Nov 2026, 02:20 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
