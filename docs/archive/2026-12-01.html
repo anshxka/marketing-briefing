@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Tuesday, 01 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Tuesday, 01 December 2026 · <b>18 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>India&#x27;s macroeconomic indicators remain robust with surging industrial production and strong factory growth, fueling consumer demand evident in the record-breaking Rs 400 Cr D2C Black Friday sales from small towns.</li><li>The creator economy is maturing rapidly into performance channels, highlighted by massive earned media values from cultural touchpoints like &#x27;India&#x27;s Got Latent&#x27; and massive social commerce expansions by platforms like Snapdeal.</li><li>Major leadership movements, such as Gunjit Jain moving from Colgate to Apple India, alongside regulatory and measurement challenges in AI and digital ads, signal a shift toward stricter governance and sophisticated audience engagement.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s creator marketing strategy this week by testing a performance-driven collaboration with micro-creators or shifting focus toward active listening and community engagement, moving away from manufactured coolness to better resonate with Gen Z consumers.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>18</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>2</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>1</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>2</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>1</span></button></nav>
+  <main><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Campaign India</small><b>Nielsen</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=nielsen.com&amp;sz=256" alt="Nielsen" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Nielsen</em></div></div>
+  <div class="body">
+    <h3>Nielsen Completes $2.15 Billion Acquisition of DoubleVerify</h3>
+    <p>Nielsen has officially completed its buyout of ad verification and measurement firm DoubleVerify in a deal valued at $2.15 billion. The transaction marks a major consolidation in the media verification and audience measurement ecosystem.</p><p>Following the completion of the $2.15 billion acquisition, all 10 directors on DoubleVerify&#x27;s board have stepped down and departed the company.</p>
+    <div class="why"><b>Why it matters</b>The acquisition unites audience measurement and digital ad verification under a single umbrella, which could alter how campaigns are audited and validated. Marketers should track how this ownership change influences independent verification offerings, reporting suites, and commercial terms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNSXdpRnA3WW5GYkItUVdEdTZRWkZERE9kcy1od19OQjZ4NGFDVEhDQTZQdGx2Z1ZBSGEzb2xUTXlySlp2Tm0tUHNBUEcta3hpSFlmMXhRcnNmNjBBOGMzUjRwV0FiYkMyUzFTYVBpal9lVlZ5WTd5dnJBczd6eFJmOHpGbURoWTVHdklrYjV6TVp3d3Fwdlp1emRCTzcxaU1zSDhxY29MM1dNMkJLa2FDWlJkQ2g1Rl8zRS1hWHJJOGowODhOM1JmWXBqeF93VnBwNnJMbHp0cFdyZw?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Social Samosa</small><b>Nielsen</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=nielsen.com&amp;sz=256" alt="Nielsen" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Nielsen</em></div></div>
+  <div class="body">
+    <h3>Nielsen Introduces One-Minute Audio Qualifier, Forecasting 20% Lift in Ad Impressions</h3>
+    <p>Measurement firm Nielsen is rolling out a new one-minute listening qualifier for audio measurement. The revised criteria will alter how listening duration is qualified and recorded across audio platforms.</p><p>With the introduction of this one-minute threshold, Nielsen anticipates a 20% increase in reported advertising impressions across measured audio environments.</p>
+    <div class="why"><b>Why it matters</b>A revised qualifier that captures shorter listening intervals will expand reported audio inventory and measurable impression volumes. Media planners should evaluate how this 20% increase in tracked impressions impacts delivery numbers, reach metrics, and CPM pricing across their audio campaigns.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxQamdVTVF6cHU3Q25KSU13OXV5eWJ6cVRNWGhhU2hCcENGaTJGOWVMaHNFZ0JIZmtmWFlxaWk5R2Y1T1g0RGpSVmIySVVFM0RCTkd1TGRScGg2OUFIZjg3VEdTUUJhcWNIT2JqbVpqS2JfUWtwUzk1X2hsUTZRRERiWkFZYW02dmplb2o3TFdfNFV1M0ZJN2lvYzlmbkt4SXNSSzQtYU0zZ2l0bXh1QS1KRzhiZ0d5ejIzZ01Ud3hWR0x4Z3M2bExBTjhaYmU3U3BlN1N6a9IB1AFBVV95cUxQamdVTVF6cHU3Q25KSU13OXV5eWJ6cVRNWGhhU2hCcENGaTJGOWVMaHNFZ0JIZmtmWFlxaWk5R2Y1T1g0RGpSVmIySVVFM0RCTkd1TGRScGg2OUFIZjg3VEdTUUJhcWNIT2JqbVpqS2JfUWtwUzk1X2hsUTZRRERiWkFZYW02dmplb2o3TFdfNFV1M0ZJN2lvYzlmbkt4SXNSSzQtYU0zZ2l0bXh1QS1KRzhiZ0d5ejIzZ01Ud3hWR0x4Z3M2bExBTjhaYmU3U3BlN1N6aw?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Social Samosa</small><b>ChatGPT</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=256" alt="ChatGPT" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>ChatGPT</em></div></div>
+  <div class="body">
+    <h3>ChatGPT Ads Faces Measurement Challenges Three Months Post-Launch</h3>
+    <p>Three months into the rollout of ChatGPT Ads, the platform continues to face significant challenges with advertising measurement, according to reporting by Social Samosa.</p><p>As ad placements expand across conversational artificial intelligence platforms, establishing reliable tracking, attribution, and reporting mechanisms remains an unresolved hurdle for advertisers attempting to evaluate campaign impact.</p>
+    <div class="why"><b>Why it matters</b>Marketers experimenting with AI-driven conversational ads must navigate tracking limitations until measurement infrastructure catches up with traditional channels. Without standard attribution frameworks, scaling performance budgets on these platforms will remain difficult to justify.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipAFBVV95cUxOUFhVVVBIaHBQRWZUMTJndUpTYXpiLVVEemIxSUlMUWcteFZaNm1IbGxyb2poVmtOU3lqNjQtYzY1dFFfanluQXdrd2ZQSkczNVY4M3diOC1NVXo3ZFRFam1rdllyRmlNekpYbVNTYXdoVlNldDI5YmRrMzJqeW5GS1FvNW14aGlBTXI3N1N3OVhwNlVBQTRTQ0VvYVpHcVhHcDYtd9IBpAFBVV95cUxOUFhVVVBIaHBQRWZUMTJndUpTYXpiLVVEemIxSUlMUWcteFZaNm1IbGxyb2poVmtOU3lqNjQtYzY1dFFfanluQXdrd2ZQSkczNVY4M3diOC1NVXo3ZFRFam1rdllyRmlNekpYbVNTYXdoVlNldDI5YmRrMzJqeW5GS1FvNW14aGlBTXI3N1N3OVhwNlVBQTRTQ0VvYVpHcVhHcDYtdw?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>TBIJ</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Google Plans Rollout of Advertisements on Gemini</h3>
+    <p>Google is preparing to launch advertising inventory directly within its conversational AI platform, Gemini, according to an exclusive report by TBIJ.</p><p>The development marks an expansion of Google&#x27;s core advertising model into generative AI environments, opening conversational search and chat interactions to commercial brand placements.</p>
+    <div class="why"><b>Why it matters</b>As Google monetizes Gemini, brand and performance marketers must prepare for ad formats that live natively inside conversational responses rather than standard search result pages. Brands will need to study how sponsored placements integrate with AI-generated answers to capture consumer intent early.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxOLWRwbWFwT0toeGdZczRYdTROY3U1VWVibVAwbmcxbUFDOEkwTXdzNjJBck1KSnZNY1B3aTRLNWhMMG1MRmlCLTlVcXBBZUVPR05NcFNjblh0MjJGdWEydkVTSmJDVS1KMGVxOVdrWno1cmotc0gtTXpsSldnUDJIaVFlelRuaXAwc0t1RXBJUmVrNmtPTWp1eGl5VTg4cTFXYUI0NUlJdVd2T3dmNEpnTkZRYy1BRERpTGdiN3VB?oc=5" target="_blank" rel="noopener">TBIJ ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>PPC Land</small><b>Creatify</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=creatify.ai&amp;sz=256" alt="Creatify" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Creatify</em></div></div>
+  <div class="body">
+    <h3>Creatify Launches Automated AI Video Ads for Wix Merchants on TikTok and Reels</h3>
+    <p>Creatify has introduced a capability that turns product listings from Wix stores into AI-generated video advertisements designed for TikTok and Instagram Reels, according to PPC Land.</p><p>The tool connects directly with Wix product catalogs to automate the production of vertical video creative, streamlining how merchant storefronts generate assets for short-form video ad platforms.</p>
+    <div class="why"><b>Why it matters</b>This integration reduces production friction for performance marketers managing e-commerce catalogs on Wix who need high-volume creative for social platforms. Automating video creative generation allows smaller teams to test and scale TikTok and Reels campaigns without costly manual production.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQSVBDenBPSGVFUEpvZGlrbm5Xa2pkVDVnM3FhQ2RyN2lITXJZX0x4R182MWFiSWUwTWNSRFNPVVhycVhDVGxtRC1hLW5wMExhR19vcWpGZkF4WUJ6V2xUMUJlc1NKM0gxcVhfSVJ6V3FQVEY3R3VFbl9ZdUw3S1M0anY0ZDRRSGJOTGtWRDB2SlZxUU1Y?oc=5" target="_blank" rel="noopener">PPC Land ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Storyboard18</small><b>SNITCH</b></div></div>
+  <div class="body">
+    <h3>Monk-E and SNITCH collaboration with India&#x27;s Got Latent generates Rs 93 crore in earned media value</h3>
+    <p>Content agency Monk-E orchestrated a strategic partnership between apparel brand SNITCH and the popular show India&#x27;s Got Latent. The collaboration successfully captured audience attention and drove massive digital engagement.</p><p>The campaign&#x27;s high visibility and cultural resonance resulted in an estimated Rs 93 crore in earned media value. This highlights the growing impact of integrating direct-to-consumer brands into alternative digital entertainment formats.</p><p>As native brand integrations continue to outperform traditional advertising in digital spaces, marketers are likely to increase investments in creator-led platforms and independent shows to drive organic reach and brand recall.</p>
+    <div class="why"><b>Why it matters</b>Aligning direct-to-consumer brands with culturally relevant digital shows can unlock massive earned media value and organic reach. Marketers should look beyond traditional ad placements to leverage the deep engagement of independent creator ecosystems.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxNdU5UaGhTZkhwZ1BmMW5OZ3BYeGMyYkdrSUJxcFRqZU5KX2tfVHo3YldIaElfcDZXbjRLVDNUblR6MHhCdGd5RC1YMzYxdUdFanE0UEtqd25Kd1RSN3paaFhITlZHUUQ5emtpRW8ydXZiZGdNby1ET19IZzRmT2hKZ0NuUW94Sm1pSkVGMzJ0ako5bU4zOEFnZjhnQTFXRVJIeTRMOTJPeDJGRFAwcGZ1Rm1LMTk3anpsWXViODc4SWd6VEhsYmx0TVNvMmNlU3M1M2hZdXVzTHRwUEpQd05WOHc4SXp4TGYwSDFQZ3RMZXV4QdIB9wFBVV95cUxQUGtKbU44QmhKVDFNdVZKSjdPbGhSamJvZ2lvVGpBd0RFa3J5VENBVVBsVlhwNlFBSGMwZkxPWm5Dck5FVk00ekRoREwyZy15azZCcjhWU3dTaU9WeDVBam1ieGN4ZFRKc1g4NktLSnNqZlNpb1NHSXdra1ZKWGhqaThUMkd6QWZ5bE1uTHNYSHliUm43WmpxRHFkU01oYzh2RmxCSnJSQlotMVNSNDZVT2Z0VnBhdmpUT0Flbk5SMWdBa1NsYmhyVkdSYzZ1NlVRQkhQV3Q2SzZ1bldGMTFmandyVFdWWVUtY0p3Z2lZOGxjeHJJdkVv?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Storyboard18</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Samay Raina and Raj Shamani lead the creator fee chart for brand collaborations in India</h3>
+    <p>Content creators Samay Raina and Raj Shamani have emerged at the top of India&#x27;s creator economy in terms of charging fees for brand posts. The ranking highlights the growing commercial value and monetization potential of top-tier digital influencers in the country.</p><p>As brands increasingly shift marketing budgets from traditional media to influencer partnerships, top creators command premium pricing for access to their engaged audiences. This trend reflects the maturation of the Indian creator ecosystem.</p><p>Going forward, brands will need to carefully evaluate return on investment when partnering top-tier creators, balancing astronomical fee demands with actual conversion metrics and audience alignment.</p>
+    <div class="why"><b>Why it matters</b>Top-tier creators command premium fees as demand for influencer marketing surges in India. Brands must focus on strategic alignment and performance measurement rather than relying solely on creator fame.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNb3F5SWc0aEEzNE5WbnZMbVo5WDVKS0FhMjF0bzhOSF9QcTVPNDcwamw5ZHg2bkRlbXNkWG5zVjQ2STNyems1d3hhb0dTMjd6ZnBQRXRIRXZTWEpKeTNnMGdIZlptSmU0NGFrMm9tZmRuQ3lDMnZQYzNMdkJudEY1R3liS0g0OC1iWjVnRGlCOXV4dUluVkU3VEE2ckdjLWc5SGN0VE45aFlIU0ZpQktfbF9Mb2ZNbFNrcGZRdlBNd2VrTGRQTnZOb9IBzgFBVV95cUxPOTJBY2RFeVhST2xmZk51SFhOWEloeHVwSlRyeUhsSFItRUlkTG1GOHZJdVFibi1VZG1HRXoyeEZ2YlZBQjRLSEJ1QUdSbWh0RjlBOTZINVZGMlBXTnBkczVlYkJUTmN6b2F0aV9LVTNPRVk3a3NQeW9tTlFYM0F2STNfbkd2Tm14TDl4ZXRab1JUQ2ZWakI5dGdaWXBfNFU2MWxJcjV1WERHR2w4aUlhLUd2NkMybnNGcXFVSXNCQmRxclRfd0FXQzVQY0xlUQ?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>ET BrandEquity</small><b>Snapdeal</b></div></div>
+  <div class="body">
+    <h3>Snapdeal expands its social commerce strategy with plans to onboard one lakh creators</h3>
+    <p>E-commerce platform Snapdeal is ramping up its social commerce initiatives by setting a target to onboard one lakh creators onto its platform. The move is designed to leverage influencer-driven shopping and community engagement to drive sales.</p><p>By integrating creators into the shopping journey, Snapdeal aims to tap into decentralized digital communities and consumer trust. This approach bridges the gap between content consumption and online transactions.</p><p>Snapdeal&#x27;s large-scale creator push signals a broader shift in Indian e-commerce toward community-led retail. Competitors will likely follow suit as social commerce becomes a key battleground for customer acquisition.</p>
+    <div class="why"><b>Why it matters</b>Integrating large creator networks into e-commerce platforms helps build trusted consumer pathways and drives engagement. Brands should explore social commerce models to capture high-intent audiences through authentic community voices.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxQNmFaekRJV0dycDNER2FMZlhid1RNM3FvLVZiQXZyeWZERGJteVYxNmV3dlVHeHN3U2ZvU2RqaGlLcnZKa05pby1qajZYU05HaVN3dXVqbWItWEQ0emZVY1pGel9Md1BCcTVOelZiT1k0dklBZTUwZzhndE0zencxcVFpb2NNUmxDbDE4RGFabHk1YjlXbmlHTXY2TUxWam5yUjc2aHZPTUJ2SHE2NU9WNXdRN0hkN0t2akZ4S1p5bmJCdzVEYkNZWXVHdHFhZDFLRl82XzFFbmRQQdIB3wFBVV95cUxQRjYxRXZVbDhucTJVLTd0Yzk2YU9VUkFwSDZGVHlKWFNvLW9HUnkxZWZrcmZ2UEtJY2ltU2g4X3dPUlV1aThFc3hwaGRidFZrenBjczdLVG1sZnBmRjc5Z2tGNm96QkhBWDlERlJPeGNuRk9NR0w3aFpoSjJIelYxbUFENkV1WGZHaWFHMlpJNVNCSjBla014SGNYZDFTQXMzUV9yNDB1eHZUSWpocFZWT01xV2o3cHk0anlFN2xyN2JmNjh0UTVqaUJwR0NlN1I1WEhJV1B1Ny1WWkFHREVR?oc=5" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Inc42</small><b>Amazon</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/11/amazon-exports-social-2.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Amazon to Shut Down Locally Tailored Kindle E-Book Store and Subscriptions in India</h3>
+    <p>Amazon is winding down its locally tailored Kindle ebook business in India. The ecommerce giant announced that it will shut down its Indian ebook storefront and discontinue Kindle Unlimited and Prime Reading subscriptions starting February 2027. Beginning February 27, 2027, customers in India will need to purchase Kindle ebooks exclusively through the Kindle Store on Amazon.com. This transition removes domestic payment options, including UPI, and will require credit or debit cards enabled for international transactions or Amazon.com gift cards.</p><p>As part of this shift, Amazon stopped accepting new Kindle Unlimited subscriptions and disabled automatic renewals in January, with existing prepaid memberships expiring by late February. While Amazon will continue selling Kindle devices and supporting reading apps in the country, the withdrawal of local storefront and subscription offerings reduces convenience for Indian consumers. Customers may also face foreign exchange conversion charges and international transaction fees, and some book titles could become more expensive based on publisher pricing across geographical markets.</p><p>Previously purchased ebooks will remain accessible to users, but books borrowed through Kindle Unlimited and Prime Reading will be removed from libraries once access expires. Amazon has not disclosed a specific reason for discontinuing these local digital reading services, which it has offered in India since 2012. The company clarified that the removal of Prime Reading will not affect other benefits included in standard Amazon Prime memberships.</p>
+    <div class="why"><b>Why it matters</b>This move signals a strategic pullback by global tech giants from localized digital content services in India when regulatory or operational friction arises. Marketers must note how shifting payment rails—like losing UPI support—can instantly frictionize digital consumer journeys and alter pricing elasticity.</div>
+    <a class="src" href="https://inc42.com/buzz/amazon-to-shut-kindle-e-book-store-in-india/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Inc42</small><b>Swiggy</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=swiggy.com&amp;sz=256" alt="Swiggy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Swiggy</em></div></div>
+  <div class="body">
+    <h3>Swiggy Instamart Faces Regulatory Scrutiny Over Stock Violations in Vizag</h3>
+    <p>Swiggy&#x27;s quick commerce arm, Swiggy Instamart, has run into regulatory trouble in Vizag. According to recent reports, the quick commerce platform is facing regulatory heat over alleged stock violations.</p><p>As quick commerce operations rapidly scale across Tier-1 and emerging cities, local warehousing and inventory storage practices are coming under closer inspection by authorities. Specific details regarding the nature of the stock violations and the regulatory actions involved remain limited.</p>
+    <div class="why"><b>Why it matters</b>As quick commerce platforms scale hyper-local dark stores at a breakneck pace, regulatory compliance will become a major operational bottleneck. Brands partnering with these platforms must monitor supply chain and inventory compliance closely to avoid sudden disruptions.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiREFVX3lxTE0zdUZUbzl1am9YUU15MjBvVTU1VDZ2TTI4akZaVDJmRlZ0eTFIUUNzUWw3bks4NmR3SUdxZ3doc2ZUcVhr?oc=5" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>BW Marketing World</small><b>GoKwik</b></div></div>
+  <div class="body">
+    <h3>India&#x27;s D2C Black Friday Sales Cross Rs 400 Cr with Strong Demand from Small Towns</h3>
+    <p>India&#x27;s direct-to-consumer (D2C) brands crossed a significant milestone during the Black Friday sales period, generating over Rs 400 crore in sales. According to data from enablement platform GoKwik, a major catalyst for this growth was robust demand originating from small towns across the country.</p><p>The surge highlights the expanding geographic footprint of India&#x27;s D2C ecosystem beyond metropolitan areas. Smaller cities and towns are increasingly adopting global shopping festivals, driving substantial GMV for homegrown brands during high-discount retail events.</p>
+    <div class="why"><b>Why it matters</b>The strong traction from small towns during global shopping events proves that aspirational consumer demand has penetrated India&#x27;s tier-2 and tier-3 markets. D2C brands must tailor their logistics, vernacular marketing, and targeting strategies to capture this massive non-metro growth engine.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxOUDIzakUzbnc4WHpqLVNSV2ktc1BZbGNGMHhXakFRMG5HaW4tTklXeUxscE85TlZZQWloTlF2dmdqSE44U0E1LV9BSXBCS1h5OWdmZlZqTkdpUmVWd0s5a1g4V2Nkb0l3enMwRlRsbmkxelF5QTZ0X0dWSzFJdWxmTDZ1a29CSWdNUjJ0T21MS1JPMXNveFIwbml1SWFZcUFOOHdnRVVTSHRXRGFadEJsVXlQTjZWWHZ5T3prMDc4LWc4Z0NfZm93c0F1RlY?oc=5" target="_blank" rel="noopener">BW Marketing World ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>Shadowfax</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/shadowfax-cci-social-.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>BlackRock Acquires ₹123.4 Cr Stake in Logistics Major Shadowfax via Bulk Deal</h3>
+    <p>Asset management giant BlackRock has purchased logistics major Shadowfax&#x27;s shares worth ₹123.38 Cr via a bulk deal. Operating through its iShares Core MSCI Emerging Markets ETF, BlackRock bought 39.60 lakh shares representing a 0.67% stake at ₹311.58 per share. This transaction coincided with Shadowfax&#x27;s inclusion in the MSCI India Domestic Small Cap Index.</p><p>The investment follows a series of stake offloads by early backers such as Qualcomm Ventures, TPG, Eight Roads, and Flipkart. Notably, private equity firm TPG has sold shares multiple times over the past few months. These exits occur as Shadowfax&#x27;s stock maintains strong momentum, having surged nearly three times since its January listing following a ₹7,169 Cr IPO.</p><p>The stock rally is underpinned by robust financial performance. In the September quarter (Q2 FY27), Shadowfax reported a fivefold year-on-year surge in net profit to ₹68 Cr, while operating revenue jumped 57% to a record ₹1,537.7 Cr. Founded in 2015, the logistics network serves ecommerce, quick commerce, and D2C brands across over 15,600 pin codes. The company recently acquired the Indian entity of Borzo for ₹23.3 Cr to expand into intra-city deliveries and plans to scale its dark stores from 15 to 100 in FY27.</p>
+    <div class="why"><b>Why it matters</b>The strong institutional backing and financial performance of third-party logistics providers highlight the robust growth of India&#x27;s ecommerce and quick commerce sectors. For brands, partnering with well-capitalized supply chain networks ensures the reliable execution required to meet rising consumer delivery expectations.</div>
+    <a class="src" href="https://inc42.com/buzz/blackrock-buys-shadowfax-shares-worth-%e2%82%b9123-4-cr-via-bulk-deal/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>YourStory.com</small><b>Ambak</b></div></div>
+  <div class="body">
+    <h3>Fintech Startup Ambak Secures $15 Million in Series A Funding</h3>
+    <p>Ambak has successfully raised $15 million in its Series A funding round. The investment was led jointly by venture capital firms Z47 and Quona Capital.</p><p>Further details regarding the specific deployment of the funds or the company&#x27;s operational roadmap were not detailed in the available snippet.</p>
+    <div class="why"><b>Why it matters</b>This funding indicates continued investor appetite for early-stage fintech innovation in India. Marketers at financial services brands should monitor how well-funded startups deploy capital to acquire customers in competitive lending and financial spaces.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNZlhMdW41ZTItVV9KLWtIWmdfVVN6dmlSdmowNEdacHU0cWFZb0Z3ckVkdkhWSHNobGRNT2NabTZiaHZubkpETFI4R08yVzMxU0NNOFNFblgwdkptLXcyZTZqajV2TXpkSjhrM18ydzRFYTFEb29XSzdiYVhSNkZsOFo3SWg3N3JiWEdOVUxrTDFpUnVyRzRFbUZGWmx6VTlu?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>ET Government</small><b>Startups, founders &amp; fintech</b></div></div>
+  <div class="body">
+    <h3>UPI Transactions Moderate to ₹31.13 Lakh Crore in November</h3>
+    <p>Unified Payments Interface (UPI) transactions in India eased to ₹31.13 lakh crore in the month of November. This moderation follows a record-breaking transaction volume registered in the previous month of October.</p><p>Despite the slight cooling off from October&#x27;s peak, the figures continue to reflect the massive, sustained scale of digital payments adoption across the country.</p>
+    <div class="why"><b>Why it matters</b>The consistent multi-lakh-crore volume underscores that digital-first transactions are deeply entrenched in Indian consumer behavior. Brands across sectors must leverage seamless, UPI-integrated checkout experiences to minimize friction and capture high-intent digital buyers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxQdGFGc0dCaWRHdHdpa0xrMVR4MXp3dXR1VUx0cEtjbmFEQU5rOW52SjVKN0lBWGg3SlZDVjVrT3prakJXZV95ODlzRWMxYV9YN25mNE9WNW84RjVXQThVQV9iMzJ5THA5elBEbXhhdnFndXZuaGJORTBrMi00QmRHYm1ud3ZiMmlFdUxFa3Z0Vkt4QW1KZW5tamdKYWd2NjlyU3JxV3QxaUQ3MVNMbTdkUVhKbmJFWEFoaGRsUDI4TjdnRkpvU2w1Z01QN1d5dG41UldXeHE0cmk5SnBVU2fSAeMBQVVfeXFMTWtFdkNxTmVrSVUwdzNmWXNJOEx2UEpvUnlMa2VJdEU1dXFnWVFVMFl3MVZhVS1PcG5TSVhMZ2hPLXo1aTNoNS1ZZ2JZNDVuTUU1RUZJVFRIcEV6aEFVUGhRQkpUbGt5QVAzbUZnVEhMOXpkUHdhR0xfelBjT3R6Z3ZxbXdaNnFlWFNCRnZpNlFnYVdPSjFTWGU2VEpDMVZyVElLVHJ3c1ozMVVZQzFTQmNqNWdpTGxVYm5kX29Rem5kaW1nc2tVMHRUTnFHT1hIUzl2bXU5Ym05dG5qUktpTzN4ZXc?oc=5" target="_blank" rel="noopener">ET Government ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Storyboard18</small><b>Storyboard18</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=moneycontrol.com&amp;sz=256" alt="Storyboard18" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Storyboard18</em></div></div>
+  <div class="body">
+    <h3>Gen Z Demands Active Listening from Brands Over Manufactured Coolness, Say Marketers</h3>
+    <p>Marketers speaking at Storyboard18&#x27;s &#x27;Beyond Advertising&#x27; discussions highlight that Gen Z consumers are no longer swayed by traditional, manufactured attempts at brand coolness. Instead of superficial marketing campaigns trying to dictate trends, this demographic expects brands to actively listen to their preferences and values.</p><p>Industry experts note that engaging successfully with Gen Z requires authenticity, two-way communication, and cultural relevance rather than top-down messaging. Brands are being urged to shift their strategies from mere promotion to genuine engagement and responsiveness.</p><p>Moving forward, marketers will need to rethink their campaign playbooks to align with Gen Z&#x27;s demand for transparency and active participation. Building lasting brand loyalty in this segment will depend heavily on whether companies can transition from talking at consumers to truly listening to them.</p>
+    <div class="why"><b>Why it matters</b>For performance and brand marketers, this means shifting budgets and creative strategies away from loud, one-way promotional pushes toward community engagement and listening mechanisms. Brands must foster genuine dialogues to earn the trust of Gen Z consumers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQWTlTVUMySkJfdXZNdW5xREk1ZHdHQ0tPTDdQeUJ0Nk1MRHF4aTBySjVlYWZ6Y1JhNUl0VGRsZldGMDJfSUZsN3BSR0YxMmtNeXVPS0h6RkZSZmsySjEzNGNCQzluaVN5MDhhSmNYelh5YTdhSTZ5d1VScXlHczR5SUFpOXNZbUUyelNwMnFUWDlmbFFFLTlWWTZ1UmY0cHhMb2UwQVZGZ1I1V1NobGl6ekNLaGrSAboBQVVfeXFMTkFBWHFaUU84d0dSYkw3RXhJbGc0QjBmTGxEeDRYd2F0QWNjQUZMTDRpanRHV2RwV0kyOHpsVS1sMDlqWTVsMnY4VFp1QTdBSUFMdDcyOXNMMGpmYkYzQnJyeGNmQkZqdVpIZjEtNjhRTWFBdTdtNXY0bWV6bmFVc01BUXNHcGJPclRaaXIwa285ZFVGTVNBQTNwQU9ScTdLRmF1ZDB0N19vRHBRanBYbTRqenBhQlR6TC13?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Reuters</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>India factory growth hits nine-month high in November driven by resilient demand</h3>
+    <p>India&#x27;s factory growth accelerated to a nine-month high in November, according to the latest Purchasing Managers&#x27; Index (PMI) data released by Reuters. The expansion was primarily driven by strong and resilient domestic demand, signaling robust economic momentum heading into the final stretch of the year.</p><p>The PMI data highlights consistent resilience in manufacturing activity despite broader global economic headwinds. This sustained factory output underscores strong consumer appetite and production capacities across Indian industries.</p><p>Looking ahead, sustaining this growth trajectory will depend on continued domestic consumption and steady input costs. Policymakers and businesses will be monitoring whether this demand momentum persists into the upcoming quarters.</p>
+    <div class="why"><b>Why it matters</b>A thriving manufacturing sector indicates healthy consumer spending power and confidence. Marketers should leverage this upbeat sentiment by aligning campaigns with strong domestic demand and rising purchasing aspirations.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxQZGx5cHc1eHNUOFl0Rk0zQ21hQnF4c3I4VGExaHZxMFp4UnZhY18tMmRZWnFkQWZMdkpfM3ZJb0FGLUxoS3JweVRWUXpMQzFwcy1YM2g4VXMyMUtfZklNWlBpOThoODVWWFlyQk5CQlBBZ2V3NURUamc2bjBUdm9qVEJZNWRuMlBtYUxvQWJRNnRXRHNSUy1pUTljNWJZdUNVZm1aX2g5N1F4VUtmdldyak11NHdiX1BwWnQ0dEctLWxWZ1E?oc=5" target="_blank" rel="noopener">Reuters ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Utkarsh Classes</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>India&#x27;s industrial production growth surges to 13.2% in October</h3>
+    <p>India&#x27;s Industrial Production experienced a massive surge, climbing to 13.2% in October, according to data shared by Utkarsh Classes. This notable uptick reflects substantial expansion across core industrial and manufacturing segments during the festive period.</p><p>The double-digit growth rate points to heightened economic activity and increased output across various sectors. Such sharp spikes are typically indicative of strong seasonal demand and accelerated industrial operations.</p><p>Future reports will determine if this high growth rate can normalize into sustainable long-term expansion. Industrial stakeholders will be watching upcoming output data to gauge post-festive demand trends.</p>
+    <div class="why"><b>Why it matters</b>A massive surge in industrial production highlights peak economic activity that brands can capitalize on during high-demand seasons. Performance marketers should scale up media investments to capture heightened consumer and B2B intent during such growth phases.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVljR3pUVlppaTNaMXhDT3pPT2NiaV90ODJHTXl0MTdIWUNLdGJ4TzBqdWNPRkhDOEROa203VVNMbWRfMlZyS3RMTW9DYXJJVkFBdlV1N1pCUm00OGM0XzBxUUJYbmI3Q21zWXJWM3NnOWs2V0Yyb2pqX2lMUmFwTUtvN0t1NVpFYmpKaWxiS3gtajVaUkZwX3dYQ2dqc05mTk9SY1pQbzdHblFfXzQ4aHJORTk?oc=5" target="_blank" rel="noopener">Utkarsh Classes ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Indian Television Dot Com</small><b>Apple</b></div></div>
+  <div class="body">
+    <h3>Gunjit Jain Leaves Colgate-Palmolive After 18 Years to Join Apple India as Marketing Head</h3>
+    <p>Gunjit Jain has made a major career move by exiting Colgate-Palmolive after a tenure of 18 years. He is joining Apple India as the new marketing head.</p><p>During his nearly two decades at Colgate-Palmolive, Jain built extensive experience in brand management and strategic marketing. His transition to Apple India marks a significant leadership shift for the tech giant&#x27;s operations in the country.</p>
+    <div class="why"><b>Why it matters</b>This high-profile leadership transition highlights how major global tech brands are doubling down on seasoned FMCG talent to scale their localized marketing strategies in India. Marketers should note how deep brand-building expertise from traditional consumer goods is increasingly valued by consumer tech giants.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNRGdjdjEyWDk0SWdqdDVLQkRIUGo4NVhIenJXaUV4eXMxQ1FXeENZZllxRk45eWVGREh2alFXTU0xUUxXcmMxRFN3V2RUejExeVlXdGxTQ3NFUkxJQmh2MjN1VDdpd1ZBTWRoSnZwSGtSTWRHb0RqenRBLTBpVE5iQ1JUcXVoLWpjTGExM1pkczdvd01QRE9DR2FDeU1YRVdWUE5BR3MxWHhFOEh4TTM3ZWV3YkFnWGQ1blRzbDdQZw?oc=5" target="_blank" rel="noopener">Indian Television Dot Com ↗</a>
+  </div>
+</article>
+  
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-01.html">Today</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a><a href="2026-11-02.html">Mon, 02 Nov</a><a href="2026-11-01.html">Sun, 01 Nov</a></div>
+  </section>
+  <footer>Updated 01 Dec 2026, 09:57 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
