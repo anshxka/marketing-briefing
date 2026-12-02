@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Thursday, 03 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Thursday, 03 December 2026 · <b>15 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Artificial intelligence is rapidly shifting from a buzzword to an operational reality for Indian marketers, with new tools like Zeno AI and multi-agent systems being deployed to solve deep personalization and bandwidth constraints at scale.</li><li>Brand strategy in India is experiencing a dual evolution, balancing the skyrocketing commercial value of elite creator partnerships with quick-commerce exclusivity models that redefine direct-to-consumer product launches.</li><li>Broader business forces, from surging creator pricing and shifting Gen Z consumption habits to rapid quick-commerce adoption, demand that brand and performance leaders prioritize agility and cultural relevance.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your current influencer roster to pivot away from one-off transactional posts and test a long-term brand partnership model with a mid-tier creator, leveraging quick-commerce exclusivity if launching a new SKU.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>15</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>3</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>3</span></button></nav>
+  <main><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Business Standard</small><b>Netcore</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=netcorecloud.com&amp;sz=256" alt="Netcore" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Netcore</em></div></div>
+  <div class="body">
+    <h3>Netcore launches Zeno AI super agent and engines for 1:1 personalization</h3>
+    <p>Netcore has launched Zeno, an AI super agent designed to help brands personalize and build one-to-one content across all marketing channels. The new offering includes a Decisioning Engine and a Content Agent.</p><p>The tools are built to streamline how marketers interact with consumers at scale by automating decision-making and content creation. This release aims to address the growing demand for hyper-personalized digital experiences across diverse customer touchpoints.</p><p>As adoption grows, brands will look to integrate such AI agents into their broader martech stacks to drive engagement and efficiency. Netcore plans to position Zeno as a central pillar for omnichannel customer communication.</p>
+    <div class="why"><b>Why it matters</b>This launch highlights the rapid shift toward autonomous AI agents in campaign management. Marketers should evaluate how such decisioning engines can reduce manual segmentation and improve real-time relevance.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiugJBVV95cUxQM1FGT2JZd2JxZnJzOGh5ZXAwVVktNXFCUjRucW1VSTJtMmFLYXNIakxxSUJ4cS1oa05nRjFfc3RnSkVpRVcwemhLSmZ3bG1WVkVtZFh2OHFMUnFxaVdwUW5YdmZ3WXR1a3NxVXFod2hwaU5yeDVOZEJRalQzaXZacUdNdkQ1TUtJMmluaWhaLVhEeldnM3RoT283RDVVQm42WXBJa3VFb2Y5RWRKZXNROURlOElEQldqM19yZzRhOVp6Q0s5YXFkbHpkdVFWczdHUHVqVFJEWldyVlZQTW5yMzYxc3EwWnVMemtDSzZqcWcwc19ncEZpX2g0M2RMMGlFM3dqYWZ4NEFpMTRHa1J1Y210STY2aEUyTGdvNlJfcDJEeTdWazNSSzZmWVRhWWtRT0hxT0lxbGpMQdIBugJBVV95cUxQM1FGT2JZd2JxZnJzOGh5ZXAwVVktNXFCUjRucW1VSTJtMmFLYXNIakxxSUJ4cS1oa05nRjFfc3RnSkVpRVcwemhLSmZ3bG1WVkVtZFh2OHFMUnFxaVdwUW5YdmZ3WXR1a3NxVXFod2hwaU5yeDVOZEJRalQzaXZacUdNdkQ1TUtJMmluaWhaLVhEeldnM3RoT283RDVVQm42WXBJa3VFb2Y5RWRKZXNROURlOElEQldqM19yZzRhOVp6Q0s5YXFkbHpkdVFWczdHUHVqVFJEWldyVlZQTW5yMzYxc3EwWnVMemtDSzZqcWcwc19ncEZpX2g0M2RMMGlFM3dqYWZ4NEFpMTRHa1J1Y210STY2aEUyTGdvNlJfcDJEeTdWazNSSzZmWVRhWWtRT0hxT0lxbGpMQQ?oc=5" target="_blank" rel="noopener">Business Standard ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Exchange4Media</small><b>OptimizeGEO</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=optimizegeo.com&amp;sz=256" alt="OptimizeGEO" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>OptimizeGEO</em></div></div>
+  <div class="body">
+    <h3>OptimizeGEO and Saptharushi partner to connect AI demand intelligence with audience activation</h3>
+    <p>OptimizeGEO and Saptharushi have announced a strategic partnership to link AI-led demand intelligence directly with audience activation strategies.</p><p>The collaboration aims to bridge the gap between understanding consumer demand signals using artificial intelligence and executing targeted marketing campaigns effectively. By combining their capabilities, the partners hope to offer a more seamless workflow for brands looking to leverage data-driven insights.</p><p>Going forward, the alliance will focus on helping organizations translate complex data into actionable audience engagement. Both companies expect this integration to improve the precision of modern digital campaigns.</p>
+    <div class="why"><b>Why it matters</b>Bridging demand intelligence with execution is critical for reducing waste in digital ad spend. Brands should watch how integrated data-activation partnerships can sharpen their targeting accuracy.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi8wFBVV95cUxPbDZxeGw1dlQtY2tzVnRUMnJzdXVTaW41LWhfR1p1d1J6M1g3eFlpSllsdkJxVktQcG9faXlCUWhTQ0ZwSFVfb1lhYzBmcFZHTjBrZ3p1R2psZE9EVnc3MVlTaUphTHFFSmRaSjI5UUVud0VmYnE3UjEyNEYtQUhCOGpTVTVKYnR3dXlzX1ZuemV3Z1FkMkdYelN0QnptV0dYYVZsLVBxMVc4eUg1NU5xMzY1SkRZb3dYRWhublhlcUFmMGwwalI1YXhGWjU0U1dOUjNyX29ibmtUcThTNDh1MWZ4TzQwbGVFSWJveUx5NFZhZ00?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Cincinnati Enquirer</small><b>AI in marketing &amp; martech</b></div></div>
+  <div class="body">
+    <h3>Parth Kundu builds a 20-agent AI team to solve marketing bandwidth constraints</h3>
+    <p>To tackle common bandwidth limitations in marketing operations, Parth Kundu has built a 20-agent AI team designed to run marketing functions around the clock.</p><p>This multi-agent setup is deployed to handle continuous operational tasks and workflow demands that typically overwhelm human teams. The initiative demonstrates an experimental approach to scaling marketing output without scaling headcount linearly.</p><p>As autonomous agent frameworks become more accessible, more practitioners are likely to test multi-agent structures. This points toward a future where routine campaign execution is largely delegated to specialized AI networks.</p>
+    <div class="why"><b>Why it matters</b>Multi-agent systems represent the next frontier of operational efficiency for lean marketing teams. Marketers should explore how modular AI agents can shoulder repetitive execution tasks.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxPVkpoU3ZrZ3dyckNINTdUdUtaNkt6dGhLQ290YWFjNmJzbHJ2VkwxSWhGc3NXT1FzQnpHbVV1c05lODRaYk5WQWtuUV9LNFZOcGh6dS1pVGdCc2xOZlZ4a05TbllVWFl6ZzZROTBnVldWbzkwaHNDNGVHRWtkS3MxajN5blV0WHJ1Mms1MGhwZ3J4STJFallLUWU1eGtaWEl4YzhodU5FdHRpYllVN1R0dXV0cGlncVRZWGZUOURUMGRRaHRvZHlEUUprUTJUa0thRDV4MDhWb1ZyV1Jfcml3alh6UFJUNlcw?oc=5" target="_blank" rel="noopener">Cincinnati Enquirer ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Jagran Josh</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Indian Creator Brand Post Rates Reach Up to Rs 80 Lakh</h3>
+    <p>A new industry ranking has revealed the brand post fees commanded by India&#x27;s highest-paid digital creators, with individual commercial placement rates reaching as high as Rs 80 lakh.</p><p>The pricing list highlights prominent internet personalities such as Samay Raina and Raj Shamani, comparing the top commercial earners across the creator ecosystem as influencer pricing reaches new highs.</p>
+    <div class="why"><b>Why it matters</b>Soaring creator fees require marketers to rigorously evaluate engagement quality and audience alignment against premium rate cards. As top talent prices approach traditional media benchmarks, brands must ensure campaign ROI justifies these single-post outlays.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPbU9oUlpGdGRkOWMzempMUkU4bUxmRjNLbUh2OE9XTkNPU0ZLRnp6N3hoclpDWnYwa2duVWVSRHhra1djRGR6cVNscURWN0NkazNWaWtuZ1BLY3N3LXlqRVBOWFBpdmJuSGpiNDYzbG9POC1uVktFTTQ4S0MxZ1JFS0haNFFHejZ5YjFnZWRKRGlJYUItSGtSb2pDNDluS0gxTm5sMENCa1htT1g2Yi00aWFiTzdHZEQzbWsta0FoSHBMY21OMmVwLVpTd0MyNjJBQ0xUTEtKSGNCNE1adVNaODdDaUhHUWMyVldCbFpaZ2VlcGFHU3J1dW40UdIBggJBVV95cUxQbW84RkZFMzhlNldkTy1wR1BvWUVkWW95eHZqdnZSWnNvSEh5NjRYTTBpZklyWUpRS1M1VkVzOXl4MDdxQmlIejZXMkxULXN0X2lEa3U3azBqQXpwQTVUck96WGNvNEdCdGo2V29YMXVDZUlaeS1wTXZaUGhwNExkRDZvYWxnV1NXWHFXdkVhcEo4SXBwUkc4V25pQnFkM3BnNGhWSXZYMzBtdVNKR0R6NDJ4Z0hsbHBQeTYxNEkzcXI0S2R1aVpiSzRkcmI2Q05iQVNYazVTbDRtVUo5dkJwaGIyeHVrNG1PR1RjbE1sbkRMY3E4THdBWVI2Zk1WSUJ1R0E?oc=5" target="_blank" rel="noopener">Jagran Josh ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>ET BrandEquity</small><b>Rockstar Games</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136345319,imgsize-326414,width-1200,height=627,overlay-etbrandequity,resizemode-75/digital/india-didnt-play-gta-vi-it-watched-5-lessons-for-brands.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Why GTA VI’s Livestream Phenomenon Captured Millions of Non-Playing Indian Fans</h3>
+    <p>While Rockstar Games&#x27; parent company Take-Two projected $3.79 billion in day-one sales for GTA VI, the game included zero in-game ad inventory or commercial promotions. In India, where high console costs like the Rs 70,000 PS5 prevent broad ownership, audiences treated the release as a spectator event, gathering in packed venues and congregating on digital platforms to watch rather than play.</p><p>On launch day, top Indian creators CarryMinati and Mythpat each crossed 13 million views during nearly 10-hour livestreams. Hundreds of streamers across multiple Indian languages and gaming genres broadcasted the title, supported by game features that allowed players to mute licensed audio to prevent copyright strikes.</p><p>Instead of relying on ephemeral social memes, forward-looking advertisers integrated directly into the creator broadcasts. Reliance&#x27;s Campa Extra partnered with prominent creators—including members of esports clan S8UL—to fuel live marathon sessions, placing the beverage directly on creator desks to stay embedded within the broadcast rather than relying on skippable commercial interruptions.</p>
+    <div class="why"><b>Why it matters</b>Livestreams are emerging as high-retention digital stadiums where audiences engage for hours rather than scrolling past in seconds. Marketers must build contextual, organic integrations into streams rather than disrupting viewers with interruptive ad formats.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/digital/india-didnt-play-gta-vi-it-watched-5-lessons-for-brands/136345319" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Social Samosa</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Marketers Shift Creator Strategies Toward Long-Term Brand Partnerships</h3>
+    <p>Brands are moving away from isolated, campaign-based creator activations in favor of structured, long-term commercial partnerships.</p><p>This strategic adjustment reflects an evolving creator economy where advertisers seek deeper brand affinity and sustained engagement instead of transactional, one-off promotional posts.</p>
+    <div class="why"><b>Why it matters</b>Long-term creator alignments help brands generate greater audience trust and authenticity compared to sporadic, one-off product pushes. Marketers should consider multi-month ambassador models to build compounding brand equity across targeted digital communities.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNa2JjTGxjajFXVThfcS1sOUJ3TGgtTm8teFY1RmtpYkJwcnphTkI0UWVlSkFGSjhDbE5za3l5QS1VYkhyS2JUdTJkd3dNbUhoN2pYaVFkcVB3RW8zbU1YTVZlNjVlUHlabnJZM0hTem9JMF9iX3NRSEpVRWplQVVBT213MkpjYVppalpMNkQxbWQ1aEVmdl9ZV2VmR1ZWTjhmQjZOT1hnUTNyclpfSGx3XzROMF9QUmvSAbcBQVVfeXFMTWtiY0xsY2oxV1U4X3EtbDlCd0xoLU5vLXhWNUZraWJCcHJ6YU5CNFFlZUpBRko4Q2xOc2t5eUEtVWJIcktiVHUyZHd3TW1IaDdqWGlRZHFQd0VvM21NWE1WZTY1ZVB5Wm5yWTNIU3pvSTBfYl9zUUhKVUVqZUFVQU9tdzJKY2FaaWpaTDZEMW1kNWhFZnZfWVdlZkdWVk44ZkI2Tk9YZ1EzcnJaX0hsd180TjBfUFJr?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>BW Marketing World</small><b>Coca-Cola</b></div></div>
+  <div class="body">
+    <h3>Coca-Cola introduces Zero Zero to India exclusively via quick commerce</h3>
+    <p>Beverage major Coca-Cola has expanded its Indian portfolio by launching a new offering named Zero Zero. In a strategic distribution move, the company has chosen to make the product available exclusively through quick commerce channels.</p><p>This launch highlights the growing importance of quick commerce platforms as primary retail destinations for new product introductions and niche inventory in the Indian market.</p>
+    <div class="why"><b>Why it matters</b>Marketers should note how legacy brands are leveraging quick commerce for exclusive product drops to capture immediate, high-intent urban consumers. This shift demonstrates that rapid-delivery platforms are no longer just for convenience items, but viable launchpads for brand innovation.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxObmYzTlFWdENBR3prdTJQZVZIemd1MkJLZGZSMUhJSFN3WjlrV1NSdGlWNHMtTjdVWnNZOG9CQkRwdUxnMkhkWV9NejNYNjUwRkJEbFJrV0V1c0JXWmxkWktQQ1V1WDNqVklfWFdNcld3T3RiUHZQTlpOOUEzVkhNa2lQWGRrTzcwSE9SclJSNGhKV2RUV2lNZ2ZwVktNeGI4dGZWeWNzSFo4NVhiaVl3VHdKcF9TNTNYT0hVOElEZmFwZw?oc=5" target="_blank" rel="noopener">BW Marketing World ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>YourStory.com</small><b>Secret Alchemist</b></div></div>
+  <div class="body">
+    <h3>Perfume brand Secret Alchemist, backed by Samantha Ruth Prabhu, raises $6M in funding</h3>
+    <p>Secret Alchemist, a perfume brand associated with actress Samantha Ruth Prabhu, has successfully raised $6 million in a new funding round. The capital infusion will support the brand&#x27;s growth and expansion initiatives in the competitive fragrance market.</p><p>Celebrity-backed D2C brands continue to attract significant investor interest in India, leveraging personal brand equity to scale rapidly across digital and retail channels.</p>
+    <div class="why"><b>Why it matters</b>For D2C brand builders, this funding highlights the potent combination of celebrity backing and targeted lifestyle positioning to secure venture capital. Marketers can observe how personal influence accelerates consumer trust and funding viability in crowded categories.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxNdjZFT1k2MDBORXA1a1lqQXRBNzJPellJZ2otR3ZzZ2xOamNvTWx2UEt3R1M0LXlCb0c3d05LX3FoZEg0NzVETmlPNGdyVG1KWG5QZUV1MlF4XzNESTM3ams0N0Z5aUU1VmlzcUNvekN5Ul8ybk94cm9FMWlJLWFVOFZLT1JTWlpPb2hSc0pn?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>ET Retail</small><b>Acerpure</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=acerpure.com&amp;sz=256" alt="Acerpure" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Acerpure</em></div></div>
+  <div class="body">
+    <h3>Acerpure enters washing machine segment and launches new AC range in India</h3>
+    <p>Acerpure has officially entered the washing machine market in India while simultaneously expanding its consumer durables footprint with a new range of air conditioners. This move marks a significant diversification for the brand into major household appliances.</p><p>The expansion comes as brands look to capture growing consumer demand for smart and efficient home appliances across Indian households.</p>
+    <div class="why"><b>Why it matters</b>Brand marketers should watch how tech-adjacent companies leverage brand equity to cross over into traditional consumer durables. Success in this category requires balancing established consumer trust with robust after-sales service and competitive feature sets.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisAJBVV95cUxPczVSc0w5LVRPVTVwSVlFRUYtdWZhVDhFX0Vick0tZG1ZS1FiNDVtbVJCX2V5Wk5NdDJlSUFxbHJYZmw2THM0cEJFeEVzNkdCR0pXNGpBZXpNQUlKQnh3UklIQVJTVkcwbmxrdTFja1NxUVd2dHhFSEZGZjFVclZBakZ5RzY3NVFQM25VZXkwVjBFZklwejBNWURWSlNqbXR5VE9Wdk56ekRSWFlaaE9hbDVZdUdYWE5fc0l2MUVMb2VHN3FfU1daNzZKZjNIdzhaakVnOTZjUDhTdDdrT1Z3WXB6Wjczc1pLd3ZnRnd2cXRfOTI4VTBTSTVpcHRzSVdzLVRJa0t2RTR3ZGFja3BkWEpoNFNpRmlxN1J1OXN4TnBySDljc09GcHBTTnl2eU130gG2AkFVX3lxTE1veFNlLUVOYlU3WjNtTUVwMHhBZ2M2ckJhUTVpSm14aUMzZXFjWFJ2Wi1HaHR1dFNtdk5LVFl3bnpYZ3hKNXpNaDFrWHlrNlpCbFZJV3ZTalJWRHJwc2hVbW1tZ3YzVVNPUldFX3RKTlBiQWpGWmFuNVl4RWdkbG9EVHR0N0hfYmJxckFnY0Y0cUdfeVBVZFNnMlp5TkItemRaNUd2VkZRNV9tamh6LWJLLWdGVTNoTnlpaEoyWVM3aXcxcW1GX0pTOEVBT2VLTlBqRFpodzdxYzZUczNVWlpCTkhpQkZDTWNYeUZENEx0czNNSHBfeWZoaE5XZkN4SnNxQ1dqaFJCMG9zV1lZclRubTh1Nkp1WFJKRVlLd29jZzl5emkxaDZoM1dVN1RzTU1WN1J4dFE?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Aabkari Times</small><b>Pernod Ricard</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=pernod-ricard.com&amp;sz=256" alt="Pernod Ricard" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Pernod Ricard</em></div></div>
+  <div class="body">
+    <h3>Pernod Ricard India CMO Debasree Dasgupta Highlights Gen Z Shifts in Drinking Culture</h3>
+    <p>Gen Z consumers are actively reshaping India&#x27;s traditional drinking culture, introducing new preferences and consumption patterns that beverage brands must adapt to. Debasree Dasgupta, Chief Marketing Officer of Pernod Ricard India, recently shed light on these emerging shifts during a discussion covered by Aabkari Times.</p><p>The evolution in how younger demographics approach alcohol consumption highlights changing lifestyle choices, social habits, and brand interactions in the country&#x27;s alcoholic beverage market.</p><p>As these trends take root, brands will need to continuously monitor and adapt their marketing and product strategies to stay relevant with the evolving preferences of younger Indian consumers.</p>
+    <div class="why"><b>Why it matters</b>Marketers must understand how generational shifts in consumer behavior impact traditional categories. Adapting brand narratives to align with Gen Z values will be critical for long-term category relevance.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirAFBVV95cUxQdXNYd0k0QXVITUw2ckk2QzlFbnpobnRxUU1taDAycGU5NXRsX1JHcGpsa2NON3VWZzRrNjBNYTVfd1pRcWZUM2FnUFc0TEx3S2hiZkQ5TVRvWUFCQUNHclZxR24zdkVrQXgzNzJSUmp2UXVCeng4bTZDaVBnWTU5Wl9WNHVuWGNoR204ZHlDR2tqV1RTTHFuYVhWWTVWLU0ydGw5MmFLdUNUSGNi?oc=5" target="_blank" rel="noopener">Aabkari Times ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Indian Retailer</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Top 5 Consumer Trends Reshaping Daily Staples Shopping in India by 2026</h3>
+    <p>A recent analysis by Indian Retailer outlines the top five consumer trends that are set to transform how Indian shoppers purchase daily staples heading into 2026. These changing patterns reflect broader shifts in retail, technology adoption, and consumer expectations across the country.</p><p>As convenience, digital integration, and shifting household priorities take center stage, traditional retail models are facing mounting pressure to evolve alongside modern shopper demands.</p><p>Retailers and grocery brands will need to align their supply chains, omnichannel presence, and value propositions with these upcoming trends to capture market share in the near future.</p>
+    <div class="why"><b>Why it matters</b>Grocery and retail brands must future-proof their operations by anticipating structural shifts in consumer purchasing habits. Staying ahead of retail trends ensures better alignment with digital-first and convenience-driven shoppers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxOVG9sTGdVUXlUUlNxVnM3bUxsS21maHF6MHNvbDlOV1FBbVR3QVFaNTNVSTNVWUFnamhpaUVrQW44WFB0dGFJUU1UZHNPWGpkVW8zRDNsUE9USndaTXdUUzQxbzZjaTYzdmV0RUk3ZWtmbDBLTmpRTGZKNl81ZGdMNlgwWUtralJuRHV4YnlRSkQweVRmR1ZfbkkxSXdfajE0Q3BCcmtESUgxSnI1Wm9fbnVUazdlVmVJT3ZlWnY3MVZuQUR1ejVkWFFR?oc=5" target="_blank" rel="noopener">Indian Retailer ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Fibre2Fashion</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>NRF Reports Record US Holiday Shoppers Signalling Resilient Consumer Spending</h3>
+    <p>Data from the National Retail Federation (NRF) indicates a record number of US holiday shoppers, pointing toward a surprisingly resilient consumer spending environment. Despite economic uncertainties, retail participation remained strong throughout the holiday season.</p><p>This robust engagement highlights sustained consumer confidence and purchasing power in the United States, defying earlier cautious projections from various market analysts.</p><p>Brands and retail strategists will analyze these festive turnout figures to gauge inventory clearance, consumer resilience, and baseline spending trends heading into the next fiscal period.</p>
+    <div class="why"><b>Why it matters</b>Global consumer resilience indicators provide valuable macro context for cross-border brands and exporters watching international demand. Strong holiday indicators suggest that consumer spending power remains adaptable despite economic headwinds.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxQdEdLYlBVcjlkYjRQZmhMNzJhUUdZMHRrRkZJVWlQV2tEcjNSdkhPaTJ0cFc1MG9BME1KM3NqOVVvelhoTi01eV8yRk84RWhYUDJ5SGlDMDYxTjdNNV9fUWVMcUV5QkxGUWJtNDBLTjNMQzBxYTZ0a3dwWWc2MGJEdF9aa29rODl5Y2hYLUIyNDN6VkJGM0N6ejl6UGFNYks0RjFFR3Z6c2V4Q0dHWDJERkJ6RXBtSVY5Ul9ZWVdLeWtwc0lNMjNNNjFGZEhTZmRlUXBWZEhCd0F6dDhpREs3Q2FvWlNoRVZtaTZTWWYyZlcwc0U2?oc=5" target="_blank" rel="noopener">Fibre2Fashion ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>BW Marketing World</small><b>Case studies, jobs &amp; competitor intel</b></div></div>
+  <div class="body">
+    <h3>Revolving Doors: Why The CMO Seat Keeps Changing Hands</h3>
+    <p>The position of the Chief Marketing Officer continues to experience frequent leadership changes across organizations, leading to discussions about job stability and evolving expectations at the top.</p><p>As business landscapes shift, companies are constantly re-evaluating the role and impact of marketing leadership in driving growth and navigating market complexities.</p>
+    <div class="why"><b>Why it matters</b>Marketers must demonstrate agility and measurable business impact to secure executive longevity. Brand leaders should align marketing strategies closely with overarching financial goals to prove their ongoing value.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPMy16VVI4LThWWjByV08xbEhYcnlHZzNnOFhlcTJqeGUxYmhhQUM4akxuTXlHN3hfM0lhajEzWTBsZlBaZnRRc290b3NMd08wYjg4dDJmZUpPdC12Z3hvX1RjWTZqa0J3eUVhaE1MUWRfeG4yU1lJTUpQM1V1UGVDOEZDNXRWWXM1ajJZMFRwMkZwUkN5QmVmMFVNLXo0ZE9OYkVV?oc=5" target="_blank" rel="noopener">BW Marketing World ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Storyboard18</small><b>Redseer</b></div></div>
+  <div class="body">
+    <h3>India’s strategy consulting market could quadruple to $6–7 billion: Redseer</h3>
+    <p>A recent report by Redseer indicates that India&#x27;s strategy consulting market has the potential to quadruple, reaching a valuation of $6 billion to $7 billion.</p><p>This projected growth highlights the increasing reliance of Indian businesses on strategic advisory services as they scale operations, enter new markets, and navigate complex economic environments.</p><p>As the consulting sector expands, organizations across industries are expected to invest more heavily in expert guidance to optimize their business models and secure a competitive advantage.</p>
+    <div class="why"><b>Why it matters</b>The boom in strategy consulting signals that Indian businesses are investing heavily in expert guidance for expansion and transformation. Brands and marketers should anticipate increased competition and more sophisticated market strategies from rivals backed by top-tier consulting.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNZVlvbmNTVm1zV2lvd01CakJ4bDl0OElFcXU2cExyNUJGQWx3dFd1LUVHMl90MWNsVFJQdWpqMnljSktVWFNjalJSQ2xnWWFUTzFXU25uR2U4WU1uNm51cWVHekotN0VGdjB3MklqeWVzNS1wN0NCY0d4U28xX1h5cHgyMEtERl8zc3BmZHhKa1lOYmIxTHA5Nm9kLUt0VzNPWUFpR0ZYa05JS1NRbWo5SWJwZ1lRVHl6Nk9JZTNVUEhYczEzTzBr0gHMAUFVX3lxTE1WQWJYMllvMllyQ3VwdnMxNldoTDBkb2NkY3ZKWjRvN19UdjVFdy1iN2RKd0pyVVRGRzh1QzZzM05STTctUDlXOWJlS1hjdHB4Ylk4NXBxNzl5dDd6UlNyYnZwMjI1a3I3X2xSc2pQVkdzRWdMOEUxd2dFQ2NETmVSaDN4TFdGN2dQTEpPYUFIUFRLVG5ETGEzUVJQT1EzbUJOWEdiSDdEWWlkQzBvMHdvSXpTY2F0Y0JVZnVMVHhXNFNVWlZkMHFUOVM1Rg?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Indian Television Dot Com</small><b>Case studies, jobs &amp; competitor intel</b></div></div>
+  <div class="body">
+    <h3>Human insight over algorithms: What India Brand Summit 2026 Taught Marketers</h3>
+    <p>The India Brand Summit 2026 emphasized the critical need for marketers to prioritize human insight over relying solely on algorithms.</p><p>Industry discussions at the event focused on balancing technological capabilities with genuine consumer understanding to build deeper, more authentic connections with audiences.</p>
+    <div class="why"><b>Why it matters</b>Marketers should not let data automation completely overshadow empathy and cultural nuance in campaign planning. Balancing technical data with human intuition remains essential for impactful brand storytelling.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxPZ0dQMWp2OWdQRFN2TkFDZC03V2VUSmZJREpQS3cyRmZkdkd1Q2Y2bk1BWmlSaDY1Z3VLMEZ4RGhBTk8tQTVyS1ZOX1ZndGxFQXl6RHh5aTR0MUFHLWp2dkZBT3hzNlNYQ01MYm1lcDhaMks4a1BnYnNqci1BQW5XVHhBbklDUlIzY3JsZlg0ZVFDLWRCTDdOaENXOGdRLTJiVmt1SmpFdnR2a1pBY0gyRUhB?oc=5" target="_blank" rel="noopener">Indian Television Dot Com ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-03.html">Today</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a><a href="2026-11-02.html">Mon, 02 Nov</a></div>
+  </section>
+  <footer>Updated 03 Dec 2026, 03:22 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
