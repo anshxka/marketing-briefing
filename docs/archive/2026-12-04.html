@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Friday, 04 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Friday, 04 December 2026 · <b>15 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Artificial intelligence is rapidly democratizing advanced marketing capabilities, with platforms like Google, Snapchat, and conversational agents making AI-driven campaign management and bot assistance universally accessible to brands of all sizes.</li><li>India&#x27;s digital economy is maturing through localized shifts, as regional creators capture mass attention and government policies prioritize digital infrastructure, gaming, and the creator economy.</li><li>Economic bifurcation is starkly visible as quick commerce booms and premium festive demand surges, while mass-market recovery lags and regulatory scrutiny intensifies around compliance and dark patterns.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s digital touchpoints and ad campaigns this week to ensure zero reliance on dark patterns while testing a localized creator partnership or conversational AI agent to engage regional audiences.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>15</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>2</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>2</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>2</span></button></nav>
+  <main><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>TheWire.in</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Emergent and Google Partner to Bring AI-Run Ad Campaigns to Emergent Businesses</h3>
+    <p>Emergent and Google have teamed up to introduce AI-run advertising campaigns specifically for businesses built on the Emergent platform. This collaboration aims to leverage artificial intelligence to automate and streamline the advertising process for these companies.</p><p>By integrating Google&#x27;s advanced AI capabilities, businesses operating on Emergent can now deploy and manage ad campaigns with greater efficiency. The initiative is designed to simplify digital marketing efforts for brands using the platform, reducing manual overhead.</p><p>As this integration rolls out, more details are expected regarding its adoption rates and performance outcomes for businesses utilizing the new AI-driven tools.</p>
+    <div class="why"><b>Why it matters</b>This partnership highlights the growing trend of embedding advanced AI automation directly into platform ecosystems to simplify media buying. Brands operating on similar platforms should look out for such integrations to reduce campaign setup friction and improve operational efficiency.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPdTA3VFl2NTlCOWJ3MVc5MDFrNzBJMThfaElwVFpYQ0RmNXBzZlNxR292OVNrMWgtd29FRFc1TUlRby10SDd4LU9qRmEwcGxhYTFGb2d5S3RwUHRGZHk4QWVHc2lLMlowZ0ZOUDVhbnN6djBLSnktOFdGYkNXeWplMkhWYTR5NFhYa1QwTHRQNkVXNVNVR3JMWlF3d0JZaXJSTHhHWFBkY0dKR3hhcGJ6NXVoUkZSMXdZaGREaTR2Y29ZbnFnMGR3UkZnWVJwck91ckZ5bmZwazZZc3FU0gHcAUFVX3lxTE91MDdUWXY1OUI5YncxVzkwMWs3MEkxOF9oSXBUWlhDRGY1cHNmU3FHb3Y5U2sxaC13b0VEVzVNSVFvLXRIN3gtT2pGYTBwbGFhMUZvZ3lLdHBQdEZkeThBZUdzaUsyWjBnRk5QNWFuc3p2MEtKeS04V0ZiQ1d5amUySFZhNHk0WFhrVDBMdFA2RVc1U1VHckxaUXd3QllpclJMeEdYUGRjR0pHeGFwYno1dWhSRlIxd1loZERpNHZjb1lucWcwZHdSRmdZUnByT3VyRnluZnBrNllzcVQ?oc=5" target="_blank" rel="noopener">TheWire.in ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>https://www.thecurrent.com/</small><b>AI in marketing &amp; martech</b></div></div>
+  <div class="body">
+    <h3>Exploring the Potential of Conversational AI Agents in Advertising</h3>
+    <p>Industry discussions are increasingly focusing on whether conversational AI agents will represent the next major evolution in advertising. As artificial intelligence technology advances, the potential for interactive, dialogue-based brand engagement is gaining attention.</p><p>While specific metrics or product rollouts were not detailed, the conversation centers on shifting from static ad placements to dynamic, two-way conversational experiences between consumers and brands.</p>
+    <div class="why"><b>Why it matters</b>Marketers should monitor the rise of conversational interfaces as potential new touchpoints for consumer engagement. Understanding how to integrate brand messaging into AI-driven dialogue will be crucial for future interactive campaigns.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQVXVGd3AyT0tUd2xzenRGdGlDckdDNWpOaFBuOWJUMTNfYk53YVN2eGhJZ3hyYi0wUkFRQ1JuTFRvb21pby1ZVDdSRDJvM21ydGJ2OUNieHNsb0ZvOWJMWlRLb1JHamZsbE02TDcwY0laWjZ5MHVNbFZQWXB3Zk1wdXZwcFNCN1FoS05Sd0ZWWjRkR3h1VGpBR2FkVTFsdnZBcjFIdFd6MVo3bFpjN1E?oc=5" target="_blank" rel="noopener">https://www.thecurrent.com/ ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Marketing Dive</small><b>Snapchat</b></div></div>
+  <div class="body">
+    <h3>Snapchat Expands AI-Powered Bot Assistance to All Advertisers</h3>
+    <p>Snapchat has expanded its AI-powered bot assistance tool, making it available to all advertisers globally. Housed within the Snapchat Ads Manager, the feature is engineered to provide practical guidance on campaign set-up.</p><p>In addition to setup support, the AI tool is built to streamline the overall ad creation process for marketers utilizing the platform. This rollout opens up automated assistance to a broader base of users managing campaigns on Snapchat.</p><p>Platforms are increasingly integrating generative AI to lower the barrier to entry for ad creation, and Snapchat&#x27;s wider release points toward continued adoption of automated helpers in campaign managers.</p>
+    <div class="why"><b>Why it matters</b>Platform-native AI assistants are making campaign creation faster and more accessible for media planners of all experience levels. Marketers should leverage these built-in tools within ad managers to optimize workflow efficiency and accelerate campaign deployment.</div>
+    <a class="src" href="https://www.marketingdive.com/news/sociable-snapchat-expands-ai-powered-bot-assistance-to-all-advertisers/876292/" target="_blank" rel="noopener">Marketing Dive ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>DD News</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Maharashtra Government to Prioritize Gaming, Creator Economy, and Digital Infrastructure</h3>
+    <p>Chief Minister Devendra Fadnavis announced that Maharashtra will prioritize the gaming sector, the creator economy, and digital infrastructure.</p><p>The strategic focus aims to boost technological growth, create new opportunities for digital content creators, and expand the state&#x27;s digital ecosystem.</p><p>Further policy rollouts and infrastructure developments are expected to follow as the state implements these priorities.</p>
+    <div class="why"><b>Why it matters</b>This signals growing government support for digital media and entertainment in India. Marketers should anticipate stronger regional digital infrastructure and new avenues for creator partnerships.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMingFBVV95cUxPVy1lM0d4U1FYQWdzV1F6NUFxdWF0ak54M0ZZR0NWVVdCRDNSTjAxVFZBTEFBcURzLXhlbm12Q3BQZ2dSREdvaF94NTRVYUNyQUFxRlAtQm1IZmxZcWxDcnA4X042OWJMX3F6VHJMaG9QT0dOSTN1NThINUFQOW9QREozVGJRdTZGdkl3am43eXJLUk5vcklralk0T2hUZw?oc=5" target="_blank" rel="noopener">DD News ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Open Magazine</small><b>YouTube</b></div></div>
+  <div class="body">
+    <h3>YouTube&#x27;s Creator Economy Shifts Focus to Local Content and Village Comedy</h3>
+    <p>YouTube&#x27;s creator economy is experiencing a significant shift toward hyper-local content, with creators transitioning from village comedy sketches to global fame.</p><p>This trend highlights the growing appetite for authentic, grassroots storytelling on digital platforms across India.</p><p>As rural creators scale their audiences globally, brands have new opportunities to tap into deeply localized cultural narratives.</p>
+    <div class="why"><b>Why it matters</b>Hyper-local content is proving to be a powerful vehicle for mass engagement and cultural resonance. Brands should look beyond metro audiences and explore authentic collaborations with regional creators.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizgFBVV95cUxQTVA4V3JaVnpMTG5CNGhySlVKZ09lSmR1ODA1bndQbGF4Q1hQbWZXM01XWDZVQmJHSDR6N3FsbGpLc05ISUxPNm9jcFNXT2VxWC1rOEtFSmpDUzlaVHhSSHNsRnZSTmNDQ1RRLV9NWmtuUERXQ0R0RjRlNmZ3XzNfdDFVdXFTLTMyalFRUGREdnJGdi1JTGlLbGRCbTI1dlNJXzVrYW5pclNBaExrYVpOemhLLUNSTlZZVXNLeFc4bTlLZ21fZFJ5SG9iS1ZmUQ?oc=5" target="_blank" rel="noopener">Open Magazine ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>ETCFO.com</small><b>E-commerce, D2C &amp; quick commerce</b></div></div>
+  <div class="body">
+    <h3>Quick Commerce Dark Store Investment Costs Surge 2.5 Times, Report Shows</h3>
+    <p>The quick commerce sector in India is turning increasingly capital-intensive as the financial requirements for setting up and managing dark stores escalate rapidly. According to a recent report by Rubix, investment costs associated with dark stores have surged by 2.5 times.</p><p>This dramatic rise in infrastructural and operational expenses highlights the growing financial pressures on quick commerce players as they race to expand their geographic footprint and densify their delivery networks to meet consumer demand. The intensifying competition has pushed companies to invest heavily in localized warehousing to sustain ultra-fast delivery promises.</p><p>As capital expenditure mounts, the sector is likely to witness closer scrutiny on unit economics and operational efficiencies. Companies will need to balance aggressive expansion with sustainable financial models to manage these rising infrastructure costs moving forward.</p>
+    <div class="why"><b>Why it matters</b>Marketers must recognize that quick commerce economics are shifting from pure growth to capital efficiency, which may impact platform partnerships and margin demands. Brands relying heavily on this channel should prepare for tighter vendor terms as platforms try to offset surging infrastructure costs.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMijAJBVV95cUxPOUdCRWQyc19EU2wzQ2xXWVYtZm12T09LSUJPRGo2Ul80NEhxUTl2SDJQVVJjUWhCNEdlM0dGeHpJLTl0Q3MxNVVrOU83QUtNQ1hHeWo3Z29oVC11LUNjSEt1elNfWlZBWHFjQV8xTlFOSjFpRm1JRUtxNDJ3OXAwXzB6LWVjR1B0Z0FNXzdOZ0J1eGI3V3JVQkJYVEFRRTBWVkhIdE1aSlhtZHl3RXo2QjNpejEzYXNmYkFWenBLaUpzaEYyWkYtMzlUOE96QU1qbUpwWlVKZUpocG1SNU1JczdxaDN2YlFMWEJibVlSb3FyTW9UMmtkeFMwU1JfS2VJQ21JU29fOTRyTE9a0gGSAkFVX3lxTE55RXZ4VlotU1p1NExtblpCbzNkcE9aMF8tRHI5OFg2Vkl6bGEzRWhFUU5xMnk5azA1NGxZN21BMktYd3BYSVd3QWtGc2Vld1JlUHlZVlM5dUM1QVdKWUNiVlhBTHVMRnhaYWw3cUF6LTJHejlKOFdMSGExb2t2eDRoNjdZSTdwLUNhMGt0TUJGbEROWWFaTTY2bUc0MG10Ni1aX01iTS1Sc2UtWVpLMnFGOUIzaFNKVVgtRHlmX1c0YXVPNUpXcVdYbUUwYVNCU1dxM28xejd5Y2UtZ3RRcDVmY2dHcXRtUEd4cGowSWpnZUcxY04wMVlWaXk1cFhSY3hKb0hVbDB2LUpBQ20yVHBlbEE?oc=5" target="_blank" rel="noopener">ETCFO.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Moneycontrol.com</small><b>E-commerce, D2C &amp; quick commerce</b></div></div>
+  <div class="body">
+    <h3>Festive Gig Hiring Jumps 20% to 2.7 Lakh Driven by Quick Commerce Growth</h3>
+    <p>Festive gig hiring in India has experienced a 20 percent increase, reaching 2.7 lakh positions compared to previous periods. This seasonal surge in temporary employment is primarily being propelled by the rapid expansion and high demand within the quick commerce sector.</p><p>As quick commerce platforms scale up operations to manage peak festive order volumes, they are aggressively mobilizing a temporary workforce to handle warehousing, sorting, and last-mile delivery. This sharp rise underscores how critical the quick commerce infrastructure has become for managing festive consumption spikes.</p><p>Looking ahead, the heavy reliance on gig workers during high-demand windows highlights the operational elasticity required in modern retail logistics. Companies will continue to leverage flexible workforces to navigate demand volatility during peak retail seasons.</p>
+    <div class="why"><b>Why it matters</b>This surge demonstrates how quick commerce is reshaping seasonal labor markets and consumer fulfillment during peak shopping windows. Brand marketers should factor in heightened delivery capacities and localized logistics support when planning festive campaign executions.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxONjJwRG5EOEhObllCMlBSZW9ic1AzVXBtWGo2WFFROG9fcnFjX3JWYUVsSnN0MDhlbE9sS0p1bWtlaEhVTWVSVzZ5UXlCdHN0LXNHT0RjaENzbXJ4Nzh2dVRDU0xhc1JucXBqUUlSSHBETG10ZnhNNThhSzlqeGFRaUJlSTJZODhURGtFVE16NWlMbFNPaTZyZEMwTU9LUHFJeEtwemowZHMxUjhwV0RPa0FNeW1UUWx6RVMzM2xmenVWRDJsRThZTjFWQ2tVNGR4YkHSAdcBQVVfeXFMUHpGUENPbHNneHpTdTYzUUdzdV9PLXVkN1hFWmRUVG5yNGxWRTkwMkUxSDljZ3oyNEZUTWVHMnJCV2p3WjktdkNRVXdjeFJ5cmlaS2F6enNjRjdBNWczT0JReE45NlNjRTVKeE1YSE0zbWxDaWF2YnhYLXUyT2hUVjZ1SS1Ta2JYNDR0QkloVVZvSERoRjI0ZS1NRmg4aFQ4TktEQXlxanFUQ0hWZ1VuOWQ2cU5aUWhxZGpqTzZLYURXQWJDRFR4eFQyZkJNTzVFQkowYWtiSGs?oc=5" target="_blank" rel="noopener">Moneycontrol.com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>BW Disrupt</small><b>Riceē</b></div></div>
+  <div class="body">
+    <h3>Actor Huma Qureshi Co-Founds Premium Cosmetics Brand Riceē</h3>
+    <p>Actor Huma Qureshi has co-founded a new premium cosmetics brand named Riceē, marking her official entry into India&#x27;s expanding Direct-to-Consumer (D2C) beauty market.</p><p>The launch positions the brand within the competitive domestic beauty and personal care landscape, which has seen significant traction from celebrity-backed and digital-first labels targeting modern consumers seeking premium offerings.</p><p>With this debut, Riceē aims to carve out a niche in the country&#x27;s booming D2C beauty segment, leveraging celebrity influence and digital marketing strategies to build its customer base.</p>
+    <div class="why"><b>Why it matters</b>The entry of celebrity-backed D2C beauty brands highlights the continued appeal of founder-led storytelling and personal brand equity in capturing consumer mindshare. Marketers in the personal care space must focus on differentiated product propositions and authentic engagement to stand out in a crowded market.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNWHFETGp2bXNYWnk1RWNoRF8wQkZVNEdUYlA3Q2s4SzRxcmFxNlpEM0RVVlFaZXpXMzhLTFFjdWYwdFZqN2J0b2xzOTFLRkU0YXlfemM4NXpCNC1LTlBlOXFCdmpjTGNnS0ZuQVJ6MThoc0RmRmZfZFZZVzJTblF2VUJDdTBlbEpyTFBUaWZieUFYRVllandBMkFQelpEdTJNVzdOcmd6V0I0LXBYMzRXRFJoUTRNV2FxOGVnc0ZLMVJQTFU?oc=5" target="_blank" rel="noopener">BW Disrupt ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>Travelstack</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2025/12/Travel-Plus-social.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Travelstack Tech Raises ₹298 Cr From Anchor Investors Ahead Of IPO</h3>
+    <p>Travel tech company Travelstack Tech has raised ₹298.2 Cr from anchor investors ahead of its IPO opening. The company allotted 1.7 Cr equity shares to anchor investors at ₹175 apiece, which is the upper end of its IPO price band. Domestic mutual funds secured 68.75% of the total anchor allocation across 13 schemes, with HDFC Mutual Fund investing about ₹75 Cr and Aditya Birla Sun Life Mutual Fund also taking a significant portion.</p><p>The public issue comprises a fresh issue worth ₹200 Cr and an offer for sale of up to 2.64 Cr shares, aiming to aggregate ₹462.65 Cr. Travelstack operates corporate travel management platform TravelPlus alongside budget hotel chain FabHotels and Via. For FY26, the company reported a net profit of ₹43.2 Cr and operating revenue of ₹968.1 Cr.</p><p>The IPO will remain open for subscription until December 8, with share listing scheduled on the BSE and NSE on December 11.</p>
+    <div class="why"><b>Why it matters</b>Strong institutional backing from mutual funds indicates robust institutional confidence in B2B SaaS and travel tech models. Marketers at enterprise-focused platforms should note how diversified service portfolios and improving unit economics attract public market capital.</div>
+    <a class="src" href="https://inc42.com/buzz/travelstack-raises-%e2%82%b9298-cr-from-anchor-investors-ahead-of-ipo/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>MediaNama</small><b>Spinny</b></div><img class="photo" src="https://www.medianama.com/wp-content/uploads/2020/10/coins-1726618_640.jpg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Spinny Raises Rs 50 Cr in Series G Funding Ahead of Public Market Debut</h3>
+    <p>Used car marketplace Spinny is raising Rs 50.3 crore in a Series G funding round led by SageFund, alongside angel investors. The company&#x27;s board issued compulsorily convertible preference shares across multiple series to secure the capital. Spinny stated that the funds will be deployed toward growth, expansion, marketing, and general corporate activities.</p><p>The fundraising precedes Spinny&#x27;s planned stock market debut, following its recent conversion into a public entity. In FY25, the company posted an operating revenue of Rs 4,657 crore against a net loss of Rs 423 crore. Founded in 2015, Spinny has expanded into pre-owned car loans, insurance, and after-sales services, including the acquisition of GoMechanic.</p><p>Spinny joins other pre-owned car marketplaces like Cars24 and CarDekho that are actively steering toward public market listings in India, marking a major consolidation phase for the sector.</p>
+    <div class="why"><b>Why it matters</b>Pre-IPO funding rounds indicate that growth-stage startups are shoring up war chests for aggressive marketing and market share acquisition before facing public scrutiny. Brand marketers in high-value e-commerce and retail categories should watch how these platforms balance marketing investments with profitability.</div>
+    <a class="src" href="https://www.medianama.com/2026/12/223-spinny-raise-series-g-funding-sagefund/" target="_blank" rel="noopener">MediaNama ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>https://www.fintechbiznews.com/</small><b>NPCI</b></div></div>
+  <div class="body">
+    <h3>NPCI Partners With HSBC India and J.P. Morgan Payments</h3>
+    <p>NPCI has announced a strategic collaboration with HSBC India and J.P. Morgan Payments. The partnership aims to leverage the strengths of these financial institutions to enhance payment ecosystems and infrastructure.</p><p>Further details regarding the specific financial products, services, or technical implementations resulting from the tie-up were not immediately disclosed in the source snippet.</p><p>As the collaboration rolls out, industry watchers will look for upcoming integration announcements affecting cross-border or enterprise payment flows.</p>
+    <div class="why"><b>Why it matters</b>Strategic alliances between public payment bodies and global banking giants signal ongoing modernization of financial rails in India. B2B marketers in fintech should monitor how these collaborations shape enterprise payment experiences and digital infrastructure.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMingFBVV95cUxOb3U3WDBRQk9KMjFJcEplbkJWX2Z4UV8yWVROQmxfeUFzblZkMzJXUmN0TUs5Nm5NejFYUml1T1VJaHNyb0ktOFFxbV9KQ0FJUXhnc1hsaVhiZzFsQnVRbGJxdkN3ZUVJeFVNc0w1TG9YdS1QVTEtTUFqTzlMU2ljS1pESEQtdFRRc2M5SktmVTNQcm5ZM3ZIc3RySjVRdw?oc=5" target="_blank" rel="noopener">https://www.fintechbiznews.com/ ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>KNN India</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Consumer Demand and Public Capex Expected to Sustain Industrial Activity</h3>
+    <p>According to a recent report, steady consumer demand and ongoing public capital expenditure are expected to support industrial activity going forward. However, a weak monsoon poses a potential threat and may weigh on rural demand.</p><p>The report highlights the dual forces currently shaping the economic landscape. While urban and general consumer momentum along with government infrastructure spending are driving industrial production, the agricultural sector faces headwinds from inadequate rainfall, which directly impacts rural purchasing power and consumption.</p><p>Looking ahead, policymakers and businesses will need to monitor monsoon developments closely. The trajectory of rural demand will largely depend on how the agricultural sector recovers from weather-related deficits in the coming months.</p>
+    <div class="why"><b>Why it matters</b>Marketers must adopt a bifurcated strategy, targeting resilient urban segments while bracing for sluggish rural consumption due to monsoon impacts. Brands relying heavily on agricultural heartlands should re-evaluate their volume forecasts and promotional spend.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi7gFBVV95cUxPNWhEVVdlZERnUUZsbVdPa0RDYWFNQ2lTSHlVc0pJTmFxcmd0MHZVaGE5QzlqbUM3di1Nd3JGZHZUMDNRU1NKaTZTTzZPLVAzZzl5RWh2LTVHcEhqeHRuQ1hxLUpvcEMtSUFuRklyU0dqM3M5U0xjX21qQmhZWE1NVTV5MExZbW5UME5nS29YX3hZT3pId1U2Zi1OYU5XVnQtQWJYVXU3bzJLWDQzLTZtb1ZWa1ZIVlp5NVNIOTMwWTFudWs3dHRqY1FRdUc4U2hqUVdYWENHTWo5V0d1T2RNMF9zb3NUYzNLQ0lPVnJn?oc=5" target="_blank" rel="noopener">KNN India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>ET Retail</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Premium Festive Demand Shows Resilience While Mass Market Recovery Lags</h3>
+    <p>A new report indicates that festive demand in the premium segment remains resilient, highlighting a continued split in consumer spending patterns. Meanwhile, a broad-based recovery for the mass market is still far off.</p><p>The findings point to sustained high-end consumption where affluent shoppers continue to spend on celebratory goods and luxury categories. In contrast, middle- and lower-income households remain constrained by inflationary pressures and sluggish income growth, delaying a recovery for mass-market brands.</p><p>Going forward, premium brands can expect a healthy festive season, while mass-market players will need to rely on targeted value offerings and discounts to stimulate buyer interest until broader economic conditions improve.</p>
+    <div class="why"><b>Why it matters</b>Performance and brand marketers should allocate budgets toward premium and luxury segments where buying intent remains strong. Mass-market brands must focus on value-driven messaging and affordability to capture cautious consumer wallets.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNRmNSVXdoVVJOd3JidmZXQVBwWS1nRTloTmtfeV9VUV9qWWVrUnVZa0d6NWhxTGZpNjdrRm8weERLYnE3aUoxb3BRX3QwOWMwOHpXcjVhRzI4ZlBZLVo2U29JelR6cXFuWG9WOGdHMXFUVV8yMkxCZG4xWGNJcmFGR0RvZFRtVU1vVWgxQ0UtYnBYTkFTSlF2My1XbzdYb1pSREZDeTNyWUJqUXJqLVJuMWhRaEZCSFpBTTFCalRGczBuVk9TdE9pd29yONIB0AFBVV95cUxOeVNIaTFLMTFkcUJLdmpQeU9HS3ZzNnJhMS00emdBN1RwaWZQVnQ3YlEwMUttbGhEa2VTRmNMMFY5QWpTQm9tUjFGbUtqZkxmZHlKeVcwUDRMYnBRMGg3cExrR2JQU3hGcWhLQ2Qxems1Q0dkN2tUT25IdG9VRnBsN2VYakdtb3dlbHRKc2JPQ1N6N29BbTVIS1JhcGFQQXNraHYybUpkd3NES19XY3pkRHhsME1xM1ZRT3phckd4TmNjTEhVY1N4RkFGOWFnUm9s?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Inc42</small><b>Regulation &amp; policy</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2025/05/social-media-action-social-.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Centre Mandates Social Media Platforms To Inform Users Of Government Takedown Actions</h3>
+    <p>The Ministry of Electronics and Information Technology (MeitY) has instructed social media intermediaries to notify users when government takedown notices result in action against their accounts, posts, or URLs. According to a November 30 letter sent to chief compliance officers, platforms must provide details including the specific content targeted, the timing of the intimation, the issuing government agency, and the legal provisions invoked.</p><p>The directive aims to enhance procedural fairness following a sharp rise in content blocking orders, which grew from roughly 12,000 in 2023 and 22,000 in 2025 to 31,000 between January and September 2026. This surge is largely driven by AI-generated deepfakes, fraud, misinformation, and security concerns. MeitY acted after receiving user complaints about a lack of transparency, which led to multiple pending high court petitions and aligns with a Punjab and Haryana High Court order on grievance redressal rights.</p><p>Additionally, the government is considering a verification mechanism for digital takedown orders to prevent fraud. This follows an incident where the Department of Telecommunications blocked 129 websites based on forged High Court documents, prompting a high-level panel to task MeitY with preventing such security lapses.</p>
+    <div class="why"><b>Why it matters</b>Brands and marketers must monitor their digital presence and compliance closely as regulatory oversight and content takedowns escalate. Increased platform transparency means clearer audit trails for digital campaigns and public communications.</div>
+    <a class="src" href="https://inc42.com/buzz/centre-asks-social-media-platforms-to-inform-users-of-content-block-orders/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>DD News</small><b>PhysicsWallah</b></div></div>
+  <div class="body">
+    <h3>CCPA Penalises PhysicsWallah and McAfee For Dark Patterns</h3>
+    <p>The Central Consumer Protection Authority (CCPA) has penalized edtech platform PhysicsWallah and cybersecurity firm McAfee for employing dark patterns on their digital platforms.</p><p>No further details or numerical figures were disclosed in the available source text regarding the exact nature of the penalties or the specific deceptive design practices used by the companies.</p>
+    <div class="why"><b>Why it matters</b>Consumer protection bodies are actively cracking down on deceptive digital interfaces. Brands must audit their user experience and checkout flows to ensure complete transparency and avoid regulatory penalties.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2N0cXoxNzVkWUZWamFaS1NBWWVaRTVrbVRKSU5KaUlERDdVMmRzTV81TXNuaU5HRGNNTmdKcEZTNm9KcDh1VDNnNTQ3YTM3WE9yVWZrazJDeTFWQy1Ud1FTT0IycExJT3lfSFJHcDA2X2NVTk9Nalh4b0tubEphd20wc2ktQXBhRWVXSFpCZm5waWtZanM0a3VNeUJuek1JSE5jQjRTeWJVUQ?oc=5" target="_blank" rel="noopener">DD News ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-04.html">Today</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a><a href="2026-11-03.html">Tue, 03 Nov</a></div>
+  </section>
+  <footer>Updated 04 Dec 2026, 06:50 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
