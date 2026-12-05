@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Saturday, 05 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Saturday, 05 December 2026 · <b>33 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Macroeconomic headwinds from the RBI&#x27;s 50 bps rate hike and rising borrowing costs are poised to tighten discretionary consumer spending, even as digital transaction volume on UPI crosses massive new milestones.</li><li>In response to ad inflation and attribution blindspots, platforms and retailers alike are aggressively deploying AI—from Meta&#x27;s long-memory search modeling to proprietary on-site retail assistants—to secure and personalize the bottom-funnel purchase journey.</li><li>Brand storytelling is simultaneously shifting from conventional influencer blitzes toward structured, serialized content formats and cross-border cultural resonance, as seen with Marico&#x27;s episodic micro-dramas and Taco Bell&#x27;s global exchange with Diljit Dosanjh.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Pilot a 3-part episodic micro-drama format for your next product push on Instagram Reels—mimicking Marico&#x27;s approach—to build narrative retention and test whether sequential storytelling lowers your blended CAC compared to standalone static or video product ads.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>33</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="ai_world" style="--c:#A855F7">🤖 AI in India &amp; global <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>3</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>3</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Storyboard18</small><b>Taco Bell</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=tacobell.com&amp;sz=256" alt="Taco Bell" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Taco Bell</em></div></div>
+  <div class="body">
+    <h3>Taco Bell Partners With Diljit Dosanjh for India-US Menu Exchange</h3>
+    <p>Quick-service restaurant chain Taco Bell has collaborated with global Indian music artist and actor Diljit Dosanjh for a cross-border campaign centered on an India-US menu exchange.</p><p>The partnership highlights a fusion of regional flavors and cross-market appeal, leveraging Dosanjh&#x27;s international cultural presence to bridge the brand&#x27;s offerings between India and the United States.</p>
+    <div class="why"><b>Why it matters</b>Cross-market celebrity partnerships allow brands to appeal to diaspora audiences while creating novelty for domestic consumers. Marketers can use shared international concepts to drive engagement across multiple geographies simultaneously.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxOeXQ0elhiT3I0N0FYYkNNeC1PdjBaYWVPVXlwVTRhUjBqcEY3QW9SYVAxYnA2ZGFSdkJTMzBGLTFCWlNWNzg1QnhRQjhjNVNQWF9YWmdZSWRyeGRtTjl6UlJKeFJudnZIQnhzLWpyWlM2eHRENTZ2c0psWHZDdk84RllGTG9ibFUzZTNGT21IWUROcGJWbllaUVBWYm5OZElReThSemhUZ0FkVXhuTU5KMVZweHJBM3owT01pQVRtUVROTm5XUVHSAcYBQVVfeXFMTnl0NHpYYk9yNDdBWGJDTXgtT3YwWmFlT1V5cFU0YVIwanBGN0FvUmFQMWJwNmRhUnZCUzMwRi0xQlpTVjc4NUJ4UUI4YzVTUFhfWFpnWUlkcnhkbU45elJSSnhSbnZ2SEJ4cy1qclpTNnh0RDU2dnNKbFh2Q3ZPOEZZRkxvYmxVM2UzRk9tSFlETnBiVm5ZWlFQVmJuTmRJUXk4UnpoVGdBZFV4bk1OSjFWcHhyQTN6ME9NaUFUbVFUTk5uV1FR?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>TheWire.in</small><b>Colgate</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=colgate.com&amp;sz=256" alt="Colgate" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Colgate</em></div></div>
+  <div class="body">
+    <h3>Colgate MaxFresh Launches Morning Energy Campaign Featuring Ranveer Singh</h3>
+    <p>Oral care brand Colgate MaxFresh has unveiled a new marketing campaign starring its brand ambassador, actor Ranveer Singh. The initiative is designed to highlight the product&#x27;s ability to boost morning energy and deliver long-lasting freshness.</p><p>The creative focuses on energizing consumers&#x27; daily routines, matching Singh&#x27;s high-energy public persona with the core brand attributes of the MaxFresh range.</p>
+    <div class="why"><b>Why it matters</b>Pairing a high-octane brand ambassador with a product built around freshness helps cement brand recall around specific consumption occasions. For performance and brand marketers, authentic persona-to-product alignment remains a primary lever to make routine daily goods feel dynamic.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxOaDJtTUJBQUl5c3RfQ1dUSjRpaTFmS0V2blU5cU5DbnFLOXBJTEhGTEFyeUdZSU5yUlAtNVlkWmlwdlJoRTl5bThJR19lM0d0Q1U2UVRBd3oxNmtURXAzVkxHS25LdEJjNlFRZ21PYWNUc0VNSktuSHBzcDQ1LVVKVlJBMlRMWEdQWUdNR0FiT3ZJNGJIWnU5UTZzMEhfSVVPS3JwY2paZ282ZmkyR2tMSHY5MXRTTnFWdzdScVFhSTNKSDFLUGV3Z2w1LS1xZEpUUnVJZUViMG55Z0pXQ3ZZ0gHkAUFVX3lxTE9XVjdYeEM1UUt5UXd5WXM2R19NRFB2cU9IN3I0bWdJYU1qNFZoU1EwYnR5MHZhRXZjQWFtOThTbFdJbGY2YUROdWpjcV8tdFNRSkhJOVJydldocUFxU2haZ0VvYllmSE5CdnZraXRzX1JQUDFTNThLaEtPMW9uc1RhSG5MaUZfMVlFNDg0Y0ZHTjRGaTlSM0lfV01aNE9ackw2NEZuZ0xnb2g5Q3JnRUFWQV9WZ0FWM1ByMjJ4WmJyaHh3VWFXWU9vUURHcENVQUV1WDdSaDFDaEszM1gyY0V5OHBINQ?oc=5" target="_blank" rel="noopener">TheWire.in ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Realty Plus Magazine</small><b>L&amp;T Realty</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=lntrealty.com&amp;sz=256" alt="L&amp;T Realty" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>L&amp;T Realty</em></div></div>
+  <div class="body">
+    <h3>L&amp;T Realty Unveils New Brand Identity to Signal Premium Market Push</h3>
+    <p>Real estate developer L&amp;T Realty has introduced a refreshed brand identity aimed at signaling its ambitions within the premium property segment.</p><p>The updated branding marks a strategic evolution for the company as it seeks to position its portfolio toward higher-end developments and cater to the changing preferences of affluent homebuyers.</p>
+    <div class="why"><b>Why it matters</b>Brand identity refreshes are critical signaling tools when an established player moves upmarket into premium territory. Marketers undertaking a repositioning must ensure the updated visual language directly reflects the elevated experience expected in higher-margin segments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxPYVA1MExfeDN6bzh3cHBfWWJsXzRxVjZxSHpob255TEI1UFlhbktzUGo2Vmc5OFNBdmVrVnJqOTFQQ3g2eUtzRFRCV2Z0dlNidEU2cVZWZUNiVC1ZZVl2NW9wbk8xTVdmWTljTUlWT3lCaGw4RUE1M1pubXdaaDctNjhNRGJCRTZWcVlTeFJYMi10SGUxemN4aFdjdXJKMzhyYV9iUEVidUEtXzFOcHBUdnZpUkhGUmFtSFJPZW4xX1NqLWw4T2c?oc=5" target="_blank" rel="noopener">Realty Plus Magazine ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>BMI</small><b>Omnicom Media</b></div></div>
+  <div class="body">
+    <h3>Hema Malik Steps Down from Omnicom Media After 31 Years Amid Industry Leadership Shifts</h3>
+    <p>Senior media executive Hema Malik has departed Omnicom Media following a 31-year tenure at the network, marking a major transition within the global media agency.</p><p>The departure is part of a broader series of executive movements across major digital and commerce platforms. Leadership changes have also recently taken place at Adobe, Flipkart, Twitch, and Roblox.</p>
+    <div class="why"><b>Why it matters</b>Major leadership shifts across prominent agency networks and platform partners often lead to operational realignments and changes in account handling. Marketers working across these ecosystems should monitor how fresh leadership influences client servicing and commercial strategies.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxNblh4andqR2NDb3hvdEJlcF9CZmlnMHU4OUJLZFJkbllfd1FWOXpBVHRHSmlzZ0VDSThKQnQ0VzBxd0VNTXNiZVg4dUQwb0pIZ1FFUDlNVVRvcEhkUFVCelQ0Sm9LVHBfNy1Zb3BCMTJJRjd0eE90ZVhwSlk3WElrem5FdmhsYTRhWWpEam1laGhEMUR3dWJOZU5sRUttSmRmblNVcmdVMnpBelZLVkF2TU9DSUJ5TmdYMDZ2SmpVRWhCdDFZREpiRVZNbVNlNjZ4SVJIdUJEeDZ6WFI4QVJOOV9HNFVQZ29zU3dEeHE2OWE2WklpSHZIV0N2V1l6Zzg4bVM1aWkySDHSAYgCQVVfeXFMTW5YeGp3akdjQ294b3RCZXBfQmZpZzB1ODlCS2RSZG5ZX3dRVjl6QVR0R0ppc2dFQ0k4SkJ0NFcwcXdFTU1zYmVYOHVEMG9KSGdRRVA5TVVUb3BIZFBVQnpUNEpvS1RwXzctWW9wQjEySUY3dHhPdGVYcEpZN1hJa3puRXZobGE0YVlqRGptZWhoRDFEd3ViTmVObEVLbUpkZm5TVXJnVTJ6QXpWS1ZBdk1PQ0lCeU5nWDA2dkpqVUVoQnQxWURKYkVWTW1TZTY2eElSSHVCRHg2elhSOEFSTjlfRzRVUGdvc1N3RHhxNjlhNlpJaUh2SFdDdldZemc4OG1TNWlpMkgx?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Marketing Edge</small><b>WARC Media</b></div></div>
+  <div class="body">
+    <h3>Global Ad Inflation Widens Cost Disparities Between Meta, Television, and TikTok, Reports WARC</h3>
+    <p>Global ad inflation is broadening the pricing gap between key media channels, according to a recent report from WARC Media.</p><p>The analysis highlights widening cost differentials across major advertising channels, notably Meta, traditional television, and TikTok, as inflation impacts inventory pricing at varying rates across platforms.</p>
+    <div class="why"><b>Why it matters</b>Growing cost gaps require marketers to reassess their channel mix and evaluate whether rising costs on specific platforms are still delivering proportional returns. Shifting budgets fluidly between television, Meta, and TikTok can help protect overall campaign efficiency against uneven media inflation.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeEpBUUVCcmUwZGJ3MGp3Y1RoX0cyay1YdnVqZ0VuN0VIWmNCZG1QaXNWVkZaY25pSkpNVW8zSk5WUUxFaWtEZG5sTW1ZVjdCZmRyZnROZjY3YVFkR05zUWtUdU4xci1YeFVVT0R6MDJnRnc5WS1oRWRnOUtIYzNiSXo0SHFUWVBLc3VVLVlod0tzMU9yQmdDVmR3emxJcEM0OUZRV19BTm9nWjA?oc=5" target="_blank" rel="noopener">Marketing Edge ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Engineering at Meta</small><b>Meta</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=256" alt="Meta" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Meta</em></div></div>
+  <div class="body">
+    <h3>Meta Introduces Long Memory Search Modeling to Scale Ad Recommendations</h3>
+    <p>Engineering at Meta has introduced Long Memory Search Modeling, a technique designed to scale extended user history context within its ads recommendation systems.</p><p>The framework enables Meta to incorporate deeper and longer-range contextual history into its machine learning models to improve ad ranking and targeting accuracy across its advertising ecosystem.</p>
+    <div class="why"><b>Why it matters</b>Better integration of extended user history into ad recommendation engines can improve audience matching and ad relevance over longer conversion cycles. Performance marketers should watch for potential gains in algorithmic targeting efficiency and conversion prediction on Meta platforms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNYlpTclVsTXJ4LV9iQ0xZM0NTQ19RS2VDb1dvbHk3alJKWlZ6MnlzRUxNOFlDYXNFell3TTM0Nk82Nk1BbDZmMmtNc3Z4WFFpRTNWeWc3b0RncklpUjdHOGdPS19ObnMzcWE1SU44QkhBNFZKQVN6MVdhbGJLajh3bmNtM1Y?oc=5" target="_blank" rel="noopener">Engineering at Meta ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Social Samosa</small><b>Social Samosa</b></div></div>
+  <div class="body">
+    <h3>Report Highlights CMO Concerns Over AI Visibility and Marketing Attribution</h3>
+    <p>Chief Marketing Officers are fundamentally rethinking attribution models, artificial intelligence visibility, and the untraceable impact of marketing campaigns, according to a report from Social Samosa.</p><p>The findings underscore growing challenges across the industry as emerging AI touchpoints and changing consumer behaviors complicate traditional methods of tracking and measuring marketing return on investment.</p>
+    <div class="why"><b>Why it matters</b>As generative AI tools alter discovery pathways, marketers must adapt measurement frameworks to account for dark and untraceable touchpoints. Relying strictly on legacy attribution models risks understating the actual reach and influence of modern campaigns.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisgFBVV95cUxOcjQxY1VxT2NpVVNFTlBJdldCM19rb0UxMmZsRExQR1haSFFwTGVJRzdVQmNTY0NveG9uemZ3WFhGMm5XM1MtTERVSUUwcngyeUpzRlc3ck53WXA0VlBLUE1GNnc3dG9XZkZrVzJjcDM0cFQ2emtWZEdlOFJJMU02SUF5UUpmQkkzYlhORGV2Q3JEQXhZODVXM0xNOEVxUGJIREplMXBYdFp2SG40RmxBYmV30gGyAUFVX3lxTE5yNDFjVXFPY2lVU0VOUEl2V0IzX2tvRTEyZmxETFBHWFpIUXBMZUlHN1VCY1NjQ294b256ZndYWEYyblczUy1MRFVJRTByeDJ5SnNGVzdyTndZcDRWUEtQTUY2dzd0b1dmRmtXMmNwMzRwVDZ6a1ZkR2U4UkkxTTZJQXlRSmZCSTNiWE5EZXZDckRBeFk4NVczTE04RXFQYkhESmUxcFh0WnZIbjRGbEFiZXc?oc=5" target="_blank" rel="noopener">Social Samosa ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Digiday</small><b>Target</b></div><img class="photo" src="https://digiday.com/wp-content/uploads/sites/3/2021/02/robot_human-01-01.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Retailers Deploy Proprietary AI Assistants to Reclaim the Purchase Funnel</h3>
+    <p>Retailers are accelerating the rollout of in-app conversational AI shopping assistants to prevent external agents from usurping the consumer journey. Platforms like ChatGPT, Google Gemini, and AI Overviews have altered search habits, while agents such as Meta’s Muse and OpenAI’s Dots are being developed to transact directly on behalf of users, prompting retailers to protect their direct connection to consumers.</p><p>The shift comes as 78% of advertisers report that AI chat-based discovery has disrupted their ability to connect the path from discovery to purchase, according to the Interactive Advertising Bureau (IAB). Forrester Research notes that one in 20 consumers—about 5%—now abandons traditional shopping journeys for conversational interfaces, leading analyst Emily Pfeiffer to warn that brands must bring conversations onto owned channels before losing control of product discovery entirely.</p><p>In response, Target introduced its beta assistant, Ask Target, across its website and app. Target CEO Michael Fiddelke revealed on the company&#x27;s third-quarter earnings call that shoppers using the tool purchase at twice the rate of traditional shoppers. Target joins a growing roster of proprietary retail assistants, including Instacart&#x27;s Clementine, Walmart&#x27;s Sparky, Sephora&#x27;s AI Beauty assistant, Home Depot&#x27;s Ask Magic Apron, Lowe&#x27;s Mylow, and Amazon&#x27;s Rufus.</p>
+    <div class="why"><b>Why it matters</b>As third-party AI platforms threaten to disintermediate brands, embedding conversational assistants into owned apps allows retailers to retain critical first-party shopper data. Marketers should note that conversational commerce can yield substantially higher conversion rates by addressing customer intent directly within the buying environment.</div>
+    <a class="src" href="https://digiday.com/marketing/as-ai-shopping-assistants-multiply-retailers-race-to-take-back-the-purchase-funnel/?utm_campaign=digidaydis&amp;utm_medium=rss&amp;utm_source=general-rss" target="_blank" rel="noopener">Digiday ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>varindia</small><b>CRED</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=cred.club&amp;sz=256" alt="CRED" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>CRED</em></div></div>
+  <div class="body">
+    <h3>Disseqt AI Partners With CRED for AI Governance and Assurance</h3>
+    <p>Disseqt AI has entered into a partnership with fintech platform CRED to collaborate on artificial intelligence governance and assurance.</p><p>The engagement centers on implementing frameworks to ensure CRED&#x27;s AI initiatives operate with appropriate oversight, validation, and governance standards across its systems.</p>
+    <div class="why"><b>Why it matters</b>As brands accelerate consumer-facing AI implementations, establishing structured governance frameworks is essential to safeguarding platform integrity and consumer trust. Performance and brand marketers must ensure automated models and algorithms are backed by rigorous assurance processes to prevent operational or reputational risks.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxPYUZkSVZYSTU0WW1wNVd6ajVxT25Ia0F5UGhBQkVDUzFoMEFoN3hoUExqc2pqM0c3VEw3cXE2ZzBweElFQnpzNUtSa2ZOUnlsQjNTREVWQ1dpSEp5aHhadzY1dEY5YnlUVVhSanVCV2RzaHc3d2NXOUJ1ZHpqRFladmRsdXdiTl9ncnNnaVZTX0tLbDA?oc=5" target="_blank" rel="noopener">varindia ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_world" style="--c:#A855F7">
+  <h2><i>🤖</i>AI in India &amp; global</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>TheWire.in</small><b>Soket AI</b></div></div>
+  <div class="body">
+    <h3>Soket AI Secures $27 Million Seed Round Backed by India AI Mission</h3>
+    <p>Soket AI, a startup backed by the India AI Mission, has raised $27 million in a seed funding round. The company plans to use the newly acquired capital to build frontier artificial intelligence capabilities.</p><p>The investment marks a significant capital infusion for indigenous deep-tech initiatives seeking to develop advanced foundation models within India.</p>
+    <div class="why"><b>Why it matters</b>This funding highlights the accelerating push for homegrown frontier AI infrastructure that can support domestic business use cases. Marketers should watch for localized AI models that could eventually provide more cost-effective alternatives to global foundational platforms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxPOTdncXFXWFlMOUV5MWs2VVN3V1JULVI3WW5ETW9Ba3BPWkk2VWVtaHg2OTMzTW9mb011UGZxc3NFaTFRcXRwTTdZUllLY2RZeXp3UmtNbjNOLTVXNndPNHRIUjFLQjJpZU9qT0xfR3hrUUE2WjBBdktIc3FiZ1NzOTNrVF9lQnpoblVTYkZzQkVpOTdFNWZNNHJxT1NOZDdUNTJLcEtkOGRtSXIzU3Q2U0RhaTBmTHFUMU90cEx6cWdjMFlZakh1S0ZjVGZuRmlaMTd30gHTAUFVX3lxTE85N2dxcVdYWUw5RXkxazZVU3dXUlQtUjdZbkRNb0FrcE9aSTZVZW1oeDY5MzNNb2ZvTXVQZnFzc0VpMVFxdHBNN1lSWUtjZFl5endSa01uM04tNVc2d080dEhSMUtCMmllT2pPTF9HeGtRQTZaMEF2S0hzcWJnU3M5M2tUX2VCemhuVVNiRnNCRWk5N0U1Zk00cnFPU05kN1Q1MktwS2Q4ZG1JcjNTdDZTRGFpMGZMcVQxT3RwTHpxZ2MwWVlqSHVLRmNUZm5GaVoxN3c?oc=5" target="_blank" rel="noopener">TheWire.in ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>https://safariindia.com/</small><b>IndiGo</b></div></div>
+  <div class="body">
+    <h3>IndiGo Ventures Invests in AI Startup Sarvam to Target Aviation Use Cases</h3>
+    <p>IndiGo Ventures has made an investment in Sarvam to advance the deployment of artificial intelligence solutions across the aviation sector.</p><p>The partnership reflects a push by India&#x27;s largest carrier to tap domestic generative AI capabilities to streamline operations and enhance passenger-facing experiences.</p>
+    <div class="why"><b>Why it matters</b>Airlines and large consumer brands are increasingly funding vertical AI integrations to modernize customer touchpoints and workflows. Performance and brand marketers should expect enterprise-backed AI deployments to rapidly reshape conversational commerce and travel service interactions.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE9JSTh0RWJjWTRQZy1kNnk0LTl1Z0YwTFcwakgtSTZ4cGo2cVVDdDBOT1ROZWZhZnVncEkwRWNnR2tfUFVRMjkya09pbXBLWlFCNmc2bVNXa1c1SjlZMVRBV2VHZzhQeW1DbUE?oc=5" target="_blank" rel="noopener">https://safariindia.com/ ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>TechCrunch AI</small><b>OpenAI</b></div><img class="photo" src="https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-2197366846.jpg?resize=1200,800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>OpenAI Annualized Revenue Hovers at $50 Billion as Ad Business Expands</h3>
+    <p>OpenAI reached approximately $50 billion in annualized revenue by the end of November, according to sources reported by the Wall Street Journal. However, that figure remained largely unchanged from two months earlier, signaling that the AI company&#x27;s revenue growth fell short of quarterly projections. The lack of an immediate top-line jump following the November 17 release of new flagship models suggests the updates did not drive immediate commercial acceleration.</p><p>Revenue trajectory was also influenced by an early billing error. OpenAI acknowledged a glitch during the launch of GPT-6.2 that inadvertently discounted usage for its Astra and Sol models. The company corrected the issue on November 25, cautioning that subscribers would hit usage limits 40% faster on Astra and 25% faster on Sol, potentially forcing heavier users to purchase additional credits or upgrade subscription tiers.</p><p>At the same time, OpenAI is leaning heavily into advertising to monetize users across its free and lower-tier tiers. Speaking at the Axios AI+ Summit, CFO Sarah Friar revealed that OpenAI reached an annualized ad revenue run rate of $3 billion on Cyber Monday, up from a $2 billion run rate reached less than a month earlier. While Friar noted that single-day holiday shopping spikes should not be viewed as a steady run rate, the figures highlight rapid traction in ad monetization.</p><p>The broader public will have to wait for audited visibility into OpenAI&#x27;s unit economics until it resumes an initial public offering process. Future regulatory disclosures are expected to reveal significant debt alongside the company&#x27;s aggressive commercial growth.</p>
+    <div class="why"><b>Why it matters</b>OpenAI&#x27;s rapid surge to a $3 billion annualized advertising run rate signals that conversational AI interfaces are quickly formalizing into mainstream ad channels. Brands need to closely track ad formats within AI platforms as an emerging alternative to traditional search and social inventory.</div>
+    <a class="src" href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">TechCrunch AI ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>MediaNews4U</small><b>Saffola</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=saffola.in&amp;sz=256" alt="Saffola" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Saffola</em></div></div>
+  <div class="body">
+    <h3>Marico Launches &#x27;Kuch Light Sa&#x27; Micro-Drama Series on Instagram for Saffola Masala Oats</h3>
+    <p>Marico’s packaged food brand Saffola Masala Oats has launched a dedicated micro-drama series titled &#x27;Kuch Light Sa&#x27; on Instagram. The campaign embraces the emerging digital format of short, episodic fiction to capture audience attention on social media.</p><p>By leveraging serialized micro-dramas, Marico is aligning Saffola Masala Oats with engaging mobile-first video storytelling, positioning the snack brand within relatable, lighthearted everyday scenarios tailored for digital feeds.</p>
+    <div class="why"><b>Why it matters</b>Micro-dramas are quickly emerging as a high-retention alternative to conventional video ads for consumer brands. Marketers can use episodic social narratives to build brand affinity natively without relying on traditional ad breaks.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxPVlUzQXB0ZVhFYnFIeS15X1kyN0VsTEdVRTAtdU05VWFVejZuSnh1b2FDNzlCbHZKUkxPQ0ZIVVVSdk5CQ1ZPbDlUYmM2NU9xRkRYNE9nb3FlS2VsWm1QVUtkWlJlREJjZnBka2tTS0RUbVhVeVR1ckxfV2ZRWEJTYkxaWUxXYk9iOW1rbzMzNGl5RXN0dFd5cFBrbFhrQUY2QnVOWldoRGdRWlhUeTItdWw5dmVBZw?oc=5" target="_blank" rel="noopener">MediaNews4U ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Moneycontrol.com</small><b>India Influencer Awards</b></div></div>
+  <div class="body">
+    <h3>India Influencer Awards 2026 Called Off Amid Chaotic Scenes and Creator Lockout</h3>
+    <p>The India Influencer Awards 2026 was called off abruptly following major mismanagement that saw doors shut on hundreds of attending creators.</p><p>The event descended into chaos outside the venue as invited digital creators and nominees were barred from entering, leading to significant frustration across the creator community and forcing organizers to scrap the gathering.</p>
+    <div class="why"><b>Why it matters</b>Creator-led gatherings and industry galas carry substantial brand and PR risks if operational execution falls short. Marketers evaluating event sponsorships must vet logistical readiness to avoid being associated with public debacles.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPZHZpYjRrYl9tUW5JN3pQMlRkSTFOalJlZktsMndKT2lMUWFVeWJua3RPeGhoMUJYcV9OZFJGdzRQTllKNUxLZ0FBMDhzZ2JuNVVscjhVSV9VQ0lQakpJSmZtTW1KLVpQNXQ3X0xoaU0ybUFIZ2JaTVhRcmgyWEtVRzdnb2diWWUwMVZKMERZZlhFa1Q3d3NET2x6a0pBODcyT3dURldkdG9YZldsT1d3WV9kbE1mUlFqZ19pUmRocXU0Mm1feWI4TjNrNWlrSFg2YXFSTW9RdDJ3WGEx0gHiAUFVX3lxTE5zaWtIWUlRTFEtSDRtb3RPVEI0Z28yOXNnOGJKeTVaelBWSzM1YzlMaW5yU2VCQ0s1SG5mNlpfVDBZczBWQWFJdzVweVVwazFod256V21zRmVuVXJ1blVlVjZXNWNxbHlUWWRIQnhoTWFZTEF5dkhhb2VsOFFpWF9wVFQzNU1yRHJlLVhQX2pNMVFjWUwtR0xKMnFKcW4wNkxlbmtZVG55Q2dWR2xJX2pKMl94WGlGRWRfeXZtRjFCNFhmdUJJRWp1cTRucVZHWkdqUVhncmtoc3UzNEhXa0lOcGc?oc=5" target="_blank" rel="noopener">Moneycontrol.com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>BMI</small><b>Spotify</b></div></div>
+  <div class="body">
+    <h3>Government Partners with Spotify to Boost Streaming Revenues for Folk and Classical Artists</h3>
+    <p>The government has partnered with global audio streaming platform Spotify to assist Indian folk and classical musicians in monetizing their music.</p><p>The collaboration aims to expand earning channels for traditional and heritage artists, leveraging digital streaming infrastructure to give classical and regional folk repertoires wider commercial reach.</p>
+    <div class="why"><b>Why it matters</b>Public-private partnerships between platforms and government bodies can build sustainable monetization for non-mainstream creative sectors. For entertainment and audio marketers, backing heritage culture strengthens platform reputation and deepens regional engagement.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3wFBVV95cUxQUWpZYWtJd0RYTVBzSk92c2VIVXpFUHhjWTZRLW9iWENKbEhBTHhsNnpVZHRiTlNzaGptRVF4elJxQnhnT2h3MWRLald3SDlSVUo2TmpmRC01OUNFSDVSRWw2YURORE5GQkZhdUVUb3IzSW1DUVRyWFp5UGtCVFBBamFraWlUcWg1aVAzVVRCOFJfNU9fWF8zaFJwWGc1X1NraGhDeHJ2RmNJei1EZ3V6eGxmeTZNZ0VwM21JSkM2UWJEcHN0U0R1Ty1JcUpTQjV1TWl4aXk5ay15a0Q5N09Z0gHfAUFVX3lxTFBRallha0l3RFhNUHNKT3ZzZUhVekVQeGNZNlEtb2JYQ0psSEFMeGw2elVkdGJOU3Noam1FUXh6UnFCeGdPaHcxZEtqV3dIOVJVSjZOamZELTU5Q0VINVJFbDZhRE5ETkZCRmF1RVRvcjNJbUNRVHJYWnlQa0JUUEFqYWtpaVRxaDVpUDNVVEI4Ul81T19YXzNoUnBYZzVfU2toaEN4cnZGY0l6LURndXp4bGZ5Nk1nRXAzbUlKQzZRYkRwc3RTRHVPLUlxSlNCNXVNaXhpeTlrLXlrRDk3T1k?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>ET Retail</small><b>Myntra</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=myntra.com&amp;sz=256" alt="Myntra" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Myntra</em></div></div>
+  <div class="body">
+    <h3>Myntra Gears Up for 25th EORS with 9 Million Styles and New Bhubaneswar Fulfilment Centre</h3>
+    <p>Fashion e-commerce giant Myntra is set to launch its milestone 25th edition of the End of Reason Sale (EORS). The flagship shopping festival will feature a vast catalog of over 9 million styles, spanning apparel, footwear, and lifestyle accessories for shoppers across India.</p><p>To manage the anticipated surge in order volumes and streamline deliveries, Myntra has expanded its logistics network with a new fulfilment centre in Bhubaneswar. The addition strengthens the company&#x27;s supply chain capabilities in Eastern India ahead of the high-velocity sale event.</p>
+    <div class="why"><b>Why it matters</b>Massive tentpole sales like EORS require marketers to aggressively align performance budgets with peak consumer intent across digital channels. The logistics expansion into Eastern India also underscores the necessity of targeting non-metro markets, which increasingly drive volume for fashion e-commerce.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxOeHZqeS03YUhtekxyMUNmak5yYnNhMmpJSXZXT3A2S2Y4bkFJZ2FWZ204QzZ1WWdNNHVJdUYyQkdsZmFWTklMaHUzakFzOWF4LTE5eVhybmxWY2ZZQWdCXzFISnMtd0hJWmMxMzFZWWgyWGw4Q2pNVmp1VXZoaWhUcURBUDEyS2Y3VENaRmpoUWhWbkQtXzVMdEl0Ui11WmtJTUFZTjJSYlRKTnJ1TlhaRmZjTGlBSVdHMnhfb3Iwa0h5NjZXTVFFand2blFiT0FlUVJfNGRSamJRdlNNQTl3RzJGcnNYOVFFbHhr0gHwAUFVX3lxTFBuVkRxbERHX1ZPeVFXNzlTTkVTZ2pxTU5fTE1sc2ZTMXBSbmU5WVVnenFyblVWMFFpUG1hcEhNdXcxb0JwTEtlQ0dYejJjRUlTVUg4M0prTnlvdTFURlZ4UEhkblRSdmN6MEY3ZTJabVF5OUIycDdCaUNreEtFcXJucG9TQ2hHajgwdVA0NTQtU1p4dDFRTjJMU2g3R2FQQXNZQUFBd25OYm1kck1TUDdBYTMyWTg5UGFWTnZCWmJwTFJFY3hRUGJXQWFPcXdpeEU0QXBuOXhIQlI1a3Rla2xkZ3pweHRKU3Y0Y2NOc3RVdQ?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>IMPACT Magazine</small><b>Zepto</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=zeptonow.com&amp;sz=256" alt="Zepto" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Zepto</em></div></div>
+  <div class="body">
+    <h3>Zepto Promotes Anjal Thakur to Senior Director, Ad Sales</h3>
+    <p>Quick commerce platform Zepto has elevated Anjal Thakur to the role of Senior Director, Ad Sales. The promotion comes as the ultra-fast delivery platform continues to aggressively scale its presence and commercial monetization across India.</p><p>The leadership move reflects Zepto&#x27;s strategic emphasis on growing its retail media operations. As competition intensifies in the quick commerce space, monetization through native advertising and brand partnerships has become a crucial revenue pillar alongside core grocery delivery.</p>
+    <div class="why"><b>Why it matters</b>Quick commerce platforms are rapidly maturing into essential retail media networks where brands fight for high-intent impulse purchases. Marketers should watch for expanded ad products and data partnerships as platforms strengthen their commercial leadership teams.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxNQnRCSWJLN0pCTEs1UEczZEEzLThrcFF5amdXdC1tc0N2Y2xxS19NdEoxeXAtbWM3TXdfNTd6eVpLWGJIbS04UUFwM3RyUWpsVW1rcFdEaUs4anItVGI1X3VMdjQtVGtxZWE0UHRNa0pJOWtydDVlMTZ4dkRocy03WTNwSUZ6VDd2MnpUcEZqam03THFPWkpLRTd0ckNDc3hCRDhzeUN1UlRILU1iQzFvOA?oc=5" target="_blank" rel="noopener">IMPACT Magazine ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>MediaPost</small><b>Victoria&#x27;s Secret</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=victoriassecret.com&amp;sz=256" alt="Victoria&#x27;s Secret" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Victoria&#x27;s Secret</em></div></div>
+  <div class="body">
+    <h3>Victoria&#x27;s Secret Shutters D2C Brand Adore Me Amid Portfolio Realignment</h3>
+    <p>Victoria&#x27;s Secret is shutting down D2C lingerie brand Adore Me, despite experiencing renewed momentum in its primary business. The decision marks a significant shift in the retailer&#x27;s operational and brand strategy.</p><p>The move illustrates a consolidation effort by the intimate apparel company, refocusing investments and managerial attention back onto its core retail identity and flagship operations rather than maintaining standalone digital acquisitions.</p>
+    <div class="why"><b>Why it matters</b>The closure highlights the ongoing vulnerability of digital-first D2C brands inside legacy retail conglomerates seeking efficiency and margin optimization. For marketers, it reinforces that strong legacy brand equity often takes precedence over independent sub-brands during corporate portfolio cleanups.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxNWUR5MlFBYkFPaXdTZ3hZcEZWRDdpdkVaOGtyQ1R4M2tmS0ZPREZ4UlRTN08tQ2tQM3hISTVHU2ZUME9RSG8zTVVMemNVSEF2SEFsNkVjTmNQRm51SXhOSkJaMC00bnVaNXRvSFVGSklZQ1NNNWlzRGQ1ZXNGWGJ1aTVMaGhsNE42NkFNalpOb19qN2lDcDdVQkZFSk1fMzdYU2kzSm5rVWphSHc?oc=5" target="_blank" rel="noopener">MediaPost ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>YourStory.com</small><b>OYO</b></div></div>
+  <div class="body">
+    <h3>OYO Parent PRISM Set to File RHP Next Week, Advancing IPO Launch to December</h3>
+    <p>PRISM, the parent entity of hospitality platform OYO, is preparing to file its Red Herring Prospectus (RHP) next week, according to sources. In addition to the upcoming filing, the company has reportedly pre-poned its initial public offering (IPO) timeline, targeting a launch in December.</p><p>The revised schedule signals an accelerated effort by the company to tap the public markets ahead of previous expectations. Further details regarding the issue structure, valuation, and offer size are slated to emerge once the regulatory paperwork is formalized.</p>
+    <div class="why"><b>Why it matters</b>A pre-poned IPO typically triggers heightened corporate visibility and brand-building efforts to instill retail and institutional investor confidence. For performance marketers in the travel and hospitality sector, OYO&#x27;s public market push could mean intensified competition for customer acquisition during the peak year-end holiday season.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikwFBVV95cUxOQi0zenlNeUdmRGFBUFlFZlZEME9YeUFBUTB2WFA0MTJSTGozZFJSSGR5emJpcTNfaUU1YzBFNFJIS1I2RWw5RHRhdGxDa05GQTYzZl85Qm1aR0VkZ1l4aVYxcVV3Qlc1YUMtVEQzUWIxNUVmM0FOSFJuZlJQOUR1RTRGUDkyal9Cb292cVJCXzNYNEU?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>ET Retail</small><b>Flipkart</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=flipkart.com&amp;sz=256" alt="Flipkart" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Flipkart</em></div></div>
+  <div class="body">
+    <h3>Flipkart Seeks RBI Approval to Transfer Lending Unit to PhonePe</h3>
+    <p>Walmart-backed e-commerce major Flipkart has approached the Reserve Bank of India (RBI) seeking regulatory clearance to transfer its lending operations to digital payments platform PhonePe, according to sources.</p><p>The move points toward a strategic realignment of financial services capabilities between the two Walmart-backed entities, potentially centralizing credit and lending infrastructure under PhonePe&#x27;s specialized fintech ecosystem pending central bank approval.</p>
+    <div class="why"><b>Why it matters</b>Consolidating lending operations under a dedicated fintech entity can streamline credit offerings like checkout financing and personal loans across digital touchpoints. Marketers should anticipate shifts in consumer credit delivery and co-branded merchant financing options that directly influence checkout conversion rates.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxNakFDWDRWR0ZDc1dVVDRxMVlDOTM5c2JTQ2RDWWRHdVpMbnFicmJEWks5OWZiQWNKOXhRcE9HQ3dIRUFZckZqLWdScTQ5c1Y0YWdvenVNeXBtTDNkb2gybGNoNHdjNXpNdTlLZUpfQ3VYZVhpbGxZNXNjZ3drU1loZDlLcGRGWGZxRXBiVFdWcmhuVG8wc01BYnBPeFFVdjZRcDRqV0NxUnBUQV9haWJxbnNsVmJhbmdRWDdhQV9fWWpGVV96ZUtYVzNFOUNBNHlrZ3gxUGNwY1hWTG1oOXJQMlpWTFNUdTg4aTVB0gHwAUFVX3lxTE5fRmZraWtWNkVmczVxZm5fZEhvQlJNWTN0TmtsRzlybTRTMmN6a3ZzZWZhV19UN1RHaVVOVmpiSWVQR1FMRjFlRHhlSGZYWnFpX3R0VWRwZ3lLMm5XdGVWUC1UeG4wUUFTQVcyem5BMnp4TnNGZWdSQWNoWWtJWVNHWXhleDZXakRWR0Y5dWRlYm82ZkQ2VDhmdzhiZURQTS1aaXNUTVNjVktpNWZxU0x4SmJObDdJSHBWT0dwb0Rzc2U4RzNWWWZJMTlxZmxPRzExR1FPeUhjOUR2Ml9iOHlZRHNtZHAtSmprNnpSS0gzMg?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>DD News</small><b>UPI</b></div></div>
+  <div class="body">
+    <h3>UPI Network Surpasses 55.49 Crore Users as FY26 Transactions Reach Record Rs 314 Lakh Crore</h3>
+    <p>India&#x27;s Unified Payments Interface (UPI) network has crossed 55.49 crore users, according to data reported by DD News. Alongside the expansion of its user footprint, total transaction value on the platform has reached a record Rs 314 lakh crore in FY26.</p><p>The figures underline the continued penetration and dominance of digital payment infrastructure across consumer and merchant segments nationwide, driven by widespread smartphone connectivity and digital banking adoption.</p>
+    <div class="why"><b>Why it matters</b>With over 55 crore users transacting at unprecedented volumes, UPI is the foundational infrastructure defining Indian consumer commerce. Performance marketers must optimize for zero-friction UPI checkout experiences and explore payment-linked promotions to maximize conversion across digital channels.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxPOWttZGJXUjMxWnJHU21GT0k2MFJFWUE3SFRuU2VDLU1HcWhhRnpQV0MtTnc0MUlxZjFleHFIWksxSE5WOTROS2RNdzFBNTJXSG9xNC1lSnRfRDFmckN5ckhwOThBblQ2bVZKZmIwWm9fX3V4YjRLZ1JscmItWnZVQk41S1M3LXgzYzFHS3ZTdXFMUEo3THRUZko0QVJYRVNPSGRWZ3YyVkdGblBSWEZLOQ?oc=5" target="_blank" rel="noopener">DD News ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>BusinessLine</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Rising Borrowing Costs Expected to Dampen Corporate Growth and Consumer Demand in India</h3>
+    <p>Higher borrowing costs are projected to weigh on Indian corporations and suppress broader consumer demand, according to reporting by BusinessLine.</p><p>As financing costs increase, both corporate expansion plans and household purchasing power face headwinds, which could temper discretionary spending across categories.</p>
+    <div class="why"><b>Why it matters</b>Marketers must prepare for tighter household budgets by prioritizing value propositions and clear utility in their campaign messaging. Brand and performance teams should also anticipate longer conversion cycles as consumers navigate higher financing expenses.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxQSlVIVUpMMjBYQUlXM0ViTGlIT195Qm5WYWY0bDhZcWJvcDZISXJ0eWowV1h0OUdWdEZZX25uQ0gtM1c0cVNPSW5yV3VHbVN5N0pjWHU5cndHa01TT28yOUpaQjI3WXNyZktPQlE2U2tNanpGem95NzBVQ0ZZVlpOWng4NC1Pb1ZkTVdWOFhNWDRod19sQk1rWVBSVV9zYl9RblUwZUR6cEF5VlQ5ME1YTEMtcGpmLWZ4Q1ptSXdUSWVCcVBxUVHSAcwBQVVfeXFMT2J5VEhscDU5QnZJdGtEY3VjMnZNTWVyOGNYOFUtdnZDZGNQdlIxVlpub0dCS2RtY3J0a3BmdVF1MThtSzRBMTFIam45eXJzMDZnMm0yZU5qaV9uU05MbzEwTTE0MXRBVzcwUGJzTkZ2QlRsVGZkN09SUDB5c1UzRE5vamwzYXdIaUxUWU1pdXBNc3N3TEVWaTVFVUZ3M3lsRXB5RlpQVzljOTE3c2E4WXJRQ2Q3cDZyMk9MRW5HWkJHMTg4aHJCeDh3dVg2?oc=5" target="_blank" rel="noopener">BusinessLine ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Fibre2Fashion</small><b>Gap Inc</b></div></div>
+  <div class="body">
+    <h3>Gap Inc Records Eightfold Jump in AI-Driven Retail Traffic</h3>
+    <p>US apparel retailer Gap Inc has seen an eightfold surge in shopping traffic driven by artificial intelligence tools, according to Fibre2Fashion.</p><p>The substantial rise points to a rapid shift in consumer behavior, with shoppers increasingly relying on AI-powered search, recommendation, and discovery mechanisms to find and buy apparel.</p>
+    <div class="why"><b>Why it matters</b>Brands must optimize their product catalogues and digital platforms for conversational AI and generative search tools to capture emergent discovery traffic. As consumers shift away from standard search engines toward AI assistants, performance marketers need to rethink their acquisition funnels.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi8wFBVV95cUxNclA2Qnc2QXdTMWNWR093Tk9Rc3hvaGQwUkEtTjQ1QndYSzYxZGRwY2tNR3R4OTA5bVdEaWctU0RPYlNhRmI5ZnNwa080UVhfM0t5YTBwQ1RpaXpXbmdBc082cU1GWlhPTzd4bXM2WlRvZ0hyMnpTUVFlTlUyZGh3eDRTcGpXS093bUplV29QSjdLNjFWVF9GSEpELWtkbENTT1Vrb0hlV2hvNGdILU9mc2NxZjFxWHNBT3hTblFIb29xejRfQUpmRDRIOXdqX0NDNkR6c0JaaklxWUlBZ1V1X3hFQzRYZF9ySTk2NUZZc0JFSEU?oc=5" target="_blank" rel="noopener">Fibre2Fashion ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>TrendWatching</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Resale and Buyback Programs Gain Traction as Tools for Value Recovery</h3>
+    <p>Resale and buyback services are increasingly establishing themselves as viable mechanisms for consumers and brands to recover economic value, according to TrendWatching.</p><p>These circular retail models enable consumers to monetize pre-owned goods while allowing businesses to create structured secondary marketplaces and extend product lifecycles.</p>
+    <div class="why"><b>Why it matters</b>Marketers should evaluate trade-in and recommerce programs as retention drivers that generate repeat touchpoints and lower the barrier to upgrade. Offering structured buyback programs also enhances brand perception among eco-conscious and value-seeking shoppers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTHpjQlI2TVFTX09teUZuY2tDaTc4TU1DUms2ZUJPZHoxRWFBVkJtSU5sUTEwcTVubmY2MG5Ybk5WWUNmZkJWcGNSOUxVMmF1N2RTYWRZZEd2SHFpcHpPZnM3V3hKbG93ZUdPVTlPaW1reXpBTkVvR05icWNHeEFQSm0taFMtM0dGclJmMjUzOHB4SEMzTTFDMjZYMmdnVXNwSXhha1JiaFXSAbgBQVVfeXFMTzU4NWhPWVZZdi1kSUNfbjN5aWNRVzdVT2l5SXgxMkxYdXhSdDJlT1c1cnotUlBZRTVKSVlMMTJqcWhzM05PdVhld2xsS2Mtb3hvd3pCRGpmMTNHeTVZTXRSaDRHZktTdHh0WHJNb2RrdlhmVWtnbVZkUUxRM3cyVGtkcm5DMzJBRFd6U1ByYm9wSEdielZvUE1lWW4wNVNlQ1Z5Z1h4T3k3LWhQU1R1dDkzeDFOTTZPRg?oc=5" target="_blank" rel="noopener">TrendWatching ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Reuters</small><b>Pernod Ricard</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=pernod-ricard.com&amp;sz=256" alt="Pernod Ricard" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Pernod Ricard</em></div></div>
+  <div class="body">
+    <h3>Pernod Accuses India of Breaching UK Trade Pact Amid Tariff Disputes</h3>
+    <p>Spirits maker Pernod Ricard has accused India of breaching a trade agreement with the United Kingdom, escalating commercial friction between the two markets. The development comes as Britain publicly criticises the steep import tariffs imposed by India on Scotch whisky.</p><p>The standoff underscores persisting tensions between international liquor brands and Indian regulatory structures regarding market access and taxation. As both governments engage over bilateral trade, Scotch tariffs remain a major point of contention for global producers looking to expand footprint and pricing viability in the country.</p>
+    <div class="why"><b>Why it matters</b>For alcobev marketers, trade tariff negotiations directly impact imported inventory pricing and premium product positioning in India. Any regulatory or trade shifts will alter campaign viability and consumer affordability for high-end imported spirits brands.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixAFBVV95cUxPNm1xT0tkeTZQOTlDRWhJcVFQbUV0dl9sN0luODlielJya0V6UlBhODZSbVdWdTczTzJrMXFWSVgtSzZsTkRhUF9uQWZzU2lGQ0w3OGVqZUI5TUhFWmNpUkJadEJMTERTdXJSZjRkSkhfNEtiblU2NVUzWUp0bnJWRDFrUHFadmVscVpFMmxyWkpQYkRQcU1nTWUtTmJmNnc2S2JXOGdITmFfZGRrUjdwSFRLeXk0eFdTNUd0dkpCS2ZFSWRH?oc=5" target="_blank" rel="noopener">Reuters ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>ETCFO.com</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>RBI&#x27;s 50 Bps Rate Hike Likely to Dent Consumer Demand and Capex Plans</h3>
+    <p>The Reserve Bank of India&#x27;s decision to hike interest rates by 50 basis points is expected to dampen consumer spending across sectors. According to corporate chief financial officers, higher borrowing costs are likely to soften market demand and prompt companies to recalibrate their capital expenditure plans.</p><p>Corporate leaders anticipate that managing cash flows and reviewing expansion outlays will take precedence as borrowing turns more expensive. The reassessment of capital investments reflects widespread caution regarding potential pullbacks in discretionary consumer appetite.</p>
+    <div class="why"><b>Why it matters</b>Marketers must prepare for tighter household wallets as borrowing costs climb and discretionary consumer purchases face pressure. Budget allocations will likely shift toward high-ROI performance marketing as CFOs scrutinize marketing overhead and near-term efficiency.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxPRk0xV3pYRFI2VlhGZ3lBOXZueFdQZzBaZjRfTlFQUk1WeDZGblNzZ2dTMy1UcHBBam42Sy1FckpOblRNSnl2UDVUUU5jTXJBaTlncUFEcGVYNmxVbVhNQ1J6dFYwdkRiX21GYm9UMjI0MG96U0JSS0ZYNFk1SnYwWDBiZTZKVGVVU0l2cVQxbUxVRWRkRzZHVy1rRzlaRVFtNFBwNjZSTnlTbUJqTDBzNTZPamJ1Z2RNdXZZQV9KMW1DeU5fWDRRUFhKWXRYT0hYZ29HZVNrcDd6VmYwYUJrbnN6NDlBM1plLWZN0gHwAUFVX3lxTFBwRGpaMC1PWUVjVVNSaEJEaGduN2FLSXd4WU13dVBMWml0emI3RmxEMFdSVVlOVmV5dEV0Z0tlQ1kwNENPUDFpVHRUcmUtbGszNHJUS3NkVmY3Y2JBdU5fQlo0M1kzNEd2MWJ5bUhZLWxpaE9mRW1jQnEyV21zU2pJZFlaRGFucWhBejk0enJsSTZxYnRzMmZJVEppUHlGZUhZYWVCTkFxX01XMVdEZ05sQVMxczIyaTdNX25EaWhrNEhMU1RUam5nV1lIb1pWV3FPRHh6QmNocXBQS0hmNGx0X2NSZWd4TkRhT3VhZTdRcA?oc=5" target="_blank" rel="noopener">ETCFO.com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Beaumont Enterprise</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>Foreign Executives Raise Concerns Over China Operations Amid US Warnings</h3>
+    <p>Anxiety is escalating among foreign business executives regarding commercial operations in China following warnings issued by the United States over market risks. The heightened caution comes as cross-border tensions complicate international corporate strategy in the region.</p><p>Global enterprises operating within or dealing with the Chinese market face increasing complexity in navigating geopolitical friction and regulatory scrutiny. As warnings amplify, international leaders are increasingly forced to weigh risk exposure against their ongoing commitments in the world&#x27;s second-largest economy.</p>
+    <div class="why"><b>Why it matters</b>International brands must actively monitor geopolitical risks that threaten supply chains, cross-border operations, and brand stability. Marketers operating across global footprints need localized contingencies to handle potential shifts in operational clearance and consumer sentiment.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxNS1BXRFNqZ0I2U2FLOGV0UTFfZWpkYkl1Q1JkRzlWNC1TZ0JFa0VQeEVpcEg0V3ducEpMNlhkemowcDRDUjV2QXJodWlKUzE4ZTl0VGVYOFdnY2wwWkwwUU5vNGo3Z2RZTVVuNVFnREx5RTZzYW1ENEs0NjR6UTBPaDBncmdXQnRibmRzdmR6ZWN3ODhLOWFxNWhtc0hxRmdPdGFMN0hNeGQ1emdrbElUMl9Ybw?oc=5" target="_blank" rel="noopener">Beaumont Enterprise ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>MediaNama</small><b>Google</b></div><img class="photo" src="https://www.medianama.com/wp-content/uploads/2022/06/playstore-google-.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Supreme Court Reserves Verdict on Indian App Developers&#x27; Challenge to Google Play Billing</h3>
+    <p>The Supreme Court of India has reserved its judgment on a batch of appeals filed by domestic app developers challenging the dismissal of their civil suits against Google&#x27;s Play Store billing framework. A bench comprising Justices P.S. Narasimha and Alok Aradhe examined whether civil courts have jurisdiction to hear contractual claims against platform practices, or if such matters are excluded by Section 61 of the Competition Act, 2002 and Section 24 of the Payment and Settlement Systems Act, 2007.</p><p>The dispute centers on Google’s User Choice Billing system, launched in January 2023 following an antitrust directive from the Competition Commission of India (CCI). While the system permits developers to offer alternative billing solutions, Google continues to charge commissions ranging between 11% and 26% on third-party billing, and 15% to 30% on transactions completed via Google Play Billing.</p><p>Over a dozen Indian internet companies, including Matrimony.com, Shaadi.com, Info Edge, and Unacademy, initially approached the Madras High Court seeking declarations that the policy was unlawful. A single judge dismissed the pleas in August 2023, and a division bench upheld that dismissal in January 2024, holding that remedies must be pursued before regulators like the CCI and RBI. The developers&#x27; counsel argued before the Supreme Court that the issues stem directly from forced contractual terms under the Indian Contract Act.</p>
+    <div class="why"><b>Why it matters</b>The Supreme Court&#x27;s ruling will determine whether app publishers have legal recourse through civil courts to contest platform commissions that compress in-app purchase margins. A favorable decision for developers could significantly recalibrate unit economics and payment options for subscription-led consumer apps in India.</div>
+    <a class="src" href="https://www.medianama.com/2026/12/223-supreme-court-google-play-billing-policy/" target="_blank" rel="noopener">MediaNama ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>MediaNama</small><b>Meta</b></div><img class="photo" src="https://www.medianama.com/wp-content/uploads/2022/06/EU-online-.jpeg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>EU Preliminary Findings Accuse Meta of Failing to Guard Users Against Scam Ads</h3>
+    <p>The European Commission has preliminarily concluded that Meta breached the Digital Services Act (DSA) by failing to adequately protect Facebook and Instagram users from online scammers. The findings are part of an ongoing formal investigation launched in April 2024, following the implementation of the DSA earlier that year.</p><p>Regulators outlined extensive operational failures, noting that Meta neglected to assess the severity, probability, and evolving tactics of scam campaigns. Specific vulnerabilities cited include the platform&#x27;s failure to address fraudulent ads featuring AI-generated content or public figure impersonations, ineffective detection of fake accounts, and an absence of mitigation measures even after users repeatedly flagged deceptive material. The Commission stated that these lapses left millions of scam ads active, creating substantial financial risks for consumers.</p><p>The Commission has recommended that Meta implement rigorous advertiser verification processes, enable accessible bulk-reporting tools for users, train human review teams, and collaborate with external entities such as the banking sector to exchange fraud signals. Meta has previously faced scrutiny over its enforcement practices, including reports of internal playbooks designed to deflect regulatory oversight.</p>
+    <div class="why"><b>Why it matters</b>Tighter regulatory intervention against fraudulent ad inventory will likely trigger stricter onboarding, mandatory identity verification, and longer ad approval cycles for all advertisers on Meta. Growth marketers must prepare for more rigid compliance checks, especially when using high-converting creative formats like testimonials or financial claims.</div>
+    <a class="src" href="https://www.medianama.com/2026/12/223-meta-eu-regulator-preliminary-finding/" target="_blank" rel="noopener">MediaNama ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Medical Dialogues</small><b>Apollo Healthcare Academy</b></div></div>
+  <div class="body">
+    <h3>ASCI Pulls Up Apollo Healthcare Academy Over 100% Placement Support Claims</h3>
+    <p>The Advertising Standards Council of India (ASCI) has pulled up Apollo Healthcare Academy over promotional advertisements promising 100 percent placement support to prospective students.</p><p>The self-regulatory body questioned the validity of the absolute employment claim, reinforcing its ongoing monitoring of misleading performance and recruitment assurances within the education and vocational training sector.</p>
+    <div class="why"><b>Why it matters</b>Marketers must avoid absolute or unconditional promises like &#x27;100% placement&#x27; unless they are supported by verifiable, audit-proof documentation. Relying on aggressive career outcome claims creates direct regulatory risk with ASCI and damages long-term institutional credibility.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixgFBVV95cUxNUnJiODRwRU9kcXhiN0w1amQzNUs5eUdwMDdKM3pVd25PcUxiU3ZMbkduY29zRExuNjhBOGE0WlhsMkllclc3MXJ6ZHk5TzBGVjhPSExsZVZXZFVfUFNfY29hTFBxRHE1SWNGdzBYZFZHYUxNa0p5U3UzbXNTUTRjY0NIaEd0X0ZQbnJ6Z2gwSTYyZ3RDNjJaR1JwNVVLTFBZZkJZQVhoNjE2cDk5bXgwSXF0YmNUeGlGMld0SnpoNHM0Z2VkMVHSAcsBQVVfeXFMUGhxNng3ZW1FaGxjdGNPcDdjSTltamhUM3A5dHAwS2l0b0l2cndvZTloSmpCcXlRel9mZkpQamJkQzZpZjc3bUI5bWkzcTZsaHU3a21sSEVseGFxaXdOMDhaUHd1SmpsWTk3RTRRNV9yVjRpeTFENTg4cTY0R3hlY1U5Y2FoSTZUSHZSb2hsR3d5dGh0Zlg2VUY4MGt6OV9sTFVoLWwwS3Y2bkhhLWVTUzMyM3hVRFdqZDR4YXVPeVFmYVlsRFZDLXJndHc?oc=5" target="_blank" rel="noopener">Medical Dialogues ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>The Financial Express</small><b>HUL</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=hul.co.in&amp;sz=256" alt="HUL" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>HUL</em></div></div>
+  <div class="body">
+    <h3>HUL and Nestlé Face Rising Input Costs as Divergent Q2 Margins Emerge</h3>
+    <p>Fast-moving consumer goods giants Hindustan Unilever (HUL) and Nestlé experienced rising operating costs during the second quarter. Despite these shared inflationary pressures, their bottom-line trajectories diverged significantly, with one of the two companies managing to widen its margins and post a 35.8% jump in Q2 profit.</p><p>The variance underscores the critical role of cost management, product mix, and strategic pricing power in defending profitability when input expenses surge across the consumer goods landscape.</p>
+    <div class="why"><b>Why it matters</b>Marketers must closely align pricing architecture with brand equity to ensure profitability doesn&#x27;t erode under rising input costs. Strong brand pull remains the primary defense mechanism allowing companies to preserve or expand margins despite inflationary headwinds.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaXphWGhxSXBGalZ3ZVJ6amxGMlJxXzJvLXBKaHpndHNWM2twRmtTbmJmUG0xdjFhcXA0d1Q3MUpaTlJwcmpBT0lQRFFDenpiazJ0bmt0Q2FORkkxcWtpdVVDSDBKSFZJZV96dGM4VlRGZGpxcldRemp6N3FTd05zbzhub0tPcXVIWVNLQk80VmJ3M1lhR3dsUG5OcmxucUpmN3V5c1U5MHJYczhod3l6QmwyNXdnemhmVFNLZXRabVZ1WlVMU29pVkRsMkFoeDR1ekFYVjViT2RLZ9IB4AFBVV95cUxNSnVhb1oybUt6czZzRGtSeFZjTlF0ZVNvLVF6MzBkdnplWHp3M1pUMmlFNDAtREI3VjhsVUltWThTRkxfcllwSXAzZ2Q0Qml4S1JEbDhxb3VRaVJYSUlsRTA3TnJkYXc0OHVIRWdjb3ZxM3d0cVQzbG4zT3F6dzA5SDQ1ekNSTjhuWVQzOGc2eXZLckEwMm50STExOHk0eWQ3NUlmQzFaVW85ajVZV053NVZ5a0VrMDRPTndLVFpseHlDX3VBZHhMa2ZFNDFIRXZ0SW1yc0FpRkhfWTN2T1dwbg?oc=5" target="_blank" rel="noopener">The Financial Express ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Storyboard18</small><b>Case studies, jobs &amp; competitor intel</b></div></div>
+  <div class="body">
+    <h3>Ad Agencies Confront Talent Development Challenges as AI Replaces Entry-Level Roles</h3>
+    <p>The rapid integration of artificial intelligence into advertising agencies is increasingly displacing traditional entry-level creative tasks, sparking concern across the industry over the future of talent development. Routine duties such as basic copywriting, asset resizing, and visual drafting—historically the proving ground for junior creatives—are being automated by generative tools.</p><p>This shift raises critical questions about how agencies will cultivate the next generation of creative directors and conceptual thinkers. Without foundational, hands-on production experience, the traditional agency mentorship model risks breaking down unless deliberate new training pathways are established.</p>
+    <div class="why"><b>Why it matters</b>Marketing and agency leaders need to proactively rebuild talent pipelines rather than relying on routine work to train young creatives. Failing to intentionally upskill junior staff alongside AI tools will create a severe mid-to-senior strategic talent shortage in the future.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPMUthaVZwcFk2clJKRjdDR1RDN2VpZlJkbHZjWDlJaWVqUUNJMmhuM0NhOXlHU2pMVGZqWlFOMUt3UnNMblJOcjNhNTI4U1lTT0ZZaUlKdThzQ2lHbUs4QlY5VnFBSDVkNU1LRzNGUTJIY09iRmt2Q29CU2pmSl84NkdEOXlfUEtZajhwdjZsQk9rTlpPV0NKaExWa2doSENKSnBmNG95RnRKZ19oOUVjSnY4TE1HQ3lQSGFEbFFuSdIBxAFBVV95cUxPdXZfTy13UXBod1NwZHhqdzBZbnp6bDlUaFlZX19IY2lvTHd2TUxOU0I5YlpmWWZ2MjJzYTVRWjN2Wk9rUG5qekt3MXJ6NGJTT3pfT2FBbzhGMEpGdXJ2NTNKQWMtaXBFTldEYTlNT1FheExzQXRpaTh4RFFjQ0pxY2tBbjNlanUxUl9DSkNqTE5ZRndoTE1hZ2lsTFpJZUNGVUVpVWpBVXBzV0xDb0g5N3oyNF9iakFXMVp6dU1DbGVtWFFu?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>afaqs!</small><b>Stanley Lifestyles</b></div></div>
+  <div class="body">
+    <h3>Rahul Pahwa Named Chief Marketing Officer at Stanley Lifestyles</h3>
+    <p>Premium home solutions and luxury furniture manufacturer Stanley Lifestyles has brought on Rahul Pahwa as its new Chief Marketing Officer. In his new position, Pahwa will helm the company&#x27;s overall marketing roadmap and brand-building efforts.</p><p>The high-level marketing hire reflects the brand&#x27;s continued push to strengthen its presence and expand its market reach across India&#x27;s evolving luxury living and home design market.</p>
+    <div class="why"><b>Why it matters</b>Leadership appointments in the premium lifestyle and luxury segment highlight the growing priority on sophisticated brand positioning and customer acquisition. Marketers should track how luxury brands bring in fresh leadership to refine experiential storytelling and omnichannel consumer engagement.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMilAFBVV95cUxPVmdwV052bzFTU1JqVVlDbGVLU0Z4Mzc4RllNOWxUYjZ4SERwMlFreUhWc05BR0RHUmZQQWstQTI1eHdNODZLdmhSenh2WHNxc3RNdnZLTUZYaXRxZkRmQlJrQnpmYWcycVdNbnMwNl96d3JaX2gyZFdvVHB6SHNXV3pLQ0p6N0ZTcDZpVGNRc2RwcmV2?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-05.html">Today</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a><a href="2026-11-06.html">Fri, 06 Nov</a><a href="2026-11-04.html">Wed, 04 Nov</a></div>
+  </section>
+  <footer>Updated 05 Dec 2026, 01:43 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
