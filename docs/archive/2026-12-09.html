@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Wednesday, 09 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Wednesday, 09 December 2026 · <b>12 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Generative AI is rapidly reshaping both consumer discovery and the marketing stack, with CII-BCG reporting that AI recommendations drive 71% of assisted shopping in India while platforms like Google DeepMind and Canva integrate monetization and autonomous agents.</li><li>Brand endorsements continue to evolve through strategic partnerships, highlighted by American Tourister locking in Ranveer Singh globally and Jacques Lemans taking the unique route of making Sanju Samson an equity partner.</li><li>Cultural sensitivities remain a major brand risk, as demonstrated by the severe backlash and police complaint faced by a Kerala furniture brand over a mythological ad, underscoring the need for careful localization and context.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s digital visibility to understand how AI-powered search engines and recommendation tools perceive and suggest your products compared to competitors, keeping in mind the 71% shift in Indian consumer discovery.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>12</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>The Times of India</small><b>Campaigns &amp; brand news</b></div></div>
+  <div class="body">
+    <h3>Kerala Furniture Brand Faces Backlash and Police Complaint Over Sita-Ravana Ad</h3>
+    <p>A furniture brand in Kerala has triggered widespread controversy and public backlash over a recent commercial featuring mythological figures Sita and Ravana. The advertisement drew immediate criticism for its creative portrayal of the religious characters.</p><p>Following the public outrage, the Vishva Hindu Parishad (VHP) lodged a police complaint against the brand. The incident underscores the intense scrutiny and potential legal exposure faced by commercial brands referencing religious narratives in their advertising.</p>
+    <div class="why"><b>Why it matters</b>Marketers must maintain rigorous cultural oversight when utilizing mythological or religious motifs in their creative strategies. Even localized campaigns can rapidly escalate into severe brand safety and legal risks if perceived as insensitive.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMigAJBVV95cUxPN0RncnZHS1UtOWNaWmNzRFdnSUUzY1ZHNjIxNmIzZlhwNU4zVldnOEtpMlNGekRranJleVlXaDcxemM4cTRqY1RJcG5vNDNyY1lTTVhhSGtyRFdoTHpTdXZpRnF0Tk5CRHYtaUlSbVNjQTRFbldQNUFOV2FLd2VQcDFPUXZUWDdhZnRlTzZuaElmMk9saW5Yd28yM3l6Zk1YMTlqR0l3LVJJQlg5emxEZlU4VWlpSWs3aXVhRnQzU1AxZ1JjZG5Mc3hCTHZVeHNabUZSQURjUkgxdkw0SWEzdlAxSzJhMkFGOWM3RmxISGV3YVl1MGdWNU1nQVF1aVJH0gGGAkFVX3lxTE5qbkk3TzhVUl9kMklfWm5WTHM1bDdnT2NUa3U2LURieDREaTF2OVdJa2x2aXBhc09ldWZySnRoN0Z6dFE3aVhPNE9ZYkJnY2VYcEVqREhtQkx6cnNFN1JjRVFzVWpORy1FQUlBdmRZQlFiYlI4QWIxVW0zNGxOVzFmUFhrZlpzVzVmYnJGSThCRzN0dVZlM3k1dVRQeVN1aHVkbjV2OXRzdzRHSXhvckFDUm5WODg1MjhGY1dRcTRuV2xDMUZ0RTZlQlcxSXJtTG9jZzV4SnRZbnJNc0dwTXUzM2JvVFJTcnVSdE1GV0VnazFZemdXWFU2cXFlTTdTd052OFlZNHc?oc=5" target="_blank" rel="noopener">The Times of India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Instagram</small><b>American Tourister</b></div></div>
+  <div class="body">
+    <h3>American Tourister Appoints Ranveer Singh as Global Ambassador, Launches &#x27;Bags All the Attention&#x27;</h3>
+    <p>Luggage manufacturer American Tourister has brought Bollywood actor Ranveer Singh on board as its global brand ambassador. To mark the new association, the brand launched a campaign titled &quot;Bags All the Attention&quot; focused on its Bitbloc luggage collection.</p><p>The creative duties for the campaign were handled by agency Moonshot. The promotional rollout leverages Singh&#x27;s high-visibility persona to drive consumer recall and spotlight the design features of the Bitbloc range.</p>
+    <div class="why"><b>Why it matters</b>Pairing high-energy celebrity endorsers with stylish product categories allows lifestyle brands to build instant visual appeal across key retail markets. Creative agencies are increasingly leaning on bold talent-product pairings to break through clutter in competitive consumer segments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBSZHNhbENON1ZkU1p6dlBaclZwN19vY2t2ekJnTVd1VjdnUC1nQ3d4X1dOVm5yRnRLN3pVQ1RScDNEVmxscjVGTTB1TFNOUWRJeXc?oc=5" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>BusinessLine</small><b>Jacques Lemans</b></div></div>
+  <div class="body">
+    <h3>Austrian Watchmaker Jacques Lemans Signs Sanju Samson as Ambassador and Equity Partner</h3>
+    <p>Austrian watchmaker Jacques Lemans has roped in Indian cricketer Sanju Samson as its brand ambassador. Under the terms of the agreement, Samson will also hold a financial stake as an equity partner in the business.</p><p>The strategic alignment aims to amplify the European watch brand&#x27;s visibility and resonance in India by tapping into Samson&#x27;s growing sports following.</p>
+    <div class="why"><b>Why it matters</b>Offering equity stakes alongside traditional ambassadorships is becoming an essential vehicle for global brands to secure deeper commitment from influential Indian athletes. Marketers can leverage this model to generate sustained brand affinity rather than relying solely on short-term campaign bursts.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxQNVBQa0gxdEJjZmU3c0d6a2RoU0xDS3ZxQTRqU0lJeld4dTNvdWZFTlFZVkNwSlN6a1dZSVUwWEtfUWtYaVhMNVE4NXZwWndHMUR0N0g0MlFfOTlZaE5SWjdVWFFpQmRoX2h3STRKQkdtM3NWNjEtZEJuY3N2QlU2Q3F6NGhrRkY3cC0wZ1dBZE1RYm5UR0ZiVWRrc2xsdFhBdWFwanJFRDJlbjlxQTJETmRLQ2Zaa3hXVGg0MEVGZFdWb0F6blozc0NYU2xCTGs5MS1DLS1xaFVpczk1SnRRZV9BcTJTZGpORHNBOTA3dnPSAfcBQVVfeXFMT25pZWJKRVE1YzdNSVc1dGg0M2ZwM0M3amVLZkRpN18tR2N6SGNSbV83c3U1SG4zSTZsZE1wenBaWExac3h6NnRMUHNGcWlEaFRiaGFKdWp6aTJYdW54RTcwVzJmVHVOTTlPMXRvazhiaTlWNFc3R0NVTmdEd1YxN1VCaFYzWDNlSW9ZY2pSSzY1UWRyZ1dnZkhtV2tlQ0hsOWNvQVR1bjdkTzFMR1RSTkVyamJzZFN0NFVGcVVTaE5xSm1hRzNqVVhGendGdVRtSERyWmNqeEdEQlJTdWV3dzg4TFJMYlNIU0dxbG52OVhSUi1OcDZVcw?oc=5" target="_blank" rel="noopener">BusinessLine ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Root-Nation.com</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Google DeepMind Job Listing Points to Plans for Ads in the Gemini App</h3>
+    <p>Google is preparing to introduce advertisements within its Gemini application, as indicated by a recent job listing from DeepMind.</p><p>As Google expands its generative AI ecosystem, monetizing conversational interfaces has become a key strategic priority. The new role points to ongoing infrastructural and product preparations for commercial integration.</p><p>What comes next will likely involve testing ad formats and placements within the chat interface, balancing user experience with new revenue generation channels.</p>
+    <div class="why"><b>Why it matters</b>As AI assistants become primary search and discovery touchpoints, marketers must prepare for new ad inventory types within conversational interfaces. Brands should monitor how conversational intent changes ad relevance and bidding strategies on platforms like Gemini.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMinAFBVV95cUxPTklfc1Z4WXZLLXRzS01QNHdiZEVDVlA3VERuYlJvbTVlMzZkVmk3WTE2MzI5aU9VZDkwR09Fc2hlZlU2R1lIMFRkRWcyMHlGRDRHVW56TnRHUUt5aVdvMDhDVjg2WlZwSC0zMDlWdjM4RVNSdmNENmdxNVpYMzk2QjNGTDhHdExEQm1JUkJZRkMzNkNvUmpkeWs2UEw?oc=5" target="_blank" rel="noopener">Root-Nation.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Digiday</small><b>OpenAI</b></div><img class="photo" src="https://digiday.com/wp-content/uploads/sites/3/2026/04/openai-cpc-digiday.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>OpenAI Offers Festive Incentives to Boost First-Year ChatGPT Ad Revenues</h3>
+    <p>OpenAI is offering new and current advertisers of all sizes a medley of festive incentives to buy ChatGPT ads and help hit its first-year revenue targets. Ad executives have shared at least three different incentive packages, with the most generous offering worth up to $300,000 per brand.</p><p>The holiday program runs from October 15 to December 31 and is built around three separate incentives, each requiring at least $100,000 in qualifying spend. Existing advertisers can receive credits worth 20% of any spend above an agreed baseline, capped at $300,000. Meanwhile, new or returning advertisers and those testing Conversion Optimization can receive a 10% credit capped at $10,000. For smaller spenders, OpenAI has emailed broader promotions offering $500 or £500 in ad credits.</p><p>OpenAI appears to be handpicking participants for the larger offers, though some executives noted that receiving these heavy pitches late in the holiday period makes it challenging to adjust locked budgets.</p>
+    <div class="why"><b>Why it matters</b>Generative AI platforms are aggressively subsidizing early ad adoption to prove ROI and build out their monetization engines. Marketers with flexible year-end budgets can leverage these substantial credits to test conversational search ad environments at a lower net cost.</div>
+    <a class="src" href="https://digiday.com/media-buying/openai-is-paying-advertisers-to-help-chatgpt-ads-hit-its-first-year-numbers/?utm_campaign=digidaydis&amp;utm_medium=rss&amp;utm_source=general-rss" target="_blank" rel="noopener">Digiday ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>BMI</small><b>Canva</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=canva.com&amp;sz=256" alt="Canva" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Canva</em></div></div>
+  <div class="body">
+    <h3>Canva Launches AI Agent Cora Following Dramatic Delivery Cost Reductions</h3>
+    <p>Canva has officially launched its new AI agent, named Cora, following a significant reduction in its AI delivery costs by over 90%.</p><p>The massive drop in operational expenses has enabled Canva to scale its advanced generative capabilities and roll out dedicated AI-driven assistance natively into its design ecosystem.</p><p>As Cora integrates into the platform, users can expect more streamlined, automated design workflows, paving the way for broader accessibility of high-end creative tools.</p>
+    <div class="why"><b>Why it matters</b>Dramatic drops in underlying AI infrastructure costs enable creator and productivity tools to democratize advanced workflows at scale. Marketers should expect creative suites to become increasingly autonomous, reducing production bottlenecks for localized and rapid-turnaround campaigns.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNa3BDOWZWOGExVTZBQTE1d3pMbXNkYmxsNTFoNmNFeE1paXd0VzQ2aElHN1FIVS02MXBJeDJZS3F2Sm9Qck9zYjluQ290cnQwQ0twQVZYRFlNN3BweTlTVU5md2xBZ1NXQU1SVGpYS3hfZEhJQlZDRVEzVGVyWVpqZmtReFphaVlnb3Nxejk3TTZUWjFDNUJJNGtZVTBkZWJFTUZqZE9ZcGI0cFB2dFB6UGY1Ym55bU11MXREUkluTS0yUlJkZUZNdDFlWTdvdVnSAc8BQVVfeXFMTWtwQzlmVjhhMVU2QUExNXd6TG1zZGJsbDUxaDZjRXhNaWl3dFc0NmhJRzdRSFUtNjFwSXgyWUtxdkpvUHJPc2I5bkNvdHJ0MENLcEFWWERZTTdwcHk5U1VOZndsQWdTV0FNUlRqWEt4X2RISUJWQ0VRM1RlcllaamZrUXhaYWlZZ29zcXo5N002VFoxQzVCSTRrWVUwZGViRU1GamRPWXBiNHBQdnRQelBmNWJueW1NdTF0RFJJbk0tMlJSZGVGTXQxZVk3b3VZ?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>MediaNews4U</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>AI recommends new brands in 71% of AI-assisted shopping journeys in India: CII-BCG Report</h3>
+    <p>A recent CII-BCG report has highlighted a significant shift in the Indian retail landscape, revealing that artificial intelligence is actively reshaping how consumers discover products. According to the findings, AI recommends new and unfamiliar brands in 71 percent of AI-assisted shopping journeys across the country.</p><p>This trend underscores the growing reliance of Indian shoppers on AI tools to guide their purchasing decisions. By introducing consumers to alternative labels that they might not have otherwise considered, AI is fundamentally altering traditional brand discovery channels.</p><p>As artificial intelligence becomes more deeply embedded in the consumer journey, brand marketers will need to adapt their discovery and visibility strategies. Ensuring that algorithms surface their products will become critical for capturing market share in this new environment.</p>
+    <div class="why"><b>Why it matters</b>Marketers must optimize their digital presence for AI recommendation engines to ensure visibility. Winning discovery in algorithmic shopping journeys is the new frontier for customer acquisition.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxONHZieFV2dF9QVmJBbW9QVW90bzRIcjFkZDFUcXNkekJXYUNzbU9KeWk3dVVkUDBmNmY4Y05mdm0zemlpTXMtY3V5SGN6VVB4RDJzd0Z6ZlphaExiajk3VDNPZWpDN0VrNm1vMTBUVVdzNGhkU1I1VVJjdzk1NHdrOUl5dHJoV2Zaa3BmOW9IV1Q0MWVyb3FSVF9kZERnYlJpaWN3OWdsMzZHcnlMWTQ0aHFkTFhXTE0?oc=5" target="_blank" rel="noopener">MediaNews4U ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Aabkari Times</small><b>Radico Khaitan</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=radicokhaitan.com&amp;sz=256" alt="Radico Khaitan" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Radico Khaitan</em></div></div>
+  <div class="body">
+    <h3>Radico Khaitan Reports 35% Premium Liquor Volume Growth in H1 FY27; Magic Moments Sales Near Record</h3>
+    <p>Radico Khaitan has announced strong financial and operational performance for the first half of fiscal year 2027, driven heavily by its upscale product portfolio. The company reported a robust 35 percent volume growth in its premium liquor segment during this period.</p><p>A key highlight of the performance was the exceptional traction of its Magic Moments brand, with sales numbers closing in on record highs. This reflects the ongoing consumer shift towards premiumization within the Indian alcoholic beverages market.</p><p>The strong half-yearly results point to sustained urban demand for higher-end spirits and lifestyle brands. Radico Khaitan&#x27;s strategic focus on scaling its premium offerings continues to pay off as consumer preferences evolve.</p><p>For brand and performance marketers in the alcobev sector, this trend signals a clear mandate to pivot marketing investments toward premiumization. Communicating heritage, quality, and experiential value will be essential to capture high-margin consumers.</p>
+    <div class="why"><b>Why it matters</b>The strong volume growth in premium liquor highlights a robust consumer appetite for upscale products. Brands must continue to invest in premiumization narratives to capture high-value buyers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOQVRRR2tRU3F5OEp1WG4yMFBzMWJmSm95b011ZEZlekNqOGlwaE5LRndhZ2V4VlhzYWVVOHE4WFp3UktDRU1vNUdXcnNiWldST3pKZDJSS3JtWGxfNVFKcllWb1FscUlOU2pvemltYjNMMU5tanBBZ3ZNeWI5cEpac2NCbkpVR205NHRMVFlkZTBqejR1bUwtdzh2c0E2b3V2N2RacXpXM2k?oc=5" target="_blank" rel="noopener">Aabkari Times ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>South China Morning Post</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>As shoppers move online, high-end stores seek new niches in China</h3>
+    <p>High-end brick-and-mortar stores in China are facing mounting pressure as consumer shopping behavior steadily migrates to digital platforms. In response to this widespread online shift, luxury and high-end retailers are actively seeking out new specialized niches to remain relevant.</p><p>The ongoing transition forces physical retailers to rethink their value proposition beyond traditional in-store inventory. By carving out specific lifestyle and experiential niches, these stores aim to attract consumers who still value physical touchpoints.</p><p>This retail evolution in China offers a glimpse into how digital-first consumer habits disrupt traditional luxury spaces. High-end brands are compelled to blend online convenience with hyper-targeted offline experiences.</p>
+    <div class="why"><b>Why it matters</b>When core consumer segments migrate online, physical retail must pivot toward specialized, experiential niches to survive. Luxury brands need to redefine the physical store&#x27;s role as a curated, niche destination rather than a mere point of sale.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipgFBVV95cUxOU3h6TmFmallNZ01LcmlmSU8tX2plY3hrcE1PMnV0MjMyMnd0ZnlyZjViUm1wZGdnS3VReTRvSkFseVZhSlNuUmJUUUhLZ1FtNjBfXzFLYWxDYzBfWEdyNExaODgwQ3BhNmFXdHVaTmdrT1lOeXNfRmhhdEE1clV3X01FQ3RVNjJJSFktSXZlOWdRdmdXNTZBZU5mRWE2UUdXd2liUFZn0gGmAUFVX3lxTE5TeHpOYWZqWU1nTUtyaWZJTy1famVjeGtwTU8ydXQyMzIyd3RmeXJmNWJSbXBkZ2dLdVF5NG9KQWx5VmFKU25SYlRRSEtnUW02MF9fMUthbENjMF9YR3I0TFo4ODBDcGE2YVd0dVpOZ2tPWU55c19GaGF0QTVyVXdfTUVDdFU2MklIWS1JdmU5Z1F2Z1c1NkFlTmZFYTZRR1d3aWJQVmc?oc=5" target="_blank" rel="noopener">South China Morning Post ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>KNN India</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>ADB Raises India FY27 Growth Forecast to 7.1% on Resilient Demand</h3>
+    <p>The Asian Development Bank (ADB) has raised India&#x27;s growth forecast for the 2027 fiscal year to 7.1%, driven by strong and resilient domestic demand. This upward revision highlights the sustained economic momentum within the country as consumer spending and business activity remain robust.</p><p>Such macroeconomic indicators reflect a healthy consumer base with steady purchasing power. For brands operating in the region, this provides a stable foundation for long-term planning, expansion, and sustained investment in both urban and rural markets.</p><p>As the economy tracks towards this projected growth, businesses will likely see continued confidence among shoppers. Marketers should align their strategies to capture this rising demand through targeted brand-building and performance campaigns.</p>
+    <div class="why"><b>Why it matters</b>A strong GDP growth forecast signals robust consumer demand and purchasing power in the Indian market. Marketers can leverage this economic confidence to scale both brand and performance initiatives.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMisAFBVV95cUxOVFdvR29pZWdJX3I0UU5hcFd4NXc3anMtNERUb09WSmtFRTNac1lPalVlQURRdlExelhuM0JHWVVVUzJiQloyRGdnNFRBMTlMUzVRVVIzRWNEcW1NTTZpS3FtSVN6anRodWJsNjNHVzZQZ0pTZmx3NjNmSENsYnYwb3M2dGxkdHJYT2U4aDJ5Um8yZ1Rqd1Z1SmcxekRZNlpQaVVDYm1RYkl3Z0I5M2JwMQ?oc=5" target="_blank" rel="noopener">KNN India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>ET Retail</small><b>British American Tobacco</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=bat.com&amp;sz=256" alt="British American Tobacco" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>British American Tobacco</em></div></div>
+  <div class="body">
+    <h3>BAT Sees Profit Growth at Lower End of Target as Taxes and Inflation Bite</h3>
+    <p>British American Tobacco (BAT) has reported that its profit growth is tracking toward the lower end of its targeted range. The company pointed to ongoing pressures from rising inflation and higher taxation as key factors constraining financial performance.</p><p>These macroeconomic headwinds continue to impact consumer spending power and corporate margins alike. Even established global giants are feeling the squeeze as cost-of-living pressures alter buying behaviors and operational expenses climb.</p><p>Companies facing similar pressures will need to carefully balance pricing strategies with volume retention. Brands must focus on operational efficiency and value propositions to protect their bottom lines in inflationary environments.</p>
+    <div class="why"><b>Why it matters</b>Inflation and taxation pressures can constrain profitability even for global giants, forcing a delicate balance between pricing and volume. Marketers must prove immediate value to consumers facing shrinking disposable incomes.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6wFBVV95cUxPbDhDQkFZWVJYZXItM3dxS1paZmVseTJOMUJBeFRyb2Fqc1prRkoxMDVfX3FHLXFoLXFQN2YxTFZNN0pfcXQzUjVCZ3VxaGVBMlF2RFZMQTBRcG5FQzZXZWFscVlOZkw4aVRfVVdNV1N2YkFyZXBqSURqRUNMOFlBUHBnVjdSajFRdEY3OHpqakg1dGZOQkhxSlA1LW5Dd0RGLUlwdWRwMV9VNWFjOW9GalpFdktOTXFmV0NQWUJSeDJ1eXBJaHY4UTRCRTZiVlctYjNYbExyME91eGJSaW5IZXU1U3E5OURhc2dj0gHwAUFVX3lxTFBMUjVDbmQ0d2xOUkg1N2k2ZUdXelF4QndUQlhZWmZITTdUNmx5ZUhrYV9NS25YMFo0NnFPeUxVbmlRcU5qcmluWGJIMDN6UmEwXzZ2Tlc0RlVfaHd0SnRpMVNzU2lST21BX3AxUUk0NVZiME1YY3h0SUVKUUFEZUxCOWQ5bWI3VTJaU3F5aGp0V0ZUMUlwTFRTSFRBdDlOVm1FUWx5a3NSa1VsMTJmdUNuLWNRenVpY3F2RUhmWnVMd3ZUNXRYUWdFVDcya3NaSTFMQ2k0VEVsVnpKQllOWWpjM1lXaHQ0dFFUNmRjcVlnWA?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Tacoma News Tribune</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>Evaluating Car Prices Nearly Two Years After Trump&#x27;s Tariffs</h3>
+    <p>Nearly two years following the implementation of tariffs under Donald Trump, analysts and consumers are examining the lasting impacts on vehicle pricing. The policy changes introduced shifts in the cost structure of the automotive sector.</p><p>These measures altered supply chains and influenced how manufacturers price vehicles for the domestic market. Tariffs continue to be a subject of study regarding their ultimate burden on consumers and industry players alike.</p><p>Understanding these long-term pricing shifts helps industry stakeholders anticipate cost trends. Automotive brands must navigate trade policies carefully when structuring supply chains and consumer pricing models.</p>
+    <div class="why"><b>Why it matters</b>Tariffs have long-term structural impacts on supply chains and consumer pricing in the automotive sector. Marketers in trade-sensitive industries must account for policy-driven cost fluctuations in their pricing and promotion strategies.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9hV0dLZmF2TEE5Umk0Nm9ISTIzT1RNckI2b0g1dXU1MFZRVzF6UUhBSll2MFo1dEE5Qm55MkJKQUhEUlV5blhsRE1YZnBuNGRaUURMZ3ZOS1JLV2x1S2twWDB6MWxQcjZfYS1HZWJkOE40aUhS?oc=5" target="_blank" rel="noopener">Tacoma News Tribune ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-09.html">Today</a><a href="2026-12-06.html">Sun, 06 Dec</a><a href="2026-12-05.html">Sat, 05 Dec</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a><a href="2026-11-13.html">Fri, 13 Nov</a><a href="2026-11-12.html">Thu, 12 Nov</a><a href="2026-11-11.html">Wed, 11 Nov</a><a href="2026-11-10.html">Tue, 10 Nov</a><a href="2026-11-08.html">Sun, 08 Nov</a><a href="2026-11-07.html">Sat, 07 Nov</a></div>
+  </section>
+  <footer>Updated 09 Dec 2026, 05:20 PM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
