@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Thursday, 17 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Thursday, 17 December 2026 · <b>19 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Celebrity equity partnerships and high-profile endorsements continue to anchor brand launch strategies in India, as seen with Agilitas Sports and Bisleri.</li><li>Quick commerce and direct-to-consumer platforms are undergoing rapid evolution, marked by increased regulatory scrutiny, aggressive expansion into new categories, and strategic partnerships.</li><li>Global ad tech consolidation and executive shuffles highlight a maturing digital ecosystem where agencies and platforms are aggressively positioning for future growth.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your quick-commerce and instant-delivery channel strategy to capitalize on expanding consumer basket sizes, while ensuring your brand messaging remains fully compliant and transparent to avoid emerging regulatory backlashes.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>19</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>2</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>2</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>BMI</small><b>Agilitas Sports</b></div></div>
+  <div class="body">
+    <h3>Alia Bhatt in Line for Stake and Brand Ambassador Role at Agilitas Sports</h3>
+    <p>Actor Alia Bhatt is set to pick up a stake and step into a brand ambassador role with Agilitas Sports. The move follows cricketer Virat Kohli&#x27;s recent association with the sportswear and athleisure company.</p><p>The development highlights Agilitas Sports&#x27; strategy of bringing top sports and entertainment figures on board not just as endorsement faces, but as invested stakeholders to build long-term brand equity.</p>
+    <div class="why"><b>Why it matters</b>Equity-linked ambassadorships are increasingly replacing traditional fee-for-service endorsement deals among ambitious consumer brands. For marketers, offering equity drives deeper commitment and authentic advocacy from top-tier celebrity partners.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSDkzelpoaHNpSTBRLUotc2ZTcG9Pc2pwaHBXeGQ2WTY5N0FXeW9IOUlTQVBfXzFzWHBiRzNXaUtpSHBGZGVmd2lPazlUejQ1VlBXSFZPdTlCeE1XYU92QXpLV1owV0F3VTEtZndPRDFJTHJsekdubkJxT2trNGtPYkhPMl9PQTM1OGtyV0ktMkJveXJFTFBNOGJPNWFTbGd6SDhkZ1NQdko3NkZtUW5rRkdKWjZQTWQ2ZFp3MzNWaEhGbnUzTGVmUGpuV01UaWhFQWFPdXdIMzJTcDZYbVhtbjY5YTlBaEhB0gHoAUFVX3lxTFBIOTN6Wmhoc2lJMFEtSi1zZlNwb09zanBocFd4ZDZZNjk3QVd5b0g5SVNBUF9fMXNYcGJHM1dpS2lIcEZkZWZ3aU9rOVR6NDVWUFdIVk91OUJ4TVdhT3ZBektXWjBXQXdVMS1md09EMUlMcmx6R25uQnFPa2s0a09iSE8yX09BMzU4a3JXSS0yQm95ckVMUE04Yk81YVNsZ3pIOGRnU1B2Sjc2Rm1RbmtGR0paNlBNZDZkWnczM1ZoSEZudTNMZWZQam5XTVRpaEVBYU91d0gzMlNwNlhtWG1uNjlhOUFoSEE?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>afaqs!</small><b>Bisleri</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=bisleri.com&amp;sz=256" alt="Bisleri" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Bisleri</em></div></div>
+  <div class="body">
+    <h3>Bisleri Launches Origin Hydration Drink with Ishaan Khatter as Brand Face</h3>
+    <p>Packaged water major Bisleri has entered the hydration segment with the launch of its new beverage, Origin. The company has brought in actor Ishaan Khatter as the face of the brand to drive its rollout.</p><p>The introduction of Origin reflects Bisleri&#x27;s focus on diversifying its portfolio with functional drinks aimed at health-conscious and active consumers.</p>
+    <div class="why"><b>Why it matters</b>Beverage players are actively expanding into functional hydration to drive margin growth beyond commoditized packaged water. Marketers can look at tapping youthful, energetic brand ambassadors to build immediate category relevance among Gen Z and millennial consumers.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxPMXoteFp3WjlrbVhZOTB1VTNJVzNDdDU4cTRQYmZrTnFZWnl0QWg2YkhFam9JMWI3QXFLRDJDWWZ2eWlGbWpCQk1wbUtTSzl1TlRWT21qSXlsN0FfRnE3WEhLbkZUVVNGSzlGZFlmeVZnVWhGZjdoQ2txaFVUTHNJLWtNOFBRSkVkUG9UMFJEdG1OTTRJOEczZmNpWVNLamIwOVhsWXh3SjBaMXRnT3NETUZ3OA?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>afaqs!</small><b>Nike</b></div></div>
+  <div class="body">
+    <h3>NikeSKIMS Activewear Collaboration Makes Official Debut in India</h3>
+    <p>The collaborative line NikeSKIMS has made its official entry into the Indian market, combining the sportswear capabilities of Nike with the aesthetic of Kim Kardashian&#x27;s SKIMS label.</p><p>The launch introduces the co-branded activewear collection to Indian consumers, tapping into the country&#x27;s growing appetite for premium lifestyle apparel and athleisure.</p>
+    <div class="why"><b>Why it matters</b>Cross-brand collaborations between performance powerhouses and fashion-forward labels continue to be an effective strategy to capture premium athleisure demand. Marketers should note how strategic partnerships create fresh cultural relevance and excitement without building a sub-brand from scratch.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiswFBVV95cUxOZDNuUWc2TWlEdnZ0blFDNVhBUU40TFhWUWpwaU9NZUwwSldsX0YtVWRWMTZqU1plRFd0b3FnT0hVcU1kYkJRTTA2a2pXc2t4X2NuWWZmRG1MRDJwcXRqSHZ4TmNvYTFibDdqSl9WWDlxeTNROXVNZ3AxZDdyODQ1ZjgwU2JNN1p5V2VQTG9aRDI2TEJ4cFZHcmpNOTZKeENEa1JsUUgwcU5xNDBNLTNKa2tBVQ?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>BMI</small><b>OpenAI</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=256" alt="OpenAI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>OpenAI</em></div></div>
+  <div class="body">
+    <h3>OpenAI appoints Meta&#x27;s Nitin Nair to spearhead ChatGPT Ads agency partnerships in India</h3>
+    <p>OpenAI has appointed former Meta executive Nitin Nair to lead agency partnerships for ChatGPT Ads in India. The strategic appointment marks an important step in the artificial intelligence company&#x27;s monetization roadmap across the region.</p><p>By bringing in experienced leadership from legacy social media platforms, OpenAI is establishing the commercial infrastructure required to connect Indian advertising agencies and brands with ChatGPT&#x27;s advertising ecosystem.</p>
+    <div class="why"><b>Why it matters</b>As conversational AI platforms roll out ad products, marketers must prepare for new search and conversational ad formats beyond traditional walled gardens. This key hire indicates that India will be an active market for testing and scaling ChatGPT&#x27;s commercial inventory.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcDM0dnRiYy1TR25WVUtWdzZKb29JMmk0YmcyaHRJdzdobmJKUUpQNHVEbGt6YWdaZllJMVVqTWVGNnNQeG92dXVlZXRqMUpNdjQ1ZXJBM1c0blZNbzgxZDR0Z1BRVFNZeUN2RmpJeFpvQlV6RlBPTG81bG80ZDk2Rld3VE9IWHAwSHVVZUVKdXB2VTRtUzkwTGhfWDVoSVo3azZ4ZDJWNFZVOWczVjFkYm1lSGtURm9xXzV6ZWRRYUxnM3RoeGpzM3V3ek5EYTNhOXZTTm9PY1U2RmdyRmfSAd4BQVVfeXFMTXAzNHZ0YmMtU0duVlVLVnc2Sm9vSTJpNGJnMmh0SXc3aG5iSlFKUDR1RGxremFnWmZZSTFVak1lRjZzUHhvdnV1ZWV0ajFKTXY0NWVyQTNXNG5WTW84MWQ0dGdQUVRTWXlDdkZqSXhab0JVekZQT0xvNWxvNGQ5NkZXd1RPSFhwMEh1VWVFSnVwdlU0bVM5MExoX1g1aElaN2s2eGQyVjRWVTlnM1YxZGJtZUhrVEZvcV81emVkUWFMZzN0aHhqczN1d3pORGEzYTl2U05vT2NVNkZnckZn?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Storyboard18</small><b>AppLovin</b></div></div>
+  <div class="body">
+    <h3>AppLovin makes $1.5 billion bid for Criteo as independent ad tech consolidation accelerates</h3>
+    <p>AppLovin has submitted a $1.5 billion bid to acquire commerce media and retargeting company Criteo, placing the broader consolidation of the independent ad tech ecosystem firmly into focus.</p><p>The proposed takeover underscores ongoing pressure and strategic realignments among ad tech providers as independent networks seek greater scale, expanded data assets, and unified stacks to counter dominant walled gardens.</p>
+    <div class="why"><b>Why it matters</b>Marketers navigating performance channels should watch this potential merger closely, as consolidating ad tech platforms can reshape programmatic pricing, retargeting efficiency, and retail media access. A combined entity could offer a stronger alternative stack for brands looking to diversify ad spend away from major search and social monopolies.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxNOHhVWjh4THdnX2RJRTJ0U1hhVWpCU1Z5X1E1Y2NQLTRvbkxsRmhWTzJkZ0gzR001VnNoTkFBTEJYM2tFMC05czhPVlFoaGJzTmZEc1IwWDlHR0FhVlRzelpuTTJGMVFSNk5TREhBcVEzVE96YVVNaWoxcUszWi0zZTQ2WTZmRHFCVHZEWG9jQnRLckh0YVBfSlJqNGI4Y3AwQ3dpWkhHeHVPYmV5VGtn0gG0AUFVX3lxTE1FeGx0T1QwN0EycWN2Ml9YeWZWazU1dVl0MGtjZEpmSUk4bnlGRFZnWE80bE1QWWVwZnBRMWVMM1RqS19feV82QW14UW1YTkJXRm4yOTE3ckxyUlJLV3lZVmlkandWX1pvdWRTSzd6LUM0Z1FXVHRLYmxPZmFTU3ZtOXVKV3NjVUNQQWsxZFFGdExnTmQ5TjM1WnFnazB1NnIyc3BHMlF5SHNaRmVxOW9RQUpCWQ?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Campaign India</small><b>Omnicom</b></div></div>
+  <div class="body">
+    <h3>Philippe Krakowsky steps down as Omnicom co-COO following IPG acquisition</h3>
+    <p>Philippe Krakowsky has retired from his position as co-Chief Operating Officer at Omnicom. Krakowsky had previously served as the key architect behind the sale of Interpublic Group (IPG).</p><p>His exit represents a high-profile executive transition for Omnicom as the agency holding company moves forward in the wake of major holding group consolidation.</p>
+    <div class="why"><b>Why it matters</b>Executive shifts at holding company leadership levels often signal the next phase of structural integration, agency brand rationalisation, and shifting commercial priorities. Brand marketers partnering with Omnicom- or IPG-owned agencies should monitor how leadership evolutions influence agency capability integration and account servicing teams.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiygFBVV95cUxPRWpWSUgzZUpaMk9BODlNOEVPaTBCUUprOHJ0SEFWWDJtVFRwdEdfWlhxQ1UtNE5KMXlBc1VjNUw2NzBpQ3V3NUVMdHc0UlUwMXBCYUFTQXBNR19nY0cwdk1QLUtqZnc3UjJpT3JIb3JjQmlIZW5MUjdDZXM1NzdGOEFDYUtvZVpXcjVtM0ZDMjl3X1FpRGVvaWdBTzJnUzY4SVdHUGNUTVg5M212NzFwWnhJWlhBZ3hNLXhNQU5KS2VTVWhlazV4UlVn?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>BMI</small><b>Tinder</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=tinder.com&amp;sz=256" alt="Tinder" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Tinder</em></div></div>
+  <div class="body">
+    <h3>Tinder Launches Events Feature in India Starting with Mumbai via District Tie-Up</h3>
+    <p>Tinder has officially debuted its &#x27;Events&#x27; feature in the Indian market, kicking off the rollout in Mumbai. The dating platform has joined forces with District to facilitate the initiative.</p><p>The partnership brings curated event experiences to Tinder users in the country, marking an expansion of the platform&#x27;s social discovery offerings in major urban centers like Mumbai.</p>
+    <div class="why"><b>Why it matters</b>This move highlights the ongoing push by digital dating platforms to blend online connections with real-world experiential events. Marketers can explore emerging sponsorship and co-branding opportunities at the intersection of nightlife, events, and dating culture.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVmNhSUQzWGxJNkYyRW5DOE15eDdUQnBTSXNDU1ZGMW1TSWVoWm5waVZmQXYtU2NVWENHVF9CNkVEQXZDOTk1MDVUNGVoOGpvWkxGWG5iU3dqVXNGeEpDbTROR3J3bWlkWHFuUXRFSXNydlVrak1mR01SY2VRSkJsZWJBWndxcGYtYlo4cTJrTDNuaWNyNnd0M3RKaUxSbnk5djJaRnBMa3RzMERqNlcwNUlhQXNpRDlVNXdmdmVnblNGN1VIdEdLNW1YamdiWUFEcGp5cm5R0gHWAUFVX3lxTE9WY2FJRDNYbEk2RjJFbkM4TXl4N1RCcFNJc0NTVkYxbVNJZWhabnBpVmZBdi1TY1VYQ0dUX0I2RURBdkM5OTUwNVQ0ZWg4am9aTEZYbmJTd2pVc0Z4SkNtNE5HcndtaWRYcW5RdEVJc3J2VWtqTWZHTVJjZVFKQmxlYkFad3FwZi1iWjhxMmtMM25pY3I2d3QzdEppTFJueTl2MlpGcExrdHMwRGo2VzA1SWFBc2lEOVU1d2Z2ZWduU0Y3VUh0R0s1bVhqZ2JZQURwanlyblE?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>NDTV</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Mumbai Influencer Arrested Following Rs 45-Lakh Drug Seizure</h3>
+    <p>A social media influencer based in Mumbai has been arrested after being caught with illicit drugs valued at Rs 45 lakh. Authorities revealed that the creator was running an illegal trade network operating behind the veneer of their online persona and video Reels.</p><p>The incident brings heightened scrutiny to creator profiles and activities that use social media popularity as a cover for illicit operations.</p>
+    <div class="why"><b>Why it matters</b>The case emphasizes the importance of thorough background checks and stringent due diligence before entering into influencer marketing partnerships. Brands must ensure robust risk-assessment frameworks to safeguard their reputation from creator-related controversies.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxNSmpfRGZoM0VmZEc4YUNnZjExWndqWWNjbTBlR0lBLThLZ2VEcm9tYk5hWDJQTEN2Ry1rMi1Ka2J0M2lMMG9fYVpBVzdwcEZPdWdaLVdOVW0xcjFCT25yOGFjMnNsWDhYSWg0dWp2RUlWT3VBbmR5MGZsVTVoMUlwNV9BYm5ZMXQtU1A1ZVRtZGVhUllWQnhYRWNqZTF3VThOUC10WFhzbHF4ckZzdDBVZkluSFhsSnNKNk5hSF8xaThncURfSzhfTtIB0AFBVV95cUxOTzdZNEx6N2NyWjdwLTRkcXVINkNNazY1bi1iT1dVeVFhX2p3R2l3MGVNeWV3V1BuUHNlakhrMlVLUTRYXzM5OHZ2Z3dWQUpoVHJJZ0UwVy1LaHNiUTlkWXB1di1hemd2SXF4cGFDWGlpWFlYY3RBU3ZfWkgzVXpmS0lxNkpHaFF0bHY4Y1hfSGVYRW9UWDAxZTlfbE9QN3ZzRWtCT0VockYwNDdUbWhuaWlCU1hvOFo0Y09TcTFnRFE2RlhOVTIyME5RTmtsekIw?oc=5" target="_blank" rel="noopener">NDTV ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>NDTV Profit</small><b>Swiggy</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=swiggy.com&amp;sz=256" alt="Swiggy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Swiggy</em></div></div>
+  <div class="body">
+    <h3>Swiggy Instamart Order Trends Highlight Expanding Consumer Spend Across Unexpected Categories</h3>
+    <p>Data from Swiggy Instamart reveals how Indian shoppers are evolving their quick commerce habits, placing substantial recurring orders beyond standard emergency purchases. Highlighted order milestones include a user spending Rs 34,317 on coriander and another spending Rs 3.59 lakh on cat food on the platform.</p><p>The figures illustrate the transition of quick commerce from a convenience play for last-minute essentials into a primary channel for high-ticket, recurring, and niche category spending.</p>
+    <div class="why"><b>Why it matters</b>Indian consumers are increasingly trusting quick commerce for high-value and specialty repeat purchases, far beyond basic impulse buys. Brands must ensure full catalogue availability and deep inventory integration on these platforms to capture planned household spending.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi_AFBVV95cUxQaGt5QW5Uc0xaVmNqeUN1VS1aLUJoejEwMjJlNUdibWs4RVhiVWJsbXJPNkp1aDNhY3g4UXdJY21BN2JTTENmdkdZcDQ2SHM1X09CSDZpVkZQOGpIMGZReHBzcnJZZFRma1A2VjdBeGlRbkFKLXlESEtwZjdob2JCajhyOVRHV2dUcG9YTkhUWmwzN2p1QVg1ckJ0RUVwN0xKSzVMd2FlQ3Q0dDFYYVU4SERoV1BPcmFUU1ZuYkFxY0dHOUhFOW1SZjFkRERCdnRaWExYNThwdnRhSXBZRHhtZXltRG9IQXNtaE0tY29veHRxbFJXbVlGY0F6V23SAYQCQVVfeXFMT3J3dEY3S2NVeFpzdEJHSDZ3QnBMd19iaDR0NklKRmFSek0wZFV6TV81UmFpSzhaTnIwQk5XSHdhbElHcmJ6UGQ2aHduZUpsUVVubF9QUHFvNm01OXkzOFVhZnRLV25WblNBRVpvUG41UDljVTQtT1ZsdVRaTjhucEFNYmxycXVMNUhnQ0Q4LXphZjlqQUhHRzMzZGlGYUdDeWRENHpMYnVEbTBhcElVcUZOdUxXbTBwUWgwZHdvelVxOURlR1VZNEJaQzQtRmt4aUF3ME9fdW94ZmEwclBoVllmSEVobzRwZ1NYb3lqeFhLTjg3alF3alRrY3d0eHZRVjhfMjk?oc=5" target="_blank" rel="noopener">NDTV Profit ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>MediaNama</small><b>South Chemist and Distributors Association</b></div><img class="photo" src="https://www.medianama.com/wp-content/uploads/2020/10/health-medicines-pharmacy-cmn.jpg.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Chemists&#x27; Association SCDA Backs Retailers&#x27; Warning Over Quick Commerce Monopolisation</h3>
+    <p>The South Chemist and Distributors Association (SCDA) has written a letter to the Prime Minister warning that the rapid rise of quick commerce could lead to market monopolisation and force local kirana stores to shut down. Backing a white paper by the Federation of Retailers Association of India (FRAI), the chemists&#x27; body expanded its traditional opposition beyond online pharmacies to encompass broader threats to the unorganised retail sector.</p><p>In the letter, the SCDA argued that venture-backed quick commerce players operate with minimal infrastructure while relying on foreign direct investment and persistent cash burn to win market share. The association noted that this funding advantage allows platforms to offer discounts unachievable in traditional offline supply chains, while also promoting their own in-house private labels at the expense of established brands and independent sellers.</p><p>The pushback follows persistent complaints from the SCDA regarding e-pharmacy models, where it previously flagged risks such as rapid issuance of online prescriptions, quick delivery of Schedule H1 drugs, and repeat sales of controlled substances. By aligning with kirana welfare groups, the trade body is intensifying policy pressure on quick commerce business models and their competitive practices.</p>
+    <div class="why"><b>Why it matters</b>Mounting regulatory scrutiny from traditional retail trade bodies could trigger tighter compliance rules around discounting, FDI usage, and private-label promotion on quick commerce apps. Marketers should monitor this trade resistance as offline distribution ecosystems push back against rapid channel disruption.</div>
+    <a class="src" href="https://www.medianama.com/2026/12/223-chemists-frai-monopolisation-quick-commerce/" target="_blank" rel="noopener">MediaNama ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>afaqs!</small><b>Traya</b></div></div>
+  <div class="body">
+    <h3>Traya Partners with Zepto to Challenge Misleading Hair Growth Claims</h3>
+    <p>Hair wellness brand Traya has partnered with quick commerce platform Zepto to launch an initiative challenging exaggerated hair growth claims in the personal care industry.</p><p>The collaboration focuses on bringing transparency to consumers by addressing unrealistic promises often promoted within the hair care and treatment market.</p>
+    <div class="why"><b>Why it matters</b>Partnering with quick commerce platforms allows D2C wellness brands to pair distribution with myth-busting educational campaigns directly at the point of sale. Marketers should leverage channel partnerships not just for speed, but as a vehicle for brand trust and category credibility.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirgFBVV95cUxPdnkxT29BT2xvX1BYZjd3ZWJOazVremRNRVFDQzhaTXRjaWhqaVFDTTI4Z1NuYVFESm9vUTV1Zzljc2hKTGh2UnZFdVQ0dVg1VXBnTkpVVzFKRjZ2bjRjN1ZyYnd0Znh6YTM2WmFmZkFTbElDUHE1UXZVSkdkVFZid29YX2p3VkNwRExvVGpBSWI4Q1NVS3Y1aWhENy1zQ2ctRHVGdXpQNVpyLWV1V2c?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>YourStory.com</small><b>Mettle Capital</b></div></div>
+  <div class="body">
+    <h3>Ex-Peak XV Partners Raise $335 Million for New Fund Mettle Capital</h3>
+    <p>A trio of former executives from venture capital firm Peak XV has secured $335 million to launch a new investment vehicle, Mettle Capital. The fundraise comes amidst continuing shifts across the Indian startup and venture ecosystem as emerging businesses prepare for future growth cycles.</p>
+    <div class="why"><b>Why it matters</b>Fresh venture capital funds headed by seasoned investors highlight sustained institutional confidence in backing next-generation tech and consumer brands. For marketers, watching new fund allocations provides early visibility into which sectors will see increased spending on customer acquisition and brand development.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxQUm5VLWxDSk1WTDV3MDRYLXdFVFc0R1dtLXdscjUzckR0NW9HZmNJMnB6c0R0VHZXaFp6cjQ0NW5xX2hhaGFIU1Brc2lENUtZbHMtSEthbjMwZTBHT09oMk95eTE2dDFqYmczdkotWGJqdUtvdDF4d2dwMllvZjV5TGZyZVVXek51R2tlYTJOdVd6QjFLTloxc1g3ZWhyWkdsMkE?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>The Paypers</small><b>Navi</b></div></div>
+  <div class="body">
+    <h3>Navi Files for India IPO to Raise Up to $323.7 Million</h3>
+    <p>Fintech platform Navi has formally filed papers for an initial public offering in India, aiming to raise up to $323.7 million. The proposed public listing marks a major step for the company as it seeks additional capital to scale its presence in the country&#x27;s competitive digital financial services market.</p>
+    <div class="why"><b>Why it matters</b>A shift toward public listings forces fintech brands to evolve their marketing narratives from aggressive user acquisition toward sustainable unit economics and trusted governance. Marketers must observe how public market scrutiny reshapes customer acquisition strategies and financial product positioning.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxPR2lfUU1JUVUzZmJNMGZqR21RNDhvcWFiWlhFMi1LWFFsZjZoN3AzampmTVpUbmRleWFJallHTHdUb2VzRzFUdjZmckFQN2JBSUVuNVhYckJWMEZ1MDV5WmFFNVBJVnd3ckFiS1RSQjY5WkxnSzJ2czRSY2RCY29VWS1BRktLb0Uxd2FyX0RBaHAyZw?oc=5" target="_blank" rel="noopener">The Paypers ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>Honasa Consumer</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2025/01/honasa-ftr.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Honasa Consumer Hits Record High Following ₹1,636 Crore Block Deal and Move Into Nutraceuticals</h3>
+    <p>Shares of Honasa Consumer, the parent company of Mamaearth, climbed 8.29% to hit a record high of ₹571.50 on the BSE following a ₹1,636 crore block deal. NSE data indicated that 3.19 crore shares changed hands at ₹512 apiece during the morning window, pushing the company&#x27;s valuation to ₹17,948.7 crore (around $1.9 billion). The trading activity followed reports that Peak XV Partners, Sequoia Capital, and Redwood Trust—who collectively held approximately 14.3%—planned to divest a combined 9.9% stake.</p><p>Alongside the market movements, Honasa announced its expansion into the nutraceuticals space through the incorporation of Her Biology Health Pvt Ltd. Formed under wholly-owned subsidiary Honasa Health via a ₹1 lakh share subscription, the new entity is designed to spearhead the group’s wellness and nutraceutical ambitions, though commercial operations are yet to begin.</p><p>The strategic push builds on robust growth across Honasa’s beauty and personal care portfolio, which includes Mamaearth, The Derma Co., Aqualogica, Dr Sheth’s, and BBlunt. In Q2 FY27, consolidated net profit jumped 86.7% year-on-year to ₹73.2 crore, while operating revenue expanded 35.9% to ₹731.2 crore, despite marginal sequential declines compared to the preceding quarter.</p>
+    <div class="why"><b>Why it matters</b>Honasa&#x27;s expansion into nutraceuticals illustrates how mature D2C beauty portfolios use their established distribution engines to capture adjacent wellness categories. Marketers should track how house-of-brands platforms cross-sell higher-margin ingestibles without diluting their core topical skincare identities.</div>
+    <a class="src" href="https://inc42.com/buzz/mamaearth-parent-honasa-consumer-hits-all-time-high-after-%e2%82%b91636-cr-block-deal/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>NDTV</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>51% of Consumers Report Dark Patterns as Online Refunds Become Harder</h3>
+    <p>A recent survey has highlighted growing consumer friction in India&#x27;s e-commerce sector, with 51% of respondents reporting the use of dark patterns by platforms. Specifically, consumers have noted that getting a refund for online orders is becoming increasingly difficult as deceptive interface designs manipulate user choices.</p><p>Dark patterns are manipulative design techniques embedded in websites and apps that trick users into taking actions they might not otherwise choose, such as making purchases or hindering cancellation and refund processes. The high percentage of consumer complaints underscores systemic issues in digital retail accountability.</p><p>As regulatory scrutiny on consumer rights intensifies, e-commerce platforms may face stricter enforcement against deceptive UX practices. Brands that prioritize transparent return policies will likely build stronger consumer trust in an increasingly skeptical market.</p>
+    <div class="why"><b>Why it matters</b>Marketers and brands must audit their digital user journeys to eliminate deceptive design practices that frustrate customers. Transparent and frictionless refund processes are becoming critical differentiators for building long-term brand loyalty.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxQWHE4enVUOWJNVUs0MS16cF9VRGo3TmN5b05ISlJSWklOeWF4RENxU3p5UzdwVzhTVDdpUW51Mi1ZMzZObFVGUG1weHJZYnBFNW1Qd3drMDVDYjNlOG5BV2wyRDBuVTdYLVF1RzRZWnlNQ3BiVXlTT3pwcnJRQXN3TFZoelZreVJwU3ROeDhPaU5TcTI3dEh5MmJiZTc2aDd0SlBVSUltZmF1ckhTcGpta3BOUW1Qa3RPSkdCZTVLY3pWd2pkU0ZnSDE1TdIB0wFBVV95cUxONUpoTXdPaXhJSTFDZ1VCYU13WmFQUWtycWtCcmp0OXNmdkxuVUZfakoxZHdUNVdnc0tPa3pXZWRzU2RpWVVqcG9tdmZJUXNLWlpkV1dqMHRnNG4yUnNSN1pSV3ZvOFNvQlo5MklNSTBiZ0ppV180eEJ5ZF9uSFJHWG8zaXBhTWdSSy1Kd3RHYV9oVmlIekthRjRqajBueWRwbUhNLW1Yam0yd0RZNkRCT0ZZRjRVdm1ObU9sS2RPdVhKejFGOGs3Snd5MVRxdGlUWThR?oc=5" target="_blank" rel="noopener">NDTV ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Reuters</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Lower Gasoline Prices Curb US Retail Sales While Consumer Spending Holds Resilient</h3>
+    <p>Lower gasoline prices have recently acted to curb overall US retail sales figures, reflecting lower costs at the pump rather than a drop in consumer demand. Despite the nominal dip in retail sales data driven by cheaper fuel, broader consumer spending continues to demonstrate resilience.</p><p>The dynamic illustrates how shifting commodity prices can distort headline retail metrics while underlying consumer purchasing behavior remains steady. Economists and market watchers closely track these retail reports to gauge the health of the broader consumer economy.</p><p>Looking ahead, brands will need to look past headline retail figures that are skewed by energy price fluctuations. Understanding core consumer spending patterns will remain essential for accurate forecasting.</p>
+    <div class="why"><b>Why it matters</b>Marketers must look beyond headline macroeconomic data to understand true consumer demand separate from commodity price shifts. Brand messaging should remain focused on steady underlying purchasing habits rather than reacting to volatile monthly retail indices.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxOQUV1UlhjSkVJem13WHpjY0JNY1VhR2RqaUw3RmNYT1lwVDRrSlpSaDNCV3k4c1ZwUVo4elhxaUN3eHh0azdDZnh4dFBicGY5Y0RlU3Jua1dVRl9xLTgwWXNBazBWUzBBWGZqWFk3ejVBMHB6am9BcWJwYXVHY29GS0lJVmNJZ3FEcVhCSjQyZjJCdw?oc=5" target="_blank" rel="noopener">Reuters ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>The Economist</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>How Sluggish Consumer Spending is Impacting China&#x27;s Economy</h3>
+    <p>Recent economic analysis highlights significant challenges facing China&#x27;s economy due to suppressed consumer spending. The reluctance of consumers to open their wallets has created headwinds for businesses operating in the region.</p><p>This subdued spending environment reflects broader economic uncertainties and shifting consumer confidence within the market. Companies relying on domestic consumption growth in China have had to navigate these persistent headwinds.</p><p>As economic policies attempt to revive consumer sentiment, brands operating in the region must adapt their strategies. Navigating this environment requires close monitoring of shifting consumer confidence and spending priorities.</p>
+    <div class="why"><b>Why it matters</b>Brands operating in constrained economic environments must pivot their value propositions to address cautious consumers. Marketers need to focus on essential utility and value to maintain relevance when discretionary spending slows down.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxQZTEwRm5kN1pGMzR5V3E4MFNfNVhRMDRjSFhlcDNMbVgteDJvbndQTnZKR0M4TDJVc0NYSFA5OXlmU0todW1SZHJReTNKRng0QlJBS090MjlWN2l4TFhual9RMWNXSEpybFFxQ2FOaGZ3NUdnMkdadDkxbUpzYkNDZFVDcVpPR3l4REg1M1FJZjBlRkxkOUU1Wjh4YUFBbUowUkZqNWltVQ?oc=5" target="_blank" rel="noopener">The Economist ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Hindustan Times</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>European luxury cars could see reduced import duties in India</h3>
+    <p>Discussions are underway regarding potential changes to import duties on European luxury cars entering the Indian market. Reports indicate that duties could potentially shift from as high as 110% down to 10%.</p><p>Such a substantial reduction in import tariffs would significantly alter the pricing landscape for premium European automotive brands in India. Lower entry barriers could make these high-end vehicles considerably more affordable for domestic buyers.</p><p>Further developments depend on official trade policy negotiations and final agreements between India and European entities. Industry stakeholders will be closely monitoring the implementation timeline and any accompanying quota restrictions.</p>
+    <div class="why"><b>Why it matters</b>A massive reduction in import duties will democratize access to European luxury vehicles, expanding the addressable market for premium brands. Marketers in this segment should prepare for heightened competition and reposition their strategies to capture a growing consumer base.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxQZkZUaGV2V1J3MlVGaWFweFVVei1uNEI0TFVRNUMwVTdUWVkwVkRXVktIdkZNRjk2TExpVlFUSmhkYTkxY1YydkhCVGxUNzNRSlBqSjQ4OHc2T2NBUFpQbWJGc2RYd0d1YmhsZTRkTlJEUjZObTdEM0czS1NGUkowaVpCRWVsOENOZmtpMWpLbWVBM2poVE5oWVNlbFZ5WUVQb0NYTjRlTnVDQmFTZGJwN3ZIMlBEVmN4NDlqNVJ3NGh6N1ZhdkhLbGk3eG5JbFJFSXVlWFlUVXFlYXdFTkowWmFSVmxNSFlFTXdvRXdra0xjMC1Dd3dBV1NR0gH_AUFVX3lxTE54dVFfenY1MHJzRW9sNmEyRjdKcmY1VHIxeXFzeWZqRVdCa3ZWaEZLQUlITjlJeDYxbTYzbExXSWFjNUV6UmEzc1RqNFRXZ2sxTHlySXozRmItUGtCNS1xTVo5cy02bGZoUWNhY2hkVDNuc18xOE5QaWVKcGViWElxRFNDUkNNQUQwSGJQZm4tZ0F6M2Z3NFJLdWJidmZPNGY4LWplYnBZX0hiNDZyakRoMWlQLTR3aFFScTdKZkptaWVNUFZrM2pzdFR0SjUtUkFTZVdqRmktbWd6aFdqZmU0ZHVVaHc0WGJ5TTMzWmwyRlpmOXpuU1lONDhLRjVHSQ?oc=5" target="_blank" rel="noopener">Hindustan Times ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Quartz</small><b>BYD</b></div></div>
+  <div class="body">
+    <h3>BYD flags potential financial impact from higher U.K. EV tariffs</h3>
+    <p>Electric vehicle manufacturer BYD has highlighted potential business impacts arising from higher U.K. electric vehicle tariffs. The warning was officially noted within the company&#x27;s recent annual accounts.</p><p>As trade regulations and tariff structures evolve, automotive companies expanding internationally face complex cost pressures. BYD&#x27;s acknowledgement points to the growing financial friction for overseas EV makers entering Western markets.</p><p>The company will need to navigate these regulatory headwinds as it continues to execute its global growth and market expansion strategies.</p>
+    <div class="why"><b>Why it matters</b>Rising trade barriers and tariffs can quickly disrupt cross-border pricing and profitability for challenger brands. Global marketers must factor geopolitical and regulatory risks into their international expansion playbooks.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMibEFVX3lxTFBUSGItV0hRaE8weWw4bnFyOGlqRUNTek5yd3h1S2NCMUNKZXBEM3RySlIwRk5PWnRpSERhd21vbWNjR25xNHhOS19yTmZ5U3dJeEZBbjJzUl8xVjNjVE5BcVZRV2dHa21XYjlEMg?oc=5" target="_blank" rel="noopener">Quartz ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-17.html">Today</a><a href="2026-12-16.html">Wed, 16 Dec</a><a href="2026-12-14.html">Mon, 14 Dec</a><a href="2026-12-13.html">Sun, 13 Dec</a><a href="2026-12-12.html">Sat, 12 Dec</a><a href="2026-12-10.html">Thu, 10 Dec</a><a href="2026-12-09.html">Wed, 09 Dec</a><a href="2026-12-06.html">Sun, 06 Dec</a><a href="2026-12-05.html">Sat, 05 Dec</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a><a href="2026-11-18.html">Wed, 18 Nov</a><a href="2026-11-17.html">Tue, 17 Nov</a><a href="2026-11-14.html">Sat, 14 Nov</a></div>
+  </section>
+  <footer>Updated 17 Dec 2026, 11:51 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
