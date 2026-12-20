@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Sunday, 20 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Sunday, 20 December 2026 · <b>30 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Algorithmic platforms from Google to ChatGPT are rapidly automating ad delivery and deprecating manual bid levers, forcing performance marketers to navigate rising acquisition costs through sharper first-party data and creative distinction.</li><li>Quick commerce is cementing its role as India&#x27;s primary retail benchmark, yet expanding distribution must now contend with imminent regulatory guardrails around child safety and confirmed May 2027 DPDP data compliance deadlines.</li><li>Brand cut-through increasingly depends on hyper-contextual resonance—exemplified by regional casting like Mamitha Baiju for Mia by Tanishq and real-world connection formats like Tinder Events—proving that superficial translations and generic mass-reach campaigns are losing efficacy.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your non-metro ad sets this week to replace direct vernacular translations with culturally distinct creative hooks tailored specifically to regional nuances, helping improve quality scores to offset rising algorithmic customer acquisition costs.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>30</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="ai_world" style="--c:#A855F7">🤖 AI in India &amp; global <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>3</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>3</span></button><button class="chip" data-cat="learning" style="--c:#DB5A8C">📚 Case studies, jobs &amp; competitor intel <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>TheWire.in</small><b>American Tourister</b></div></div>
+  <div class="body">
+    <h3>American Tourister Appoints Ranveer Singh as Global Brand Ambassador</h3>
+    <p>Luggage brand American Tourister has officially signed Bollywood actor Ranveer Singh as its global brand ambassador.</p><p>In tandem with the appointment, the brand has launched its new promotional campaign titled ‘Bags All the Attention’ featuring the actor.</p>
+    <div class="why"><b>Why it matters</b>Securing a high-energy global ambassador helps lifestyle brands build immediate visual recall across both domestic and international markets. For marketers, aligning high-impact celebrity equity with a clear thematic hook can strengthen positioning in a competitive travel accessory category.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi5wFBVV95cUxQUV9rX0NyRVdiNXNybUhpTVZQOGF2eHhXbzNPUVhHWUx6ajM1WUlsTGJuejRvTGpWVjZ4c21YVXlRWFhnVFR4elNSamFlVm1STlBhT09zdFdDaVhwWmVZX25YNFJWZ3oyTDhjQ1hTWG1WSW9pdmRCM28ta0xpSG9odTNIMjBwNElRWXVXdDZWWjB0eXc1cTUyNFdEMHdZTHJJMkJJaHZhTTVFS2JmT3lubVc1ZTZXQnkzSF9jd3hzNGdMNkRWTVpYOVREQzJMeTZBMDh4ZTFZVUZNeDNUcjVDbUdRVk4xazjSAewBQVVfeXFMUHdmeG5WSHNsSnpRMlEzbU5GeFZaMzh3eWVhaTdKUnR4SzZsMS1NWjdDdjJrYkd2X2dTNnIxUkF6YnNuMnNoRWlrenY2cml2TnVMUWFValotamt2bm9ROEVGY2x5UUh4UnViX3B2VUhRckRZaGFQQXdXcERSNFVhLU40cWNmSUtVTkZLeHgycm84ek5neVlsOTZCeXNqT09TVjBlMTV5a3lIRFFiSUc0eFpKQk9Rd282OVhVNWQ5TGY4Vl9yWHNlVTFmNm9PRzBSSkthNWxITFl6clNCNS1Falpkcl9aWTJFNm1BVTU?oc=5" target="_blank" rel="noopener">TheWire.in ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Campaign India</small><b>Mia by Tanishq</b></div></div>
+  <div class="body">
+    <h3>Mia by Tanishq Spotlights Mamitha Baiju in Latest Campaign</h3>
+    <p>Fine jewellery brand Mia by Tanishq has featured actor Mamitha Baiju in its newest advertising campaign.</p><p>The campaign highlights the performer as the latest face fronting promotional efforts for the Tanishq-backed jewellery line.</p>
+    <div class="why"><b>Why it matters</b>Collaborating with fast-rising regional cinema talent enables national brands to build localized relevance while retaining cross-market appeal. Marketers can deploy such partnerships to keep legacy parent brands feeling fresh and connected to younger consumer segments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxOMVhHaU84a1ExWEJqMTRMdkVBYjFOQ0t0Z3dDWTI2VXBOcFJIcjdkcHFFNzYxMlB2TldSendnXzJIWkZlRGVTdzd6eldzaDBNa3dzMGpfRzlkWHpHYk1DajVVOXJhc0Y5cW9lc0NQN1c5ZC1tQ3dMeEt2OUpaaU1YcE5zbXVrcjZlX3RsUkZ5OWRwSlJzbktsSnJJR2g3T2tZaE9LaXNISFl1R3Q0azVFRGVXRGIyRHdy?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>BusinessLine</small><b>Ferrero</b></div></div>
+  <div class="body">
+    <h3>Ferrero Launches Kinder Bueno in India Priced at ₹130</h3>
+    <p>Global confectionery manufacturer Ferrero has introduced its chocolate brand Kinder Bueno to the Indian market.</p><p>The product has been launched at a retail price point of ₹130, expanding the company&#x27;s packaged sweet treat offerings in the country.</p>
+    <div class="why"><b>Why it matters</b>Entering the Indian market with an established global product at ₹130 targets the growing appetite for premium, accessible luxury snacking. For FMCG marketers, finding the right price point is critical when bridging the gap between mass-market chocolates and higher-end confectionery imports.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxOaFg4akk4WnVKNzByRDVVRkxRamZXdTlvZHQwckVjMERleHhxOWM5ZUU2RkYzVVN3ZjdXSUJDejFrdGVvZ1NQNUU2Zm5OTjRZV3Q3N2ttYkQ1RktGQkJ1V1hORU9wRWtYcVdBMENZYzBuOXgtWXhiMjNBNGMzOUVrQ0ljeUVlVENKRHZUS3NDMWdOWW5qRFVrc1B3TzVyeHRWQmRaZ2xnbGxmbFZKanFHY0ZwcmZKcWdORWl3b2NmdTcweEozUUk00gHOAUFVX3lxTE9DckwwM3N0UXI3ZFR1RWZMelRPVE5JeFVJNHN1aW14NjU5SWUyNk8zaks3eG9MQml2RDFHQUNsUEgzOWtVSy1sVHdFbjBIYU96ZDlzdm4yQUR0c2Y0alBvLVp2eHBDbVdUTnhYdDZCYUN4RlN3b2N0U1JPZlgwSVJBc2hPVm0wbHI0clFLVUpOS3dzM1MzQTdubEpVRmEzcmd2bUgyYlNGOVFacDFrUkx5WlViMjRNQnBtOUg1M1psdWU3UnFyNUdNcjQ0Y2J3?oc=5" target="_blank" rel="noopener">BusinessLine ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>afaqs!</small><b>P&amp;G India</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=in.pg.com&amp;sz=256" alt="P&amp;G India" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>P&amp;G India</em></div></div>
+  <div class="body">
+    <h3>P&amp;G India Elevates Sumit Priyam to Director of Integrated Media</h3>
+    <p>Procter &amp; Gamble (P&amp;G) India has elevated Sumit Priyam to the role of Director, Integrated Media.</p><p>In his new capacity, Priyam will oversee media planning, integrated strategy, and execution across the consumer goods giant&#x27;s portfolio of brands in the Indian market.</p>
+    <div class="why"><b>Why it matters</b>Consolidating media leadership highlights how major FMCG players are streamlining their planning to achieve holistic omnichannel reach. For marketers, unifying integrated media functions remains key to driving efficiency across fragmented digital and traditional channels.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqgFBVV95cUxNYTNod3VSTDBDcjh3LVRqQ1lyOW5pQmp3a25FS2tOcXdIaWZJd1k0d3dvblktZGltaUgwVGtHRXFyY2VpY1dXRmtSb1Vta2RHM3puSXVfaks3NnhHcjFWTzV5OVlKUzNxb3MxZk0tOWN2LXFoMWwyS2Y4TkdBTlhua1FyT29ZbVBoNFJqTTI2eWdqVFVsXzNMbEtuZGdsWUI0TkRiZDdVbkFiZw?oc=5" target="_blank" rel="noopener">afaqs! ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>BMI</small><b>OpenAI</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=256" alt="OpenAI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>OpenAI</em></div></div>
+  <div class="body">
+    <h3>ChatGPT Ads Retires Max Bid, Signaling Potential Rise in Customer Acquisition Costs</h3>
+    <p>The &#x27;Max Bid&#x27; optimization feature within ChatGPT ads has been retired, a move that could lead to higher acquisition costs for advertisers on the platform.</p><p>With the removal of this bidding control, Indian brands advertising on ChatGPT may face increased spend per customer, impacting overall campaign performance and cost-per-acquisition metrics.</p>
+    <div class="why"><b>Why it matters</b>The phase-out of bid caps typically amplifies auction competition, forcing performance marketers to absorb higher unit acquisition costs. Brands experimenting with conversational AI advertising must closely monitor ROAS and recalibrate their bidding setups to protect campaign margins.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizwFBVV95cUxOMlkyVm5wVjYzMExLdWJ3cHlham8tc1BQQU5qR0dlV1AwQ1hiNFM3TU5wYWhvODFHQVEzUlIzdjR3M1BZVXNFRC12c2R4SkVPRnF4c2NLRGJYS3Z3TU5Yb3hXbU12RF9NM2pfeUdBYWVtek94X0VLMTdkUU9Yd1ZKLVhPQ0hILVN2eXZEQ2IxeVZfV1BGWmlWREkyN0dEczJKS29WZ21LMHRfOENYSWpodGg4X19CbVRoTzg4UTljWUNNS2xWRk9TUnRFbUVocUnSAc8BQVVfeXFMTjJZMlZucFY2MzBMS3Vid3B5YWpvLXNQUEFOakdHZVdQMENYYjRTN01OcGFobzgxR0FRM1JSM3Y0dzNQWVVzRUQtdnNkeEpFT0ZxeHNjS0RiWEt2d01OWG94V21NdkRfTTNqX3lHQWFlbXpPeF9FSzE3ZFFPWHdWSi1YT0NISC1Tdnl2RENiMXlWX1dQRlppVkRJMjdHRHMySktvVmdtSzB0XzhDWElqaHRoOF9fQm1UaE84OFE5Y1lDTUtsVkZPU1J0RW1FaHFJ?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>ET BrandEquity</small><b>TVS Eurogrip</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136862958,imgsize-176666,width-1200,height=627,overlay-etbrandequity,resizemode-75/marketing/bws-south-2026-regional-storytelling-goes-beyond-language-as-brands-seek-deeper-consumer-connections.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Regional Storytelling Demands Cultural Nuance Beyond Translation, Marketers Note at BWS South</h3>
+    <p>As brands seek expansion beyond their home territories, regional storytelling has emerged as an essential lever for brand differentiation. Speaking at the BWS South 2026 panel, &#x27;Regional Stories, Lasting Impact: Building Brands Through Storytelling&#x27;, marketing leaders from V-Guard Industries, TVS Eurogrip, Kaleesuwari Refinery, Swastik Spices, CSB Bank, and Nippon Paint India discussed the necessity of going beyond language translations to ground brand communication in authentic local context.</p><p>Kavitha Ganesan, head of brand marketing at TVS Eurogrip, explained that managing consumer footprints across diverse geographies like Gujarat, Rajasthan, Bihar, and Kerala requires adapting creative context rather than merely dubbing advertisements. Ganesan referenced the brand&#x27;s 2021 campaign, &#x27;For a Country Full of Turns&#x27;, where a Hindi script&#x27;s reference to a black cat omen had to be revised for Kerala, as the superstition did not align with local Malayalam cultural perspectives.</p><p>For traditional categories like packaged food, regional heritage serves as a vital bridge when entering new markets. Rajan Mathews, head of marketing at Swastik Spices, underscored that emotional resonance and personal relevance drive successful storytelling, citing the brand Three Mangoes and its long-standing connection to local pickle-making traditions.</p>
+    <div class="why"><b>Why it matters</b>Literal language translation without cultural context risks falling flat or missing key regional consumer sensibilities entirely. Marketers looking to scale across India must incorporate market-specific cultural reviews early in their creative workflows to drive genuine affinity.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/marketing/bws-south-2026-regional-storytelling-goes-beyond-language-as-brands-seek-deeper-consumer-connections/136862958" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>PPC Land</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Gemini Powers Over 1.5 Billion Google Ad Assets in Q3</h3>
+    <p>Google&#x27;s Gemini model helped generate 1.5 billion advertising assets in the third quarter alone. This volume represents a rapid escalation in adoption, growing more than sevenfold compared to earlier benchmarks.</p><p>The surge reflects how deeply generative AI is being embedded into Google&#x27;s core advertising infrastructure, enabling rapid, automated asset creation at unprecedented scale.</p>
+    <div class="why"><b>Why it matters</b>The sevenfold surge in Gemini-produced assets underscores how quickly automated creative production is becoming table stakes for search and performance campaigns. Marketers must transition their focus from manual asset assembly toward building differentiated creative inputs and rigorous brand guardrails.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMikgFBVV95cUxNQXdVamVFTXF2M09YSGFRSXFRbmpVY0dzR2xab1JoSk1Td0gwVE5tSm5ocGpieFRwemx2NzlyeUtQNkRMX0t2eks4UEFXX3FveUtzeEdrTnFQQlR2WDY3OFRBV0c0Q0hOcUpDanFOV2cyYlFHbndCVHNTdHlnWENKMnpKSFhBZVUtcHJ0Rmx6VkI3Zw?oc=5" target="_blank" rel="noopener">PPC Land ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>MediaNews4U</small><b>Zoho</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=zoho.com&amp;sz=256" alt="Zoho" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Zoho</em></div></div>
+  <div class="body">
+    <h3>Zoho Campaigns Adds Native WhatsApp Marketing and AI Agents for Indian Businesses</h3>
+    <p>Zoho Campaigns has introduced native WhatsApp marketing functionality alongside AI agent integrations designed specifically for businesses in India. The rollout brings direct messaging capabilities into the platform&#x27;s broader campaign management ecosystem.</p><p>The integration enables domestic enterprises to deploy AI-driven conversational workflows and reach consumers directly across WhatsApp, addressing the growing demand for mobile-first communication channels in the region.</p>
+    <div class="why"><b>Why it matters</b>Native WhatsApp support combined with AI agents allows Indian marketers to scale conversational outreach on the market&#x27;s primary messaging channel without third-party friction. Teams can now better connect performance acquisition with automated, mid-funnel messaging workflows inside a single martech stack.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivgFBVV95cUxPVlFpNFlpaklROVlGaXEtN2hyYW0zLU1ibkpjZ2YxQUNBRDAwQXM4R2xWS3hnczU1ODdralNxWTIwN2h3amFPUXhfT1lDS1otbGh1OEprUER3ZEZjMUhCbnc1cUF5SUpmb2ZWQ2NJUmhoZERLbkl3U1RGdDlXajB6el9McENFcnlwdW1tTUdMQzFOMk1vTDZQOXBzVjJ6bjdSZmVpTWJOWFdzdDdIdTJOUnJfTVZHUm00Q1Jqdlhn?oc=5" target="_blank" rel="noopener">MediaNews4U ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Voice Over Herald</small><b>Amazon</b></div></div>
+  <div class="body">
+    <h3>Amazon Mandates Disclosure for Realistic AI-Generated Voices in Ads</h3>
+    <p>Amazon has updated its advertising policies to require brands to declare the use of AI voices that could reasonably pass for a real person. The mandate targets synthetic voice-over work that mirrors authentic human speech.</p><p>The decision comes as voice cloning and synthetic audio become more accessible to creative teams, prompting platforms to institute formal transparency safeguards around lifelike generated media.</p>
+    <div class="why"><b>Why it matters</b>Amazon&#x27;s policy change signals that major ad platforms are intensifying enforcement around synthetic media transparency, especially for voice assets that mimic humans. Brands experimenting with AI voiceovers must establish clear disclosure workflows to prevent campaign rejections and maintain audience trust.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMijgFBVV95cUxOZmsxaWlMVWtYOXJsd1R3Y2dDV2dtNENQX0FpOVNSODBWc1JBZkFLdGhiSGtDT0pRckduT3l0RExkRlNNVmpKR1NHQUFWcVFRLVlnaGx1RXlNcmlDeGlma2R1dThwcGlONWZfQ3FqLWZXWXI0RVl1Ny1zQ1ZDZ1p0VkFVZkllU2NKRm5kYmRn?oc=5" target="_blank" rel="noopener">Voice Over Herald ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_world" style="--c:#A855F7">
+  <h2><i>🤖</i>AI in India &amp; global</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>Fortune India</small><b>AI in India &amp; global</b></div></div>
+  <div class="body">
+    <h3>The Compute Infrastructure Question Behind India&#x27;s AI Ambitions</h3>
+    <p>Fortune India has brought attention to the fundamental infrastructure requirements facing India&#x27;s artificial intelligence ecosystem, focusing specifically on who will supply and power the compute capacity needed to fulfill the nation&#x27;s AI ambitions.</p><p>As the country seeks to accelerate its development and deployment of advanced technologies, the availability of large-scale computational power remains an unresolved operational hurdle.</p>
+    <div class="why"><b>Why it matters</b>For marketers relying on AI-powered adtech and customer analytics, compute availability directly dictates the speed, latency, and operational cost of deploying advanced models locally. Keeping track of infrastructure readiness helps brands plan realistic timelines and budgets for their proprietary AI roadmaps.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMioAFBVV95cUxOT1BnZTUzbDJ5RkpPb1ZQcHk4WXBBMm40V0lqLTlWY0FpLUVBYVoxbTcwNWNkaGREZF9VZElHTlkxT1lsbjJnQnRqMkk0TE9RclY5NU56aHRMVThPQXE1NzdXS09pTjRRYzJieURFTXJkbjdMNlY5dnBfMnlTQnJRYUlFVHJwa2w3ck9IWUEyREE2MkhIYUkwRVdVdTZ3dmhV0gGuAUFVX3lxTE9qcUgzbmo5UHl1UnpuV0V3YzdOT2E4MDhBVVkzVVRHNm1jaV9rRF9zTnh0T1EzYkhrZ2J5NmEwa1dnS1FsdWNud1MxOEhmYkJtT2xDa0lzNXdYNzlMakU2eFZLY0F6LTFlSVpLN1hyTnJ4UDVWLTJEU2xOZGVrcGl6MW5EWnRJM2xnSmhaTU04amZOUzhSY3BrR0NfR2FINVpuNWRlQ1YtMWY4SXpyUQ?oc=5" target="_blank" rel="noopener">Fortune India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>TechCrunch AI</small><b>Anthropic</b></div><img class="photo" src="https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1200,800" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Anthropic Faces Backlash After Restricting Claude Opus From AI Pretraining Research</h3>
+    <p>Anthropic co-founder Sam McCandlish has announced new restrictions barring the upcoming version of its advanced Opus model from being used for AI research on pretraining, the foundational phase of building large language models. The move triggered widespread accusations of anti-competitive behavior across developer communities, with an independent tally by AI engineer Tejas Kumar recording 291 critical posts across X, Hacker News, and Reddit against just eight supportive reactions.</p><p>McCandlish explained that the curbs are intended to prevent frontier systems from advancing substantially past the capabilities of Claude Opus 5.5 in autonomous research. The company fears that frontier models could identify &quot;compute multipliers&quot; that allow systems to achieve equivalent power with fewer chips, potentially enabling an uncontrollable intelligence explosion, unsafe model releases, or adversaries like China closing the technological gap with democratic nations.</p><p>While Anthropic clarified that the model will not deliberately block other applications such as fraud prevention or financial modeling, it acknowledged that legitimate LLM training work may be unintentionally flagged. McCandlish noted that the self-imposed restriction is voluntary, adding that Anthropic would prefer government-mandated rules that include 60- to 90-day waiting periods and state oversight over major model training runs.</p>
+    <div class="why"><b>Why it matters</b>As foundation model developers tighten acceptable-use policies to limit competitor research, enterprise marketing teams face growing risks of platform lock-in and unexpected functional blocks. Marketers building proprietary tools must assess whether their AI tech stack depends on closed models that can unilaterally constrain development capabilities.</div>
+    <a class="src" href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">TechCrunch AI ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#A855F7"><div class="type"><small>TechGig</small><b>Huawei</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=huawei.com&amp;sz=256" alt="Huawei" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Huawei</em></div></div>
+  <div class="body">
+    <h3>Huawei Targets Production of 2 Million AI Chips by 2027</h3>
+    <p>Huawei is aiming to manufacture 2 million artificial intelligence chips by the year 2027, according to reporting from TechGig.</p><p>The aggressive production goal is set against the backdrop of ongoing memory shortages that continue to impact the hardware and semiconductor landscape.</p>
+    <div class="why"><b>Why it matters</b>Global hardware production milestones indicate how rapidly alternative semiconductor ecosystems are expanding to meet intense enterprise AI demand. Marketers scaling data-heavy consumer intelligence and creative generation tools should monitor these supply trends, as chip availability ultimately influences cloud computing costs.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxPa3E3Z3BGSkNoYkQ5M2xVRWQ1QnVVWGlSNkYwcVVNb0JFaGd0cGRsQ1RuclE4SEY0NkRXQlZDd0pieXM2S0I4MS15LWVCN0g0UDVBbUgxbFVTYl9HTFpFMkQyTlV1SUVpclVyeXBSeE9lSTAxZUR4dDh6QVhEQng0ZUVhbk9KQ3FqMjUyUWFCR0tmTlNPNm5FM1BSUW43aTcycm9HZEs5aW56NmPSAbABQVVfeXFMTURkbWJKY283cFdxUGhTU2s1M3Q3R1hEbVU4aVZCSnJCR2lneDhYMDhhVDN0ckMxVkZIVDU0ejNIMlh5cXpXelVBT0hQcllaWDNvUXdvSGtUOFo0Xy03b2c0RFBFTmoyX1pxN0lJd3l1TzJzbFZ3STdjNGZNRDU0dy1zVVRod29mZWlCcTE3Tms3Qm5GdXRBQVJUb2JfTmRJemdmdExRbjdhdGF1dnZHNVI?oc=5" target="_blank" rel="noopener">TechGig ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Campaign India</small><b>Tinder</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=tinder.com&amp;sz=256" alt="Tinder" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Tinder</em></div></div>
+  <div class="body">
+    <h3>Tinder Introduces Events Feature in India via Partnership with District</h3>
+    <p>Tinder has rolled out its &#x27;Events&#x27; feature in the Indian market through a strategic partnership with District. The collaboration brings event-driven social discovery to users, connecting the dating app&#x27;s digital platform with organized gatherings and live experiences.</p><p>The move marks Tinder&#x27;s continued push to expand beyond traditional profile matching by tapping into shared real-world interests. Partnering with District allows the brand to integrate structured social experiences into its user journey across India.</p>
+    <div class="why"><b>Why it matters</b>Strategic brand partnerships with experiential platforms allow digital-first apps to drive offline engagement and build community around shared interests. For marketers, integrating real-world event touchpoints can enhance user retention and brand relevance among young demographics.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOFJiZjE0Z0ZfNXJBYXVZWXY4OUl3OVc5Q2xwRERSamlFMTYwUEphMnc0YWJPSlBIN0dsSnVZY1N5ZXN2eHpzNDNBNDhSRi16WENNZzhpWHBYS0VRNDZxMVdmeWV6bXlXTVBwRGtrbFp1ZmIxZDBIX3g0c0s0RVBOODVJV2pjbXl6ZFhYcWNEeV92ZW5wVmFTcllRR1F1ZW1oMHA1REZwbHlvUjFoUGhoc3pORnhuU08wU1NHRGZTR05YZw?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>The Economic Times</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Travel Creators Shift Focus from Destinations to Human Connections and Strangers</h3>
+    <p>Travel influencers are flipping the script on traditional travel content, allowing spontaneous interactions with strangers to steal the show while geographical destinations take a back seat. The emerging format pivots away from picturesque sightseeing to focus on unscripted, human-centric encounters.</p><p>This trend highlights an evolving narrative style in the creator economy, where audiences are increasingly drawn to authentic human connection rather than glossy destination guides. By spotlighting locals and fellow travelers, creators are differentiating their content in an oversaturated travel landscape.</p>
+    <div class="why"><b>Why it matters</b>Social audiences increasingly favor unscripted, human-centric storytelling over glossy scenic aesthetics. Travel and lifestyle marketers can capture deeper consumer engagement by anchoring campaigns in relatable personal exchanges rather than standard destination showcases.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizwJBVV95cUxNa3pCREJLRlVsYU41a283UXdPYjdRMHpySndWUXhtVVh2ZFBaUldEOXk3R3h0LU9KOWRPbk9HS3ZXV0g0b2lKTTJjRzlCVWtoV3VfcllBbVhCU19ONndZTWpLdnBfZFNRZDlCajJ4b0RBUFA3aHJwVzJKcWh5V21xUmpHRG9GRWUweUFtM1N5dGxsMHlDNkUwa2FZTmpjdFhXcEd0R19pdGpRT21nY2JrRHRoVUNPeVY5VWp3Y001bUk3UVktZnhVcnREaVE0em5EVlFldXFFZkJlckdLM3UxX09xZ0tfVUI0M0YyU2ZuRHpCa0NXVXFXNzRZM3hYUFl6WThEYVFqSVRIU0g4UHY3MDJpZGNLdF9NNHNOVVpTWlk0aFFoWXRqajR6U2NWTmQzelNqZHliQzZmbVc4RDIwV2h0WnB0SXJiNTF5ZzhBWdIB1AJBVV95cUxOZkhsWDRVUWJ2cXl0YzRMTVNEY1hxQjB2TmQ3RGVxVnRYYkxYTHVzV29lZzRhZFdGR2JmRDF6aHBONHk5bmdaMlJ2WXkyNVJVUTBCTl9xQWNicXR6T2FOczdHdVV1NmRUdkdKeUNZVERhQm1DWjVHa1pjVlJVYlVGb0lNMU0zb3ZvZDB3Q0phUndrdmdhNElSX3pNSUVSNElndnB0WmxmN1l0bUNnQnVpSHA1cUFGRUczaV9QcnR1SkhObWFDejA2VVJCMXgyaWo2UExMbjJhNUNLQ045d3hZUjBmcFU5QU93dFBsNXZNVl9NbUcxbC1uVG40UDlES0pGdHloeHlLTXB4dGdmeUpMUjNHMzZRdW9vNm40T1VKWlZFaUlLam9EOXRNQlktYUp6R193WWZ1cDlwRm1Vc2pMOWRtcVhQcFkwY2diR0twQVE2dDdR?oc=5" target="_blank" rel="noopener">The Economic Times ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Outlook India</small><b>Digitek</b></div></div>
+  <div class="body">
+    <h3>Digitek Evolves from Tech Distributor to Powering Four Million Content Creators</h3>
+    <p>Digitek has completed a strategic transition from distributing everyday consumer electronics to establishing itself as an essential gear brand powering four million content creators. The company&#x27;s evolution reflects the rapid formalization and scaling of the Indian content creation sector.</p><p>By focusing on equipment tailored to content production, Digitek has positioned itself at the center of the creator ecosystem. The milestone demonstrates the growing commercial appetite for specialized gear and hardware designed to support high-volume digital storytelling.</p>
+    <div class="why"><b>Why it matters</b>The creator economy continues to create substantial growth avenues for hardware and tech infrastructure brands in India. Marketers can unlock new customer segments by repositioning functional tech products directly around creator enablement and production needs.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMipwFBVV95cUxPbDVhQUtESk1uREQ3Y1BGVzhyVjZEanlLYkhZZDJtbHBfUnNCQlRZZnZVc1RFS1dDZUp1amplRVJwbGhKRjNMZTQwTkZXZGstS0ozeVZNZ0NEVjJGOEVwT2VsX2FYbE5abmlNR2QtamZkc2YydWs1R2haaU1xTS03d1ljMjVnX0w5RGFoWWpmYVJrMk8zNG5FVVl2OUxwVV9VSE5PUUNkUQ?oc=5" target="_blank" rel="noopener">Outlook India ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>The Pioneer</small><b>Blinkit</b></div></div>
+  <div class="body">
+    <h3>Centre Weighs Stricter Child Safety Controls for Blinkit and Zepto Over Restricted Products</h3>
+    <p>The central government is considering tightening child safety regulations for quick commerce platforms, specifically reviewing practices at major operators such as Blinkit and Zepto. The move comes amid rising scrutiny over how restricted products and age-sensitive merchandise are handled and delivered through rapid delivery networks.</p><p>As dark stores expand across Indian cities, regulatory authorities are looking into enhanced safeguards and verification procedures to prevent minors from accessing age-restricted items on these apps. Platforms are expected to face closer oversight regarding product listings and fulfillment controls.</p>
+    <div class="why"><b>Why it matters</b>Brands selling sensitive or age-gated categories through quick commerce must prepare for tighter onboarding checks and potential friction at checkout. Performance marketers in these categories should ensure clear age labeling and compliant digital store displays ahead of stricter enforcement.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxQa3pKb2xnUzlZOVh2VGJPdDlObEdIYmZYaXBBOGF3c0pHVnRhZXg0YVBSeS1BMjdXS0huZ2E3UlduRWtyN1JibUR2VUxCaEd4ZV9lTEFHM2gzZHVDOGlNcjZTb1ZHTFN3Qm9veGF0RThGdGxLSkFXajR1QmZrMUlRcGdUekVJMVZwTzNBeVhXVkE1MjB5YTVzQ1NHc0tUMk5PNmhzVEJseE5QOHR2ZTRDbU1zM21SbVlZ0gHGAUFVX3lxTE5QcUhhVHYzQ0FpQ2tfbVJBS1Zuck80MUZUcWR5Z2Y4bkxITmZxREZ3dVVRVVVoUjN6cTZPbjVBRVhkRWFxcWxDM3N5NENYaURXNEZvX2ZpenpoUEJBR1ZHUjNCSTdhN1Z6Y1h4cjhIVThwVkc4SDR5ZUVvVDFHT2NxMGQtSUdwWjRrUFl0S3cteDljYUZtSVpWckExMDZOWUdNaThkWU5EeHB6ZnhEVGo1Mm5FNlpSLVpvdlhwTVZlVWhnSEZ0QQ?oc=5" target="_blank" rel="noopener">The Pioneer ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Inc42</small><b>Swiggy</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=swiggy.com&amp;sz=256" alt="Swiggy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Swiggy</em></div></div>
+  <div class="body">
+    <h3>Swiggy Navigates Dual-Front Competition in Food Delivery and Quick Commerce</h3>
+    <p>Swiggy has marked a year defined by simultaneous competition across two primary sectors: its core food delivery service and its quick commerce vertical, Instamart. The company has had to defend its food delivery footprint against primary rivals while aggressively competing for grocery and quick commerce market share against specialized dark-store players.</p><p>Managing growth across both verticals has required balanced capital allocation and operational focus. As consumer demand splits between instant retail and restaurant delivery, Swiggy&#x27;s dual-front strategy remains critical to its market positioning and long-term operating metrics.</p>
+    <div class="why"><b>Why it matters</b>Swiggy&#x27;s ongoing push on both fronts creates distinct ad inventory and partnership opportunities across restaurant discovery and quick grocery shopping. Marketers must evaluate where their media spend generates higher ROI as the platform tries to cross-pollinate users across both ecosystems.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE1PY09GOTF0NGpIcHRSZEZKNnRWelhObE12ZUtCYWQxMHFYNzdUUzZSamEyckhwSDVpWVhnbUNSTUZnclF0Z01nMFpxdFd3TzJwWXpoMVNoQWlTSEo0ek0wT2hhUVJYV1h1X29CN2FIZWs0alN6am9tN3NwLTdudw?oc=5" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>The Hans India</small><b>E-commerce, D2C &amp; quick commerce</b></div></div>
+  <div class="body">
+    <h3>Convenience Emerges as Retail&#x27;s New Benchmark as Quick Commerce Expands</h3>
+    <p>Convenience has become the defining currency of Indian retail as quick commerce models gain deeper traction across urban consumer segments. Shoppers are increasingly prioritizing delivery speed and immediacy, driving a structural transition away from planned, scheduled grocery purchases.</p><p>The growing footprint of rapid delivery networks is resetting consumer expectations across retail categories beyond daily essentials. As quick commerce continues to scale, retail channels and brand distribution networks are adapting their operations to cater to immediate, on-demand shopping habits.</p>
+    <div class="why"><b>Why it matters</b>Marketers must understand that speed and instantaneous availability now rival price discounts as key drivers of conversion and brand loyalty. D2C and FMCG brands need to integrate quick commerce as a primary retail channel rather than treating it merely as an experimental add-on.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQcjJ4dDZ5UDBJUnNLUEpzWU5LandhZmhSbnkwdVRmWTdIQnpDdEI5SFdkanZxWVRjRzRsSmY0b3p6ZnBVaXlqeUZKRnh2dHpHeloxYlIzVHFMek5DY1c3T1M2RW0zU2pXM1ZXSmZQQmllcl96NTd4TUo1R2hjMVZHU3FMU2hHbnhtcjlvRGJXdDBNUm43bldsX2l5NTZkUV9aQXE2Q1NBRWtRYVXSAbABQVVfeXFMTjJGakUtSER1V2Y1NmhTeDNuTmZKMUVtWGhPbHVNTGVCdjl3Rk43M1g2NGpoemdpbHdtT2VsSy04cVowREg2dU5rbU5paENlam43bWNHRWUxV1VPLUtrS3U2bjAtbHhXRzZPSTg1ZkFZT3ItUXNxQllJTWtNc3FaTW1DMDZFRHljbEJsTjh0Wm1TTDBCUGF1ZXlrVFZzRHl6bWVYalhIdlFDRWRyZUZhcVk?oc=5" target="_blank" rel="noopener">The Hans India ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>Startups, founders &amp; fintech</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/New-Unicorn-YIR-Soc-100.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>India Mints 13 New Tech Unicorns in 2026 Led by Spacetech, AI, and Deeptech</h3>
+    <p>India&#x27;s unicorn landscape showed signs of recovery as 13 new-age tech companies crossed the billion-dollar valuation mark in 2026, up from eight each in 2024 and 2025. While still below the 2021 peak of 47 additions, the latest cohort demonstrates significant sectoral diversification, moving well beyond traditional consumer tech into deep tech and advanced engineering.</p><p>Key entrants include Skyroot Aerospace, marking India’s first spacetech unicorn, and Raphe mPhibr, the country’s first defence tech unicorn. Artificial intelligence emerged as a major driver with three additions: computing infrastructure provider Neysa (valued at $1.4 billion via a Blackstone-led deal), enterprise model builder Sarvam, and app-creation platform Emergent. Mature players including payment infrastructure firm Juspay, CtrlS Datacenters, and automotive electronics player SEDEMAC also achieved unicorn status after operating for well over a decade.</p><p>The paths to the milestone varied widely. While Emergent hit a $1 billion valuation just a year post-public launch and KreditBee secured fresh funding, Astrotalk reached the mark through an employee share buyback. Meanwhile, firms like Shadowfax, SEDEMAC, and ESDS Software Solution qualified based on maintaining a minimum $1 billion public market capitalisation over a required three-month trading window.</p>
+    <div class="why"><b>Why it matters</b>The rise of deeptech, spacetech, and B2B AI unicorns highlights where capital is flowing, signalling a transition from pure consumer internet hype to high-utility infrastructure. Marketers should note that emerging B2B and enterprise players are building strong enterprise brand equity, opening up new partnership and B2B marketing opportunities.</div>
+    <a class="src" href="https://inc42.com/buzz/rockets-drones-and-ai-inside-indias-2026-unicorn-class/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>PhysicsWallah</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/11/PhysicsWallah-IPO-social-2-1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>PhysicsWallah Acquires 30% Stake in College Vidya for ₹60 Crore</h3>
+    <p>Listed edtech company PhysicsWallah (PW) has officially acquired a 30% stake in Blackboard E-Learning, the operator of higher-education discovery platform College Vidya, for around ₹60 crore. The purchase of 6.03 lakh shares makes College Vidya an associate company of PW and represents the initial step in a broader strategy to scale beyond test preparation.</p><p>This transaction is part of an approved ₹134.2 crore cash outlay that also includes taking a 51% controlling stake in TeamLease EdTech for ₹74.1 crore. PW has mapped out provisions to scale its ownership up to 70% in College Vidya and 100% in TeamLease EdTech via five tranches by FY32, with future payouts linked to EBITDA performance. The acquisitions are funded entirely from PW&#x27;s treasury and support its plan to launch a digital university by July 2027.</p><p>Noida-based College Vidya operates as an admissions and counselling marketplace listing over 1,000 online and distance-learning programmes across 100+ partner universities, monetising via enrolment success fees. The business reported an EBITDA of ₹14.2 crore on a turnover of ₹95.2 crore in FY26, facilitating 23,133 student enrolments.</p>
+    <div class="why"><b>Why it matters</b>PhysicsWallah is methodically building a full-funnel education ecosystem, acquiring College Vidya&#x27;s organic student acquisition and counselling layer to reduce performance marketing costs for its upcoming digital university. For brand leaders, securing owned distribution channels and discovery platforms is becoming a preferred hedge against rising digital ad costs.</div>
+    <a class="src" href="https://inc42.com/buzz/physicswallah-to-buy-stakes-in-college-vidya-teamlease-edtech-for-%e2%82%b9134-cr/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Indian Masterminds</small><b>UPI</b></div></div>
+  <div class="body">
+    <h3>Morocco Explores Partnership to Adopt India’s UPI for Digital Payments</h3>
+    <p>Morocco is looking to adopt India&#x27;s Unified Payments Interface (UPI) as part of a new partnership aimed at upgrading its digital payments ecosystem. The cross-border collaboration is expected to enhance trade flows and modernize payment rails between the two nations.</p>
+    <div class="why"><b>Why it matters</b>The continued international rollout of UPI creates seamless transaction pathways for Indian brands expanding globally and simplifies cross-border commerce. Marketers eyeing international trade should monitor UPI corridor rollouts to optimize cross-border checkout experiences and boost consumer conversion.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiogFBVV95cUxPQS1mTHdSNWd3OXh2MEFkMjhyVDROR3doNTYtc1dEXzlNZVY5MGdFdm5CMGZEcFJxMnBqRHdhekxGU2dWcHFsd3QyY3lIZzRJcklzRmtxVWJzRUVZNi1DVVFPaHZLdi1GOWU0LVJndHF0VUg1ZHhzUFBfMjE1dnI2R2JpaGtmRG92T01ZZ3VMQkpxYmNzTXBjQVFNdExIWm5senc?oc=5" target="_blank" rel="noopener">Indian Masterminds ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>News On AIR</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>World Bank Upgrades India&#x27;s Growth Forecast to 6.6 Percent</h3>
+    <p>The World Bank has raised India&#x27;s economic growth projection for the current financial year. According to the institution&#x27;s latest estimates, the country&#x27;s GDP is now expected to expand by 6.6 percent, an upward revision from its previous forecast of 6.3 percent.</p><p>The upgrade signals resilient economic momentum in the domestic market despite broader global uncertainties. Marketers can expect the revised growth trajectory to support underlying consumer sentiment across urban and rural markets.</p>
+    <div class="why"><b>Why it matters</b>An upgraded growth projection provides a stable macroeconomic environment for sustained consumer spending and brand investments. Marketers should capitalize on this underlying optimism to justify performance spend and long-term brand-building initiatives.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiuAFBVV95cUxPTzJsaXdFWEo5UmtPT2tCT25pWkplN0NwYy1iWVlnUWlaal8yb0FURUpjeXJoS0JFR2pxT0FpdnZ4UHM5ZE13a05ueE9fMFQ4dUlUUzJGelJBZGRRRDViZFBJS0NvSkg0YlZ2N0pZUmdGMi1fSlliakpBVXlVcFVxdHJJSkpEMEdOdGFNcGdqaUExVEc5OXhkdlVsbEZhNGpaOWczT2tTaVc2T3ktX3A5S2lWYllkX3F6?oc=5" target="_blank" rel="noopener">News On AIR ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Storyboard18</small><b>Nike</b></div></div>
+  <div class="body">
+    <h3>Nike Enacts Hiring Freeze and Cuts Travel as Sales Slide Continues</h3>
+    <p>Nike is moving to restrict corporate spending through a hiring freeze and cutbacks to business travel expenses. The cost-saving measures come as the athletic apparel giant contends with an ongoing decline in sales.</p><p>The austerity efforts highlight growing pressure inside the company to manage operating costs and protect margins amid softening consumer demand across its primary retail channels.</p>
+    <div class="why"><b>Why it matters</b>When retail giants trim corporate operational costs, marketing budgets and media allocations often face tighter accountability and efficiency mandates. Performance marketers must demonstrate direct business impact to safeguard investments as companies navigate prolonged revenue headwinds.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwAFBVV95cUxNRUtRbHFpNm5HdU1tLTBnMTBWTjQxU1FpMzdPOWJHU3Rfdnl1YTlPMGVVazl1WnkzSDYteGE4Nk44Mk90SkNsdHRVNnl2NFhWRHNKa1ZjdnFkRlRCa1VfLWVlRVVzcU4xNlg5Z2xPMU9XVTVmTEI5R2lMdXpOU0JScTA4a0c4OXJDc1FBWlpxRFUwMnpWR2N6amdqVVpzT2d4WWlMVFNJM1hfWjlZTDhEa1pJY09uN3p3cF91c0pQWHjSAcABQVVfeXFMTUVLUWxxaTZuR3VNbS0wZzEwVk40MVNRaTM3TzliR1N0X3Z5dWE5TzBlVWs5dVp5M0g2LXhhODZOODJPdEpDbHR0VTZ5djRYVkRzSmtWY3ZxZEZUQmtVXy1lZUVVc3FOMTZYOWdsTzFPV1U1ZkxCOUdpTHV6TlNCUnEwOGtHODlyQ3NRQVpacURVMDJ6VkdjempnalVac09neFlpTFRTSTNYX1o5WUw4RGtaSWNPbjd6d3BfdXNKUFh4?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>www.daily-sun.com</small><b>Nike</b></div></div>
+  <div class="body">
+    <h3>Nike Struggles to Regain Brand Appeal in Key China Market</h3>
+    <p>Nike is facing significant hurdles in its efforts to reclaim consumer appeal in China. The sportswear leader continues to encounter an uphill battle as it attempts to reconnect with shoppers and reverse competitive softness in the region.</p><p>The difficulty in reigniting momentum underscores ongoing headwinds in one of the company&#x27;s most critical international markets, where maintaining consumer relevance remains vital for global growth.</p>
+    <div class="why"><b>Why it matters</b>Relying on legacy global equity is rarely sufficient when local market preferences evolve and competitive dynamics shift. Brands operating across diverse geographies must constantly refresh localized positioning to maintain strong emotional relevance with their target audiences.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE10aHpqdVBwSmtYeGlZam9ZenJxNV92bjlYY0xkUlRJNVRuUGlSRm4yYTVxUkNtNC1LY3VoY2J6X3lNYjBMR0pZSTd3OEdBS0VGSUtQUjFaWE5aZkk?oc=5" target="_blank" rel="noopener">www.daily-sun.com ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>YourStory.com</small><b>Meta</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=256" alt="Meta" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Meta</em></div></div>
+  <div class="body">
+    <h3>Government to Question Meta Over WhatsApp Restricting Competing AI Agents</h3>
+    <p>The Indian government is set to call in Meta following reports that WhatsApp restricted access to rival artificial intelligence agents amid the launch of Muse. The development was confirmed by Union Minister Ashwini Vaishnaw.</p><p>The intervention underscores escalating regulatory scrutiny over how major tech platforms manage their ecosystems and whether proprietary services are given unfair preference over third-party AI developers.</p>
+    <div class="why"><b>Why it matters</b>Regulatory intervention highlights increasing scrutiny on big tech platforms acting as gatekeepers against competing AI solutions. Brands deploying conversational AI or marketing automation via WhatsApp should track ecosystem policy changes closely.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitgFBVV95cUxNOFRZbUs1Q0VfY0NIbUp3ZWl3bGo3MXZISHIwcE1mU0hEZlZPMHJraFdHLV9ldV9JWkpuX0xTMjQ4RDJWb0FhV2dFd2xqSGs0Njl6ZVhfQ1dYZDlQRkxFa3lmd0VjSmVRV3REWUdKMk11RE5PSnR2RF83a0ZFaEQycTJPbkdOeW5PaUZWYTd3ZHFvNVpLYW9La3YxUHNBby1DY3g4SlNpOVJJeTBGQlloZ25JNVUyUQ?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Storyboard18</small><b>NCPCR</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=ncpcr.gov.in&amp;sz=256" alt="NCPCR" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>NCPCR</em></div></div>
+  <div class="body">
+    <h3>NCPCR Proposes Age-Based Safeguards for Social Media and Gaming Platforms</h3>
+    <p>The National Commission for Protection of Child Rights (NCPCR) has proposed a set of draft guidelines to introduce age-based safeguards across social media and gaming platforms.</p><p>The child rights body is currently seeking public feedback on the draft framework, which aims to protect underage users from potential digital harms and enforce responsible platform design.</p>
+    <div class="why"><b>Why it matters</b>Brands and gaming companies targeting Gen Z and younger audiences must prepare for stricter compliance around age verification and user onboarding. Marketing strategies relying on youth-heavy user bases will need to factor in potential restrictions on engagement and targeted content.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi8AFBVV95cUxQdUg1WUR3dWJLUHZPN3pqZUFzZHEyQVc5ME9KdTk4d25mZ0VmUW1Jc3MwUjdGWGtjX01vWEloNE52VmR0c2NPUDJUV2NVUmRQR0VxbG5jNUotQ0xpNkxBN2prME1OMmhJZzI3ZFM5TC1hYndiZVRNUWZrU3ozY3RpZVRoZ3luNDNSZm80QVR0Tl9GYjcwbUcxUXNYMDVWdDVESFkwWjBISUVBQ0poSjZpMFQxYWhscFY2aUdIaFJ4UHlJcWRsbFdPRG9Ca0pfWVBGV3piUFpjakZoNUlEc0Z0NEZWQVczTGYxUDN1SVZIdjbSAfYBQVVfeXFMTlczNzBzTG1PVGpPRW1GbkpKWi13YUN5aU52T3Z5bGtPbXB6Z1llNDE1X1d0bzNZS0puNFBXbk50R3lYbnZadGxodEptcU9kdVM5c2tCdTFWTXRjMVRQNkpzLU9LZ0lETFJYdUlvLWctUEtzR3JwRGZjWmlqcGc1cFJ0WW5naE5rc1pqajJfOEU4TWhxa29VazhQSFJfU21pdGZEUmNqM0tJaDN4Qk54Tksyb25vTlJYOENpSFd1X0tsaTBpTW03d2g0Tk1xMUgycjIyTmtFMGExbVhyR2hzWkV0X3ZRRlZVVzI4RzFfVnNacExnZ2RR?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Indian Television Dot Com</small><b>MeitY</b></div></div>
+  <div class="body">
+    <h3>DPDP Compliance Deadline Confirmed for May 2027 by MeitY Secretary</h3>
+    <p>The compliance deadline for the Digital Personal Data Protection (DPDP) Act will remain May 2027, according to a confirmation by the Secretary of the Ministry of Electronics and Information Technology (MeitY).</p><p>The statement provides official clarity to enterprises and digital platforms navigating the phased rollout and structural changes required under the comprehensive data privacy regime.</p>
+    <div class="why"><b>Why it matters</b>A reaffirmed timeline offers performance marketers and data teams a clear runway to rebuild consent collection and first-party data frameworks. Brands should utilize this window to audit customer tracking and privacy practices without delaying compliance infrastructure investments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeXEybGhnaVNpVVd5Mk1jd0VLbTdnQmtpVUdxQkVaSkdnT09GTDhCNjNick9ZODJ5VXFoNGhpaVNreUFla2dBNDB0RFlta0N5N1cxUjFNay13a3FNWTBtdUxDS2t5Zl9YM0h4VTFpQWI5UGduWUQtanFVT2R2S0tIWG44d18tSTdRbHR6TjJyVDlSUEFPUS0xWHVac05MZWpzQUlxdmVxZjFMcms?oc=5" target="_blank" rel="noopener">Indian Television Dot Com ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="learning" style="--c:#DB5A8C">
+  <h2><i>📚</i>Case studies, jobs &amp; competitor intel</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Brand Spur</small><b>Guinness Nigeria</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=guinness-nigeria.com&amp;sz=256" alt="Guinness Nigeria" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Guinness Nigeria</em></div></div>
+  <div class="body">
+    <h3>Guinness Nigeria Delivers 20% Sales Growth Despite Rising Inflation</h3>
+    <p>Guinness Nigeria has achieved a 20% increase in sales, overcoming severe inflationary headwinds in its operating environment through targeted strategic actions.</p><p>The company navigated the challenging macroeconomic climate by executing key commercial moves designed to protect demand and sustain consumer brand engagement.</p>
+    <div class="why"><b>Why it matters</b>Pricing and portfolio strategies must remain agile to preserve volume and revenue during severe economic downturns. For brand leaders, identifying specific commercial levers helps sustain growth even when household discretionary budgets contract.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMifkFVX3lxTE9iakdjMmtNb2s4aS03X2lIMjVGajhNU3hCWkZoLXpQdjFpOFNUX0R0b2hSLTB5T1Y3dlVFZnN1d2VFWXpEY1UwOVl4bXBZVEVKa0ZmbFN1MDVaTDNaT1BuMnQyNGtzbVFCcThGMDFibEtUdVdhMG1Tb1NncWowZ9IBgwFBVV95cUxNcF92SWl0Sm5kRjRzYTNRUi1JRVA4UnVzREdrYUZ2UlFHZGRVXzBHcW1NOGFJeGJBM3dSeDctaEp1azlrNWZGdk9vaHpINTlPMU5zSU92SjZZV1lPbHJuZ1pIV3ZLYmo3bFJsbjZNbUY2Y3Vhck5rTWlQX211a18tNW1EYw?oc=5" target="_blank" rel="noopener">Brand Spur ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Everything Experiential</small><b>Intex Technologies</b></div></div>
+  <div class="body">
+    <h3>Intex Technologies Names Arindam Panda as Chief Marketing Officer</h3>
+    <p>Intex Technologies has appointed Arindam Panda as its Chief Marketing Officer to guide the company&#x27;s brand positioning and outreach.</p><p>In this leadership role, Panda will steer the consumer technology firm&#x27;s marketing efforts, campaign rollouts, and consumer engagement initiatives across key categories.</p>
+    <div class="why"><b>Why it matters</b>Executive marketing appointments often signal strategic pivots or refreshed go-to-market campaigns for established consumer tech brands. Marketers should monitor Intex&#x27;s upcoming brand initiatives to gauge how the legacy player plans to compete in a saturated electronics segment.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMinwFBVV95cUxQOVNWRm5wSnp5Z0haWlR2SW5hd3k2SkVPMHlQbDFUbnJMbG5yTUpoUGcwbGdFX0NxWl9LSnRaUC15UGZpRjlKV0RzbHRnd2xaVkdLUEtmT0NnOXlTdVVFcWlBMHI4VE9OeHh1UjY0UmREWHdWbUlodEZNX3VCcHhmS1dZVWNQb1Y5SWpSeFE4TEsxaHFHbGpIYjZ0M0RsdTQ?oc=5" target="_blank" rel="noopener">Everything Experiential ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#DB5A8C"><div class="type"><small>Campaign India</small><b>Roblox</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=roblox.com&amp;sz=256" alt="Roblox" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Roblox</em></div></div>
+  <div class="body">
+    <h3>Roblox Taps Naiel D’Cunha Shenoy to Lead Marketing in India</h3>
+    <p>Global immersive platform Roblox has appointed Naiel D’Cunha Shenoy to spearhead its marketing operations across India.</p><p>Shenoy&#x27;s mandate will center on driving brand awareness, expanding user acquisition, and deepening localized engagement for Roblox in the rapidly evolving Indian gaming ecosystem.</p>
+    <div class="why"><b>Why it matters</b>Appointing dedicated domestic marketing leadership underscores how critical India&#x27;s expanding youth and digital demographic has become for global gaming platforms. Performance and brand marketers should anticipate new opportunities for virtual brand activations and immersive experiences as Roblox scales its presence locally.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdW1tTHBndGdNellvaFZydVQyYV9sVDFJeGxLX2E0aU1GcjlHM0dpY3c3NGFkdkQyRnpnNzhaaEJKeXdreE11VVZ6VHY4NlR0c254U1RoV1YtYkVBVFBUVUdVcXRqc0NfdzNlUGxzZHZrLUxFNmMtRFltUFN6dExlWFBMWmxRQklyclJJMW9mTEYycVB4ZEhKMWMyOWxUN3FYR3dXWWNoT0lTdTY2OUhxOF9jMVNTLTJLMDRUc0h0a056QQ?oc=5" target="_blank" rel="noopener">Campaign India ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-20.html">Today</a><a href="2026-12-19.html">Sat, 19 Dec</a><a href="2026-12-18.html">Fri, 18 Dec</a><a href="2026-12-17.html">Thu, 17 Dec</a><a href="2026-12-16.html">Wed, 16 Dec</a><a href="2026-12-14.html">Mon, 14 Dec</a><a href="2026-12-13.html">Sun, 13 Dec</a><a href="2026-12-12.html">Sat, 12 Dec</a><a href="2026-12-10.html">Thu, 10 Dec</a><a href="2026-12-09.html">Wed, 09 Dec</a><a href="2026-12-06.html">Sun, 06 Dec</a><a href="2026-12-05.html">Sat, 05 Dec</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a><a href="2026-11-25.html">Wed, 25 Nov</a><a href="2026-11-23.html">Mon, 23 Nov</a><a href="2026-11-22.html">Sun, 22 Nov</a></div>
+  </section>
+  <footer>Updated 20 Dec 2026, 10:59 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
