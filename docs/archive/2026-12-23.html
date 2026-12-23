@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Wednesday, 23 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Wednesday, 23 December 2026 · <b>12 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Quick commerce is aggressively reshaping Indian retail, closing in on traditional giants like DMart while integrating deeply into AI search discovery platforms like Google Gemini.</li><li>Brand storytelling is leaning heavily into cultural anchors, leveraging Bollywood stars, cinematic anticipation, and family values to break through fragmented consumer attention.</li><li>Platform shifts, including Google&#x27;s evolving AI agent policies and the rapid growth of creator economies, are forcing Indian marketers to adapt their tools and budget allocations rapidly.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s digital presence to ensure your products are easily discoverable and orderable via quick-commerce inventory feeds now integrated into AI search engines like Google Gemini.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>12</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="social_creator" style="--c:#F06292">📱 Social, creators &amp; culture <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>marketech apac</small><b>LT Foods</b></div></div>
+  <div class="body">
+    <h3>LT Foods and BBDO India Launch Campaign Centred on Family Togetherness and Rice Aroma</h3>
+    <p>LT Foods has unveiled a new marketing campaign created in collaboration with advertising agency BBDO India. The initiative is built around the theme of family togetherness, using the sensory appeal and evocative aroma of cooked rice as the central emotional anchor.</p><p>The campaign focuses on relatable domestic dining moments, positioning the brand&#x27;s staple food offerings as an essential element that unites households around the meal table.</p>
+    <div class="why"><b>Why it matters</b>Sensory-led storytelling allows staple food brands to transcend utility and build stronger emotional equity with consumers. Tying everyday cooking aromas to familial bonding reinforces brand recall in competitive retail categories.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiugFBVV95cUxOdFl6MXhOenU3eUtMRlpiejFjRXNYQlBBUUxKVjhlUm5sb0duaXBhTW93bEFpWVY5TWtIQTFGWW9aLXZFRXl0dXVTS2JoUzA2ZmFCVVd2SnhkZlNwOXEySTFIczUxN2JXeEVwdVI2V0lrVW91bl9tNTlUMnczWmp1a0wtSDhfdnFKWFVNa1NhaFNkeUViWFZwLURuS2pqMS05MUxuV3NJVHZkZDJLREhrSXV3VTFiblJkM0E?oc=5" target="_blank" rel="noopener">marketech apac ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Adgully</small><b>Home Centre</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=homecentre.in&amp;sz=256" alt="Home Centre" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Home Centre</em></div></div>
+  <div class="body">
+    <h3>Home Centre and Saatchi &amp; Saatchi India Feature Bollywood&#x27;s &#x27;Bad Man&#x27; in New Campaign</h3>
+    <p>Home and furniture retailer Home Centre has launched a new brand campaign in partnership with creative agency Saatchi &amp; Saatchi India. The campaign spotlights Bollywood’s iconic &#x27;OG Bad Man&#x27; persona to deliver its latest messaging.</p><p>By incorporating this recognizable cinematic archetype into the home furnishing and decor space, the creative effort aims to drive high consumer engagement and inject distinct humor into the category.</p>
+    <div class="why"><b>Why it matters</b>Leveraging counter-intuitive celebrity personas allows lifestyle and home retail brands to disrupt conventional, aesthetic-heavy advertising. Leaning into pop-culture tropes can significantly increase top-of-funnel recall across mass audiences.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxNSVhBdzU2cXhld2Z6QzdraEkxbXg5MTVud1pyWm1paDdST0ZNb0llN0RkT0hsOTF3b2JGUHh3eU5taDh5eWhNeHd2ZkpDZlRuX0pacXFRLW5EelZ5WDhqbXd0T1FVOWdpbk9nT09yaklQVmliRFp0Nl8xenA0Q1p1eExsaHVUd3gxOERSVjVpR0tlV1RUckZyd21OTU5zcV9oSnNZN1piT054VThIMk12bU16U3JPdlE?oc=5" target="_blank" rel="noopener">Adgully ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Indian Retailer</small><b>Candere</b></div></div>
+  <div class="body">
+    <h3>Candere Unveils New Campaign Capitalizing on Anticipation for Shah Rukh Khan&#x27;s &#x27;King&#x27;</h3>
+    <p>Fine jewellery brand Candere has rolled out a new promotional campaign timed ahead of the release of Shah Rukh Khan’s upcoming feature film, &#x27;King&#x27;.</p><p>The campaign seeks to leverage the surrounding media buzz and pop-culture conversation, using the excitement around the major theatrical release to drive engagement and consideration for its collections.</p>
+    <div class="why"><b>Why it matters</b>Aligning product promotions with high-anticipation cinematic milestones allows brands to tap into ready-made audience attention and cultural momentum. Timing marketing bursts around entertainment events helps performance and brand metrics by piggybacking on peak cultural search and social interest.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQa0lYZFJuNkxLZ1lReDZTbDI0TWxNamc4V1dvaTh6T2xBblRXU0E4OFBFNUphdGY3ajZ4UmZoWENmU2dkalpHMXEyaVd1UFB5cUo4TVkzcnZLNEFnMlFNYXFyNUx5RGNRNHVnTUVyT3I0NWMxSlF2SmJQNkhPWU9jRUZjakpPT0V0QU9pQkYybHBGZ01vZGNFdnlWd1N1Qml0aVdLZktRc090Q0V6YU5yeVV0MFJqRGNIakRGb2h4cThPRGJUVHpnTw?oc=5" target="_blank" rel="noopener">Indian Retailer ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Livemint</small><b>Amazon</b></div></div>
+  <div class="body">
+    <h3>Quick Commerce Faces Consolidation Pressures as Amazon and Flipkart Step Up Competition</h3>
+    <p>India&#x27;s quick commerce sector is confronting a critical consolidation test as legacy e-commerce powerhouses Amazon and Flipkart sharpen their competition in the rapid delivery space.</p><p>The aggressive push by these major marketplaces is increasing competitive intensity across the industry, putting pressure on standalone platforms as the market dynamics evolve.</p>
+    <div class="why"><b>Why it matters</b>Brands must closely monitor how quick commerce market shares shift as deep-pocketed giants challenge specialized delivery players. Channel planning and retail media ad spend will need to remain agile to follow consumer migration across competing platforms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi3AFBVV95cUxPbFg0SXJ4aEM3a1NyNDZrOHZwRmttejlOa1JaNHEza0dLUXZpelI4X01YeUIyQ2tXSDRhZHROalJhTWV2YTJUXzVCemx6Wm1FaHpFZ2lDb25aY080OUJ3X0E5enVoM0pWRktzbU4xUE1UcmxsYng5SUNTWlg1MGE2RU1IbWkyNjZLOVk1c1V2eXFFZzJ0RWttTlhvWFpoYTJNTmFNNmNDQXhpeGVKblJWODY0cWhZWlREOV9RX0RXelRPTXN2WnE0Z21nMDc2dk9PV3pfaUZtN2NyOEU30gHiAUFVX3lxTE55U0hSS1BpdERKWXpQVS1OcmVCT2Q2U1RORUdkWjZiekJFYm45Y2VjSHlFcFBvZ3JmU3RaMlVod1lxOFpXcE9oSmVKVXZlcG5RSUZrR3Fad1RmR0pzaTVON0RaODNsalNnNHF6NXFmazZfUHNqQzlZMUFQaGFNUUxxYnUzXzktVVRoR2gyVFhnSzN6R0tTVmZzM1c3dmV0VVZsbU5ZTXUwVU1uaXlzQkdSYmdOWmM1aXRVdjdCcGFSVzd3UUF3QXBReW9aOG9Pb2RLZzRRZHJ0Ym5rVC1TZnVCVEE?oc=5" target="_blank" rel="noopener">Livemint ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>BMI</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Google&#x27;s AI Agent Policy Changes Put Indian Agencies&#x27; Custom Tools to the Test</h3>
+    <p>Recent restrictions imposed by Google on AI agents are presenting new hurdles for Indian advertising agencies that depend on proprietary technological tools.</p><p>The platform limitations are forcing agency teams to test and re-evaluate their in-house automation and optimization platforms to ensure continued functionality within Google&#x27;s operating environment.</p>
+    <div class="why"><b>Why it matters</b>Performance marketers relying on agency partners must audit how dependent their automated optimizations and reporting are on custom-built agency tools. Any friction between agency software and platform access rules can lead to workflow interruptions or reduced campaign agility.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxPSTRlM0R5ekN2MGtqQW1lMHdUcVh4bHU1YWVuY2VmMlF2NmFaQUhSVC02cmFPaVl2dnoyZ2Z1R1FIQlN6bllwdm9CMHMtWmMzNGpuNndWVnRtYnFCalNjdjBhdl95bjZsd0xfcy1EeV9EQ2xzRTYtWXgtTUtlS3NVQm9Za3doYTZ0SDNseTYyaF9rT0VkZGVLNEVBY0tkdWJ6Q3BIdFd1NTVtZXZLYjVxYXowYlpDYWZiT0lieGt5VmFORXVIV2hQdWFXU2g2RUJiLUROUDVSRHdRUdIB2gFBVV95cUxPSTRlM0R5ekN2MGtqQW1lMHdUcVh4bHU1YWVuY2VmMlF2NmFaQUhSVC02cmFPaVl2dnoyZ2Z1R1FIQlN6bllwdm9CMHMtWmMzNGpuNndWVnRtYnFCalNjdjBhdl95bjZsd0xfcy1EeV9EQ2xzRTYtWXgtTUtlS3NVQm9Za3doYTZ0SDNseTYyaF9rT0VkZGVLNEVBY0tkdWJ6Q3BIdFd1NTVtZXZLYjVxYXowYlpDYWZiT0lieGt5VmFORXVIV2hQdWFXU2g2RUJiLUROUDVSRHdRUQ?oc=5" target="_blank" rel="noopener">BMI ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>PPC Land</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Google Mandates Designated Access Routes for AI Agents on Display &amp; Video 360</h3>
+    <p>Google has restricted direct interaction for AI agents on Display &amp; Video 360 (DV360), instructing automated systems to connect exclusively through designated service entrances.</p><p>The measure establishes stricter controls over how automated agents interface with the programmatic demand-side platform, formalizing standard entry routes for third-party automation tools.</p>
+    <div class="why"><b>Why it matters</b>Programmatic media buyers using automated scripts and AI tooling must ensure their technical integrations comply with Google&#x27;s approved DV360 access protocols. Non-compliant automation risks getting blocked, which could directly disrupt active bidding and campaign management workflows.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNRjByWEFwT0JXXzZXT3MxVlR2NS1TeUlCdUxDdmRzbXNiMWowS1Z4V3M0NEV6VE5YZkZRT0JWc0ZaQ3lBN0VLakNXeUROdF9Wa0k5VGpzWXBfbWJHMTNBeXB0WnBvalZZVnlMdlZsSEM5a1lnWHVDcWRyX3NEd2U1R21iSTQ?oc=5" target="_blank" rel="noopener">PPC Land ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="social_creator" style="--c:#F06292">
+  <h2><i>📱</i>Social, creators &amp; culture</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Livemint</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Indian Creators Projected to Face Steeper Battle for Attention by 2027</h3>
+    <p>India’s digital creators are projected to encounter an increasingly competitive landscape, with the fight for audience attention set to intensify significantly by 2027.</p><p>As the broader ecosystem continues to evolve, retaining consumer interest and engagement will pose higher hurdles for creators navigating an increasingly crowded digital content marketplace.</p>
+    <div class="why"><b>Why it matters</b>As creator saturation grows, marketers must demand higher-fidelity engagement metrics rather than relying on surface-level reach. Brands will need to build long-term, differentiated creator partnerships to cut through future attention deficits.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNSHJWdDQyeHJMY1VlQ1hwYk84LTkzQjl3R0NlTW40bTBtZE5DaFlIMGdRMHYzcmNKbDkyUHBZZzhJeWI0bE5xbFQyTHRlWlUxYnJBR1gydlBDX3hnZGlkRGJ1WlRyTzhNZkJ5N09wenZNR1hnVDByNXZKWmpqTWNwYzg1cTVVUmI2YV9QN3FJeTdEMy1DekJMbVVsVW9aWGhQWEd5RXhEbHFkNWdsZmlwaC15RGoyYS13d3lsQUpONzRNc0nSAcgBQVVfeXFMUGktSktFY2JIYjlUOURCbWQ0M1dvczdFRUgtNHRFRmRMRW8tRDRtZW5udFhSOHlDM0JsOE9sVkFfMWxMckxfUm1Fc0lhUzJOQ21qSnczOUhzQ3MyQTFLbUl4UmExaWk5aVltY3Z0anZxMlNjal9PSWZ3MFNLRjFiOWU3OVd6ekdZbGp5RTQydkV3VFg0UDNzVm43QU0tdHByaW9lS3VkWm5UcFRQWmQ0MGExc0ZCdHlXSDFjbVE0WEV0N2h1T0l5QVk?oc=5" target="_blank" rel="noopener">Livemint ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Exchange4Media</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Influencer Budgets Expand Across India as Creator Earnings Stay Disproportionate</h3>
+    <p>Brand spending on influencer marketing continues to climb, signaling sustained confidence in creator-driven campaigns and digital endorsements. However, the financial upside remains unevenly distributed across the broader creator community.</p><p>While marketing budgets expand at an aggregate level, earnings continue to reflect disparities, highlighting that the inflow of capital is disproportionately concentrated among select segments of talent.</p>
+    <div class="why"><b>Why it matters</b>Marketers must look beyond top-heavy spending and evaluate whether over-investing in high-cost creators delivers proportional returns. Balancing allocations with high-performing mid-tier and niche creators can optimize campaign efficiency amidst rising market budgets.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiywFBVV95cUxPMGhiZEhPMFVfUEF0LW5TWGtKVlRTM01mT1ZHV1IwcjBTVjliVkVkbUp4aDV1LW8tZVVlV25QcnJZbUZZcVkxX2pKTnlmUmlRVzh0OWRsTm9nNF9FNUE5ZkhLVG1KVzZRZ2ZhTVlxOEdUcG5sZVFPN0x4ZXJINDQxeFdLbUszbUpTZGNCaHB2akFSVWcwcXp5c0RkUklzdU9PNFM3SlRfb1hWamhfbElQLXJpbW9fXzdaTmRFUWxOanhUT042bGtILUIzQQ?oc=5" target="_blank" rel="noopener">Exchange4Media ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#F06292"><div class="type"><small>Buzzincontent</small><b>Social, creators &amp; culture</b></div></div>
+  <div class="body">
+    <h3>Ranveer Allahbadia Announces Engagement to Juhi Bhatt in Finland</h3>
+    <p>Indian content creator and podcaster Ranveer Allahbadia has announced his engagement to Juhi Bhatt. The proposal and announcement took place under the Northern Lights in Finland.</p><p>The personal announcement highlights a notable milestone for one of India&#x27;s prominent social media personalities, generating widespread interest across creator culture networks.</p>
+    <div class="why"><b>Why it matters</b>Creator milestones often drive massive organic engagement and cultural conversations that resonate deeply with audiences. Marketers should track creator lifestyle evolutions to identify authentic, life-stage-relevant collaboration opportunities.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxQaWlDdUgzNWpBYW1yNkE3YVY0clpNdy1UT3ZQSXY5X1Q0RzQxSlNYa3RsdkdET0dpS1EyTHRiSkNnTUliV1ZKU21Ra19xaFFDTm9mVTI1dlJ3M09mNmRrdVRjaC1iMnBkel9UazV6cDBRQk9tQ2hXT0laRzYyTHcydl9pNUo0UTNVNTYxUlRCamNFQllXOG5Uc0tCTzJWaXI3eWYyUjRNck5xT2U5YkZ1dWNwY2E4QnNoVG1FUzJMbGp0MDhaRkJB0gHHAUFVX3lxTFBpaUN1SDM1akFhbXI2QTdhVjRyWk13LVRPdlBJdjlfVDRHNDFKU1hrdGx2R0RPR2lLUTJMdGJKQ2dNSWJXVkpTbVFrX3FoUUNOb2ZVMjV2UnczT2Y2ZGt1VGNoLWIycGR6X1RrNXpwMFFCT21DaFdPSVpHNjJMdzJ2X2k1SjRRM1U1NjFSVEJqY0VCWVc4blRzS0JPMlZpcjd5ZjJSNE1yTnFPZTliRnV1Y3BjYThCc2hUbUVTMkxsanQwOFpGQkE?oc=5" target="_blank" rel="noopener">Buzzincontent ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>ET BrandEquity</small><b>Blinkit</b></div><img class="photo" src="https://etimg.etb2bimg.com/thumb/msid-136937543,imgsize-61048,width-1200,height=627,overlay-etbrandequity,resizemode-75/marketing/etbe-2026-in-review-the-year-q-comm-faced-its-reality-check.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>ETBE 2026 in Review: The year quick commerce faced its reality check</h3>
+    <p>Quick commerce has rapidly transformed India&#x27;s digital commerce landscape, evolving from a grocery delivery service into a vital sales and discovery platform for brands. Platforms like Blinkit, Zepto, and Swiggy Instamart expanded aggressively into new categories, while e-commerce giants Amazon and Flipkart stepped up their presence in the segment.</p><p>However, 2026 marked a strategic shift as the industry pivoted from pure expansion to balancing growth with profitability. Blinkit strengthened its position by turning positive on an adjusted EBITDA basis, while Swiggy&#x27;s Instamart faced widening losses that triggered a review of its expansion strategy. Zepto also put its IPO plans on hold to focus on unit economics, reducing discounts, and lowering delivery costs.</p><p>The sector also saw major leadership shuffles, including Kalyan Krishnamurthy stepping down as Flipkart Group CEO and Nandita Sinha taking over at Instamart. With Amazon and Flipkart scaling their respective quick-commerce offerings, the battleground expanded significantly.</p><p>Moving forward, the industry is entering a phase of operational maturity. Players are under pressure to prove that massive scale can translate into sustainable operating economics rather than just aggressive top-line growth.</p>
+    <div class="why"><b>Why it matters</b>Marketers must prepare for a maturing quick-commerce ecosystem where platforms rely less on heavy discounting and more on sustainable unit economics. Brands need to look beyond pure acquisition and focus on deep integration as these platforms evolve into core discovery channels.</div>
+    <a class="src" href="https://brandequity.economictimes.indiatimes.com/news/marketing/etbe-2026-in-review-the-year-q-comm-faced-its-reality-check/136937543" target="_blank" rel="noopener">ET BrandEquity ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>BW Marketing World</small><b>Blinkit</b></div></div>
+  <div class="body">
+    <h3>Blinkit closes in on DMart as quick commerce challenges traditional retail</h3>
+    <p>Blinkit is rapidly closing the gap with established traditional retail giant DMart. This shift highlights how quick commerce platforms are fundamentally altering consumer shopping habits and challenging legacy retail models in India.</p>
+    <div class="why"><b>Why it matters</b>Brands must recognize that quick commerce is no longer just an alternative channel for convenience, but a direct threat to traditional retail. Marketers need to align their distribution and channel strategies with the rapid growth of these hyper-fast platforms.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivwFBVV95cUxPQkk0SmNacGRZOERyYW0zNkt3QXZHNUhMMGZjOGZzZGFCZWFlQnlVQ2FjeHVjbDcyY3JLcWo1ODZrd1NqQkdaN0hHY29zTEk2MW45UzZSSlJWSGd3bXdlZDNRb29oSktPTEtNQkJtQmJCV2l5XzJ3S3VnNGpXdDRhd2hhOEM2eHBLSmxoWlM0LVdEb3V0U1RaQTJSb2psa2tHYzY5RUxhU3IwRmNray1ObGU0YkxTQ1d0NFpyelB6NA?oc=5" target="_blank" rel="noopener">BW Marketing World ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Storyboard18</small><b>Zepto</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=zeptonow.com&amp;sz=256" alt="Zepto" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Zepto</em></div></div>
+  <div class="body">
+    <h3>Google integrates Zepto, Swiggy Instamart, and BigBasket into Gemini and AI Search</h3>
+    <p>Google has integrated eight apps, including quick commerce players Zepto and Swiggy Instamart along with BigBasket, into Gemini and AI Search. This integration brings quick commerce platforms directly into conversational AI search experiences.</p><p>As consumers increasingly use AI tools for daily queries and shopping tasks, this move provides these delivery platforms with a powerful new discovery channel.</p>
+    <div class="why"><b>Why it matters</b>AI-driven search integration changes how consumers discover and buy everyday items, making platform visibility critical. Performance and brand marketers must optimize their product listings and digital presence for AI search engines.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT1RKT2w5a082YV9YQ1NMZEFEclh2bENJLWhGNmV3NmJiOGFCX0Jhc1BlUC1Tc29acTRLWHJvMTZqMlNIV1FaNlN6M2JGOXJoeEpfdkxucGpyV2xjc0Y1YkJPcHBOSzRCWk8zZURCd2FTcEUxcVNxbUVtTUVITi1GaE1qa2J6YVEwSjkxTlBKdDVhZDVnc2sxa2RTSkZnMUVIT2VBc1RYVHNBLUhpbjRSRXZhaW1EaUo0SzNHUzFxWTAyZ9IBxwFBVV95cUxPa0VzMVRSSS1nbDVRYm1IMGJCR0pfWWZ4NWZWZ05Xa1Z2MkxrSHNLTEF5N3ZUazRPQlB5YVpWODMyVGZzS0JDNDI4ODhOZ3JpSG1FeDZWcEQ5by0zQ1gzTUZwaC1HWW1RWG5tWkM1Z3V0R1FIQWU2UkxrZGFiR09iMzlySlhnVFNiRUh6QnBkc3hTc1JYbVRVd2dxN0p6OTRrY3MyOWYxVVZwZGxoeGVGNDQtR0kwNVU4OEF4ajB1VFFKNWNPTnBr?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-23.html">Today</a><a href="2026-12-22.html">Tue, 22 Dec</a><a href="2026-12-21.html">Mon, 21 Dec</a><a href="2026-12-20.html">Sun, 20 Dec</a><a href="2026-12-19.html">Sat, 19 Dec</a><a href="2026-12-18.html">Fri, 18 Dec</a><a href="2026-12-17.html">Thu, 17 Dec</a><a href="2026-12-16.html">Wed, 16 Dec</a><a href="2026-12-14.html">Mon, 14 Dec</a><a href="2026-12-13.html">Sun, 13 Dec</a><a href="2026-12-12.html">Sat, 12 Dec</a><a href="2026-12-10.html">Thu, 10 Dec</a><a href="2026-12-09.html">Wed, 09 Dec</a><a href="2026-12-06.html">Sun, 06 Dec</a><a href="2026-12-05.html">Sat, 05 Dec</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a><a href="2026-11-29.html">Sun, 29 Nov</a><a href="2026-11-28.html">Sat, 28 Nov</a></div>
+  </section>
+  <footer>Updated 23 Dec 2026, 11:54 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
