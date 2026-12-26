@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFE4EE">
+<title>The Marketing Edit · Saturday, 26 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF5F8; --card:#FFFFFF; --ink:#3A1430; --muted:#8A5A78; --line:#F7D3E1;
+  --rose:#E8457C; --blush:#FFE4EE; --soft:#FFF0F5; --shadow:0 10px 30px -18px rgba(194,24,91,.35);
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1C0E18; --card:#28141F; --ink:#FBE8F1; --muted:#C99AB4; --line:#44243A;
+  --blush:#3A1B2F; --soft:#2F1727; --shadow:0 10px 30px -18px rgba(0,0,0,.6);
+}}
+*{box-sizing:border-box}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);
+  background-image:radial-gradient(circle at 15% 0%,var(--blush) 0,transparent 40%),radial-gradient(circle at 90% 10%,var(--blush) 0,transparent 35%);
+  background-repeat:no-repeat}
+.wrap{max-width:1040px;margin:auto;padding:36px 20px 70px}
+a{color:inherit}
+
+/* masthead */
+header{text-align:center;margin-bottom:30px}
+.kicker{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--rose);font-weight:700;margin:0}
+h1{font:italic 600 clamp(40px,8vw,72px)/1.05 var(--serif);margin:10px 0 8px;letter-spacing:-.01em}
+.date{color:var(--muted);margin:0}
+.date b{color:var(--rose);font-weight:500}
+.byline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;margin:14px 0 4px;font-size:15px;color:var(--muted)}
+.byline b{color:var(--ink);font-weight:700}
+.byline em{font:italic 600 17px var(--serif);color:var(--rose)}
+.social{display:inline-flex;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 13px 6px 9px;transition:.15s}
+.social a:hover{border-color:var(--rose);color:var(--rose);transform:translateY(-1px)}
+.social svg{width:18px;height:18px;flex:none}
+.flourish{color:var(--rose);letter-spacing:.6em;margin-top:12px;font-size:14px}
+
+/* top cards */
+.top{display:grid;grid-template-columns:1.6fr 1fr;gap:18px;margin-bottom:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 26px;box-shadow:var(--shadow)}
+.card h2{font:600 22px var(--serif);margin:0 0 12px}
+.big{list-style:none;margin:0;padding:0;counter-reset:n}
+.big li{counter-increment:n;position:relative;padding:0 0 14px 44px;font:500 17px/1.5 var(--serif)}
+.big li::before{content:counter(n);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--blush);color:var(--rose);font:700 14px/30px var(--sans);text-align:center}
+.tip{background:linear-gradient(140deg,#FFD6E5,#FFC1D8 55%,#F9A8C9);color:#4A1033;border:0}
+.tip h2{color:#4A1033}
+.tip p{margin:0;font-size:16px}
+@media (prefers-color-scheme:dark){.tip{background:linear-gradient(140deg,#5A2045,#7A2858);color:#FFE4EE}.tip h2{color:#FFE4EE}}
+
+/* chips */
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 0;margin-bottom:6px;
+  background:var(--bg);scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{--c:var(--rose);flex:none;font:500 14px var(--sans);color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer;transition:.15s}
+.chip span{color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--c)}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff}.chip.on span{color:#ffffffd0}
+.chip:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+
+/* sections */
+.cat{margin-top:38px}
+.cat>h2{display:flex;align-items:center;gap:12px;font:600 28px var(--serif);margin:0 0 16px}
+.cat>h2 i{font-style:normal;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:var(--blush);font-size:22px}
+.story{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column}
+.story.featured{display:grid;grid-template-columns:1fr 1.15fr;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;
+  background:radial-gradient(circle at 25% 20%,#ffffff99 0,transparent 45%),linear-gradient(135deg,var(--blush),color-mix(in srgb,var(--c) 45%,var(--blush)))}
+.featured .media{aspect-ratio:auto;min-height:100%}
+.media .type{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px;color:#4A1033}
+.media .type small{font:700 11px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.media .type b{font:italic 600 clamp(24px,3vw,34px)/1.1 var(--serif);margin-top:4px}
+.media .logo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:inherit}
+.media .tile{width:38%;max-width:150px;aspect-ratio:1;background:#fff;border-radius:28px;display:grid;place-items:center;
+  box-shadow:0 14px 34px -14px rgba(194,24,91,.45)}
+.media .tile img{width:62%;height:62%;object-fit:contain}
+.media .logo em{font:italic 600 20px var(--serif);color:#4A1033;font-style:italic}
+.media .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (prefers-color-scheme:dark){.media .type,.media .logo em{color:#FFE4EE}}
+.body{padding:22px 24px 24px}
+.story h3{font:600 22px/1.3 var(--serif);margin:0 0 12px}
+.featured h3{font-size:27px}
+.story p{margin:0 0 12px;color:var(--ink)}
+.why{background:var(--soft);border-left:3px solid var(--c);border-radius:12px;padding:12px 14px;margin:14px 0 12px;font-size:15px}
+.why b{display:block;color:var(--c);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.src{font-size:14px;color:var(--muted);text-decoration:none}
+.src:hover{color:var(--rose)}
+
+/* archive */
+.archive{margin-top:50px;text-align:center}
+.archive h2{font:italic 600 24px var(--serif);margin:0 0 14px}
+.days{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.days a{text-decoration:none;font-size:14px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.days a:hover{border-color:var(--rose);color:var(--rose)}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:34px}
+
+@media (max-width:760px){
+  .top{grid-template-columns:1fr}
+  .story.featured{grid-template-columns:1fr}
+  .featured .media{aspect-ratio:16/10}
+  .featured h3{font-size:23px}
+  .wrap{padding-top:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Your daily marketing briefing</p>
+    <h1>The Marketing Edit</h1>
+    <p class="date">Saturday, 26 December 2026 · <b>24 stories</b></p>
+    <div class="byline">
+      <span>Curated by <em>GenZMarketer</em> · <b>Anshika Sharma</b></span>
+      <span class="social">
+        <a href="https://www.instagram.com/genzmarketer_/" target="_blank" rel="noopener" aria-label="Instagram: genzmarketer_">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect x="2" y="2" width="20" height="20" rx="6" fill="url(#ig)"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="#fff" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="#fff"/></svg>
+          Instagram
+        </a>
+        <a href="https://www.linkedin.com/in/anshxka02/" target="_blank" rel="noopener" aria-label="LinkedIn: Anshika Sharma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="4" fill="#0A66C2"/><rect x="6" y="10" width="2.6" height="8" fill="#fff"/><circle cx="7.3" cy="7" r="1.5" fill="#fff"/><path d="M11 10h2.5v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 3 1.4 3 3.6V18h-2.6v-4.1c0-1-.3-1.8-1.4-1.8s-1.7.8-1.7 1.9V18H11z" fill="#fff"/></svg>
+          LinkedIn
+        </a>
+      </span>
+    </div>
+    <div class="flourish">✿ ✿ ✿</div>
+  </header>
+
+  <div class="top">
+    <div class="card">
+      <h2>Today's big picture</h2>
+      <ol class="big"><li>Indian retail and consumer brands are aggressively leveraging celebrity endorsements, cultural moments like Christmas, and quick-commerce platforms to capture shifting wallet shares amid complex value trade-offs. At the same time, performance marketers face a tightening regulatory and data landscape, marked by new e-commerce rules, upcoming DPDP Act enforcement, and Meta&#x27;s introduction of 90-day cookies. Furthermore, rapid advancements in AI—ranging from campaign creation to reviving shelved projects—are colliding with a broader media shift toward retail media networks and connected TV as brands seek measurable efficiency.</li><li>Concurrently, digital-first and D2C ecosystems are maturing rapidly, evidenced by PhonePe reaching profitability, Unilever Ventures backing fragrance brand Mainrōse, and platforms like Zepto releasing detailed search and consumption insights. This is forcing a delicate balance between performance-driven retail media investments and experiential brand-building.</li><li>Globally and macroeconomically, tightening liquidity, inflation, and shifting manufacturing dynamics—such as the lab-grown diamond strain—are prompting brands to prioritize real-world consumer experiences and resilient local strategies. Marketers must navigate this dual pressure of immediate digital conversion via quick-commerce and long-term brand equity amid evolving compliance frameworks.</li></ol>
+    </div>
+    <div class="card tip">
+      <h2>💡 Tip of the day</h2>
+      <p>Audit your brand&#x27;s readiness for upcoming regulatory shifts—specifically Meta&#x27;s 90-day cookie change and the impending DPDP Act enforcement—while testing AI tools to efficiently repurpose previously shelved creative assets for upcoming quick-commerce micro-moments.</p>
+    </div>
+  </div>
+
+  <nav><button class="chip on" data-cat="all">All <span>24</span></button><button class="chip" data-cat="campaigns_brands" style="--c:#E8457C">💄 Campaigns &amp; brand news <span>3</span></button><button class="chip" data-cat="ad_media" style="--c:#D63384">📺 Advertising &amp; media spend <span>3</span></button><button class="chip" data-cat="ai_martech" style="--c:#B84DB8">✨ AI in marketing &amp; martech <span>3</span></button><button class="chip" data-cat="ecom_qcom" style="--c:#E57373">🛍️ E-commerce, D2C &amp; quick commerce <span>3</span></button><button class="chip" data-cat="startups_fintech" style="--c:#C2185B">🚀 Startups, founders &amp; fintech <span>3</span></button><button class="chip" data-cat="consumer" style="--c:#EC6FA0">💗 Consumer behaviour &amp; trends <span>3</span></button><button class="chip" data-cat="global_economy" style="--c:#9C4F7E">🌍 Global marketing &amp; economy <span>3</span></button><button class="chip" data-cat="regulation" style="--c:#8E5A8A">⚖️ Regulation &amp; policy <span>3</span></button></nav>
+  <main><section class="cat" data-cat="campaigns_brands" style="--c:#E8457C">
+  <h2><i>💄</i>Campaigns &amp; brand news</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Adgully</small><b>Philips</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=philips.co.in&amp;sz=256" alt="Philips" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Philips</em></div></div>
+  <div class="body">
+    <h3>Philips Wires and Cables Names Rahul Dravid as Brand Ambassador in India</h3>
+    <p>Philips Wires and Cables has brought on former Indian cricket captain and head coach Rahul Dravid as its brand ambassador in India.</p><p>The association will see Dravid front promotional efforts and brand communication for the company&#x27;s wires and cables portfolio across the country.</p>
+    <div class="why"><b>Why it matters</b>Partnering with a figure known for reliability and integrity helps utility and infrastructure brands reinforce trust and safety among consumers. For marketers, Dravid remains a preferred choice to anchor categories where dependability is the primary selling proposition.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMirwFBVV95cUxOSWp4VzgtT0dVOXVMNEJsaTdXbjhvbDJOUFhqcDhoUjFITmVuOXBtOTd2SjBXWHNVeUhXdTZpSFlVOEhNbTAzZ0s2TGpTNWNacXBxUkFGS0NwMDJNSV9DTVF3cEdtM0NnSjZ4R3Q5aFRXQU5od3hiQVg2aFFrRnpJZ0Z6VkZOY3NNMjc4SVYxb2YtSkQxcC1kLVpWRTNUZ2lSdE91MzZjbHpyMzFUUzlv?oc=5" target="_blank" rel="noopener">Adgully ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>Storyboard18</small><b>redBus</b></div></div>
+  <div class="body">
+    <h3>redBus Debuts &#x27;Everyone’s Christmas&#x27; Campaign Celebrating Diverse Festive Traditions</h3>
+    <p>Online ticketing platform redBus has rolled out its latest seasonal campaign, titled ‘Everyone’s Christmas’. The campaign focuses on highlighting and celebrating the diverse festive traditions observed across India during the year-end holiday period.</p><p>The initiative aims to connect with holiday travelers by showcasing regional nuances and bringing forward the shared cultural spirit of Christmas travel nationwide.</p>
+    <div class="why"><b>Why it matters</b>Festive travel platforms benefit from cultural storytelling that highlights inclusivity and regional traditions ahead of year-end mobility surges. For performance and brand teams, tying seasonal demand to emotionally resonant narratives aids customer recall during peak booking windows.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxPb3BzYjBhRDAySTNFWk80WVA1VDRYTnpxZHdkRU45VEliUmducjVpcjJCTl8xNkwwb1R1VVdHcV9LTkJfVExPUHdKU0ZKY29vSGFwdkFNWWU5dF9GOWltazBFRkVJaE5EV2ZSTWlHeVhnX1FoWEp2UDNZaDZRLUhkR0pjak82WFcxejFCX3ZnRk01dmxOb2JvdUhpczlDalFrMnQ3ZU5WY3NPQlFtZGlzd3d6WEpRaW15UFRTUVJoNW52N290cXF0bnJaQWQzd1pYaXZGa3JmcFB3Rk9NWjJlUdIB5gFBVV95cUxPREJwS0gzaVVJZnJjLXRyYkZ4UlZNbFFBUm9Eak82YVBLYll3amhEdzM5d1A5cVNUZldIRm9SR1hldEMxdnplSzVnQU9qZl9td2VHNHJBUUFsMnF1TVhvLXlUeGptTTFTbDhSYUxXb1ZjcGlBVFpSalBzU3ppWXU1LVJSSTZWTVRfQ3FmY3N4MUJuMXIyanFvQWl3RldhMkdzTDNsQ21BcUxSbEZUNlpEYnkzRE95ZGRNRnlFOWdvTTFtQkFURUM0dEZoTW1sVEJ0WUdKc21lNktGNHNDRFFoYkdOdmhvQQ?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E8457C"><div class="type"><small>bestmediainfo.com</small><b>Campaigns &amp; brand news</b></div></div>
+  <div class="body">
+    <h3>Weekly Campaign Roundup Features Tie-Ins With Shah Rukh Khan, Hrithik Roshan, and Wonderla</h3>
+    <p>BestMediaInfo has spotlighted its top advertising picks in the &#x27;Super 7 ads&#x27; feature, highlighting recent standout creative work across Indian brands. The showcase features high-profile tie-ins with Shah Rukh Khan’s upcoming project &#x27;KING&#x27; for jewelry brand Candere and insurer Zuno.</p><p>The weekly roundup also features new advertising efforts starring Hrithik Roshan, alongside amusement park operator Wonderla&#x27;s holiday-themed &#x27;Majaa Claus&#x27; campaign.</p>
+    <div class="why"><b>Why it matters</b>Leveraging upcoming film projects and marquee stars continues to be a go-to playbook for brands seeking instant cultural relevance and mass visibility. For marketers, strategic movie tie-ins offer a cost-effective way to ride pre-release excitement without bearing the full cost of independent celebrity endorsements.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi5gFBVV95cUxQemx1aU1rV0Q1ZTdicmV4bEpWbW9RQ1Rva0Z6TkVSdTBucWxPQ1k4LUFIY0RYMWxmZ1hYSGt1TFNIdE1CSXpuMGUyR3hrU3Q3RVJWRkh5cDUtN0tnQVEzRy1ocU9DSnUxZzgwVDVfVnZnTWpXTnNZMGUwX2ZVcUV5LXU1aUgyYzM3UmY0RjJpTWtyRDVhdXJrMVBQMkE1Y2VoWGZGY1lmM3BDUElJUll5LWhGZzhKbzJHU3I3XzVvZzA4czFBT1pMSW1jSVhrcVpRUzJDa0ozTk9zMXBoTXdEaEVnTzVndw?oc=5" target="_blank" rel="noopener">bestmediainfo.com ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ad_media" style="--c:#D63384">
+  <h2><i>📺</i>Advertising &amp; media spend</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#D63384"><div class="type"><small>Digiday</small><b>Walmart</b></div><img class="photo" src="https://digiday.com/wp-content/uploads/sites/3/2024/11/walmart-commerce-digiday.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Walmart Expands CTV and Ad Tech Arsenal to Challenge Amazon&#x27;s Retail Media Dominance</h3>
+    <p>Walmart is accelerating its pursuit of Amazon in the retail media sector, solidifying its rank as the second-largest U.S. retail media network according to WARC. While Amazon maintains a massive lead with $68 billion in annual ad revenue, Walmart&#x27;s advertising footprint is expanding rapidly. Global ad spend with Walmart reached $6.4 billion this fiscal year, up 46% year-on-year, with U.S. ad spend hitting $6 billion. In its most recent quarter ending October 31, Walmart posted 37% year-over-year growth in U.S. advertising.</p><p>A key driver of this acceleration is Walmart&#x27;s aggressive investment in off-site and connected TV (CTV) capabilities. Following its 2024 acquisition of smart TV manufacturer Vizio, Walmart reportedly paid $1.4 billion over the summer to acquire Vibe.co, a CTV advertising platform. These moves allow Walmart to extend its ad inventory beyond its owned-and-operated digital channels and deliver direct sales attribution through Vizio TV screens.</p><p>The retailer is also experimenting with shoppable entertainment formats. Over the summer, Walmart launched original shoppable TV specials including &quot;Join the Club&quot; and &quot;Backyard Escapes,&quot; reporting that digital sales from &quot;Backyard Escapes&quot; increased 50% year-over-year. As agencies report allocating faster-growing budgets to Walmart, the company is positioning its integrated hardware and ad-tech stack to capture larger brand and performance media commitments.</p>
+    <div class="why"><b>Why it matters</b>Walmart&#x27;s integration of Vizio and Vibe.co gives performance and brand marketers a viable, closed-loop alternative to Amazon&#x27;s retail media ecosystem. Advertisers should assess testing Walmart&#x27;s expanding CTV and shoppable video formats to connect upper-funnel streaming viewership with measurable digital sales.</div>
+    <a class="src" href="https://digiday.com/marketing/as-amazon-towers-over-retail-media-walmart-is-closing-in-with-a-bigger-ad-tech-arsenal-for-2027/?utm_campaign=digidaydis&amp;utm_medium=rss&amp;utm_source=general-rss" target="_blank" rel="noopener">Digiday ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>MarkHub24</small><b>Advertising &amp; media spend</b></div></div>
+  <div class="body">
+    <h3>Advertisers Reallocate Budgets Toward Retail Media and AI Conversations</h3>
+    <p>Advertisers are shifting portions of their media investments toward artificial intelligence conversations and retail media networks.</p><p>The shift points to increasing advertiser prioritization of commerce-adjacent media channels and interactive conversational AI environments.</p>
+    <div class="why"><b>Why it matters</b>Brands are moving capital toward channels that offer direct customer interaction and closer proximity to point-of-sale transactions. Marketers should review their budget allocations to ensure they are adequately exploring emerging conversational AI formats alongside established retail networks.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMingFBVV95cUxOVFVTYUhSRkVGTU1JYnRXWU5XZmV2eHdSQzR1eUhLX2Y4RjRFZ2pfY2ZfY3JBOHF4WHZvZ1NkVVBaVjFnSndqS3JMYXpCUXJFd0pLZDEwSVJDczAtSHl1Nk1PbmVqZ0xMU0FnNGtiTnZYQjdXNm5ONDNtdU05QjJtdl9hV1lyWkZ4RjdWcTBjWGVwb2RpUEtJQ1VITWVRUQ?oc=5" target="_blank" rel="noopener">MarkHub24 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#D63384"><div class="type"><small>https://www.thekeyword.co/</small><b>Meta</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=256" alt="Meta" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Meta</em></div></div>
+  <div class="body">
+    <h3>Meta Launches 90-Day Cookie to Boost Customer Event Matching</h3>
+    <p>Meta has introduced a 90-day cookie designed to match more customer events across its advertising platform.</p><p>The expanded window provides advertisers with longer-term data tracking to associate user actions and conversions with their campaigns.</p>
+    <div class="why"><b>Why it matters</b>An extended 90-day cookie allows performance marketers to capture longer conversion cycles and improve event match quality across Meta campaigns. Teams should verify their pixel and conversion API configurations to leverage the broader attribution window.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMibEFVX3lxTE1TbHFxY1gxNjdIaXh0VEppbnNNZFNRMnRmU0RlQ3VOYWxFQnBEeVhUazVpSnZlUzdiRW80M0stTVhNSGpGU01OZkRZdE9MWmRXNkxOaGNMeWx5bTFJbDFXdnQ1MEU0a2pWb0lhZw?oc=5" target="_blank" rel="noopener">https://www.thekeyword.co/ ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ai_martech" style="--c:#B84DB8">
+  <h2><i>✨</i>AI in marketing &amp; martech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>WeRSM</small><b>Google</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=google.com&amp;sz=256" alt="Google" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Google</em></div></div>
+  <div class="body">
+    <h3>Clarifying Google&#x27;s AI-Agent Policy Across Google Ads</h3>
+    <p>Google has clarified its approach toward artificial intelligence agents, noting that its current guidelines do not represent a blanket ban across the Google Ads ecosystem. As automation tools become increasingly prevalent in campaign setup, targeting, and management, questions have emerged about how ad platforms will regulate autonomous agents operating on their networks.</p><p>The clarification signals that while Google maintains specific policy safeguards and behavioral requirements for ad accounts, automated and AI-driven agents are not entirely excluded from interacting with Google Ads infrastructure.</p>
+    <div class="why"><b>Why it matters</b>Performance marketers can continue exploring AI-assisted campaign workflows on Google without immediate fear of a total platform lockout. Staying closely aligned with platform terms of service will be essential as ad networks gradually refine operational limits for autonomous agents.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1MSUQwZl9fbnpWMTVXX3lONHYtZ1IxSzVGMUpUZEp0RU1WSEVqblRtLTFsNnhUTElNYlRHOTlGQVFITG51Nkt1NVJhWXZnQlNpc1R3Vl9nb2w0UXNYQ0RLLThRQmRScXl2bVJJeTBIR0kwd1hyeEtr?oc=5" target="_blank" rel="noopener">WeRSM ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>Agency Reporter</small><b>OpenAI</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=openai.com&amp;sz=256" alt="OpenAI" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>OpenAI</em></div></div>
+  <div class="body">
+    <h3>Rapid AI Campaign Creation Highlights Readiness Gaps for Brands</h3>
+    <p>Generative AI solutions like ChatGPT continue to advertise the ability to construct complete marketing campaigns in mere minutes, yet industry findings indicate that most brands are not adequately prepared to capitalize on this speed. While AI engines can quickly output ad copy, concepts, and targeting parameters, organizations frequently struggle with internal integration.</p><p>The readiness gap stems from traditional enterprise hurdles, including slow review cycles, undefined brand safety standards, and fragmented data architectures. Consequently, the rapid generation capabilities of AI often stall when confronted with conventional brand governance and execution layers.</p>
+    <div class="why"><b>Why it matters</b>Adopting generative AI requires streamlining internal approvals and organizational workflows rather than simply acquiring tool access. Until brand governance matches the pace of generative engines, the promise of minute-fast campaigns will remain bottlenecked by internal bureaucracy.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5rV3dlNGQteER1eEtZWDVVTnllQkV0emkySVhtS1NLM2tibFRIbVJzb3VLc3VxTFBwWUdDd0NqSUw3MV92eU5YcWNrb2dZMDh1MVFzbWlqWmlIWWljcWVOYWRGb2dyclNqMXRzd2hHZ1JYM1VI?oc=5" target="_blank" rel="noopener">Agency Reporter ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#B84DB8"><div class="type"><small>CTech</small><b>AI in marketing &amp; martech</b></div></div>
+  <div class="body">
+    <h3>AI Emerges as a Tool to Revive Previously Shelved Campaigns</h3>
+    <p>Artificial intelligence is creating new avenues for brands to revisit discarded concepts and give previously shelved marketing campaigns a second chance. Creative concepts and assets that were once abandoned due to budget limitations, technical hurdles, or shifting timelines can now be restructured and refreshed using modern AI toolsets.</p><p>By applying automated generation, asset resizing, and creative adaptation, teams are able to mine their archives and deploy legacy strategic ideas into active market formats at significantly reduced marginal costs.</p>
+    <div class="why"><b>Why it matters</b>Marketers can treat their creative archives as dormant assets that AI can rapidly adapt for modern channels at minimal cost. This offers an efficient way to unlock past investments and test fresh variations without building concepts from ground zero.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCMzIyZ3VhU3czNE9SdHFnSkplQW1BWGpiYXdNb244YjFrYnR5S1Y1MW8xZTl6N0UzenlWeDRITHZ5WnBmU3l2YVBSbkRsNmdUSVpYeVMxMUdBcjM3bzJiNkl2WUZ2bDg?oc=5" target="_blank" rel="noopener">CTech ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="ecom_qcom" style="--c:#E57373">
+  <h2><i>🛍️</i>E-commerce, D2C &amp; quick commerce</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#E57373"><div class="type"><small>The Economic Times</small><b>E-commerce, D2C &amp; quick commerce</b></div></div>
+  <div class="body">
+    <h3>Quick Commerce Platforms See Surge in Christmas Sales Driven by Gifting and Seasonal Treats</h3>
+    <p>Quick commerce platforms have recorded strong momentum during the Christmas season, with sales primarily driven by demand for Secret Santa gifts and seasonal holiday treats.</p><p>As shoppers increasingly rely on instant delivery for holiday preparations and last-minute celebrations, quick commerce channels are effectively capturing festive impulse purchases.</p>
+    <div class="why"><b>Why it matters</b>For brand marketers, integrating festive gifting SKUs into quick commerce channels is vital as consumer habits shift toward on-demand holiday shopping. Winning these micro-moments requires ensuring immediate product discoverability and availability during key seasonal windows.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNLXRCenhkT3B5Y1dPUmRxal9RNXJMYnNTR19RUmhaRGlpczdNWnJBc2dYNzZZeGg4dmIyRFItM2NKQ0VQU0h6bXdIXzRENVV2WTNxTG45dGdXMnRUR1BRRWZnWXRBSTlZNkZLU2lBMGdLS0RvcUN5ZlY2YTVEcFVuTmFEbklPZzB5QkFTNExhRnU2TnlqMEZpUVV5RjZDNHE0eXN6LXVlYnZNTi1qdDJpNHJvVURDdTlxOHVzTGRZZEJOYnNvUU5HTzBHb1dTaURabkHSAdcBQVVfeXFMTjJSWkJMRTREOV81SE5SOTk3d1A0QjBtY1BOWUdxWm9wUEhPVnhJMEV0UWp1c1poaDFFTjFNUlZHaFNBUms2M2VpVFFTTXFuSGlpS29mc0Ftb3BMNzFWT1NhTUphSDFKTmlzUnRPRnk1Zl9jdTItOExiQ0VhUHc5NjkwczlvRXRoY2hnN1ZST3BPOElNRWVrUWV3VWJoM21WNE1UNF9fV2UzWXlSM213bFBBWDZUN29wN3JEelJYaHNvUlpSVTUyQ3lSOGJhb2J1V2RBZ2I3UUU?oc=5" target="_blank" rel="noopener">The Economic Times ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Indian Television Dot Com</small><b>Zepto</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=zeptonow.com&amp;sz=256" alt="Zepto" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Zepto</em></div></div>
+  <div class="body">
+    <h3>Zepto Unpacked 2026 Highlights Search Trends and Regional Cravings</h3>
+    <p>Quick commerce platform Zepto has rolled out its &#x27;Zepto Unpacked 2026&#x27; report, revealing notable consumer habits and quirks over the past year. Among the most unusual search trends, the platform logged 44,000 searches for petrol from users testing the limits of rapid delivery.</p><p>The annual trend report also captured distinct consumer patterns across time and geography, ranging from late-night orders for midnight candles to a pronounced surge in demand for kulchas across Delhi.</p>
+    <div class="why"><b>Why it matters</b>Annual platform data provides marketers with unique behavioral signals about how consumers treat quick commerce as an all-purpose utility for both emergencies and comfort cravings. Understanding these hyper-local and time-specific patterns helps brands optimize contextual media and promotional timing.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitwFBVV95cUxONmlVTlFKXzJpRDQ2Zy04d2xVaTFIazg1azVxcTNMOFVtRkp3ZjRDanR4UVNRQlUyNUZDbTlWMFhTdjNhbjI1TnFwYzVZNUc1ODZNRDBrWmQwVkFUQVROMGZlVlVFVzhBMjdVQWhSYkI5MHlBbDFVaVhaa2h1QmRrMzJ2QURZX2ZuRmtFRjhZRXlBdVhWREFPNmZ6MDlNT0hjV2kyblhIU1pRam5CbV9NUWdDdUlWdjA?oc=5" target="_blank" rel="noopener">Indian Television Dot Com ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#E57373"><div class="type"><small>Indian Retailer</small><b>Nykaa</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=nykaa.com&amp;sz=256" alt="Nykaa" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Nykaa</em></div></div>
+  <div class="body">
+    <h3>Nykaa Sells Over 200 Million Beauty Products in 2026</h3>
+    <p>Omnichannel beauty retailer Nykaa reached a significant scale milestone in 2026, selling more than 200 million beauty products over the course of the year.</p><p>The high volume reflects steady consumer demand within India&#x27;s beauty and personal care category, underscoring Nykaa&#x27;s position as a dominant retail destination for beauty shoppers.</p>
+    <div class="why"><b>Why it matters</b>The milestone demonstrates the continuing appetite for beauty products through specialized vertical platforms in India. For brand marketers, maintaining strong distribution and prominent shelf space on Nykaa remains essential for capturing category demand.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMihwFBVV95cUxNU0N1V2xsOGdDbGFuemE0MDNHX0JEV181M2RiT0hoNU9TQ0NHaFozUTBQN09jRFVCVTY0c3lfRERqc2VBTmprZG9nbjJzOVJlQm1KanFwMkpUSUpfNFhtYkQwUzVNNjE2ajFuUG9ZdE1IRjk0VHhNbmpmekZSS3NmWG0zaTNYRFE?oc=5" target="_blank" rel="noopener">Indian Retailer ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="startups_fintech" style="--c:#C2185B">
+  <h2><i>🚀</i>Startups, founders &amp; fintech</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>YourStory.com</small><b>PhonePe</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=phonepe.com&amp;sz=256" alt="PhonePe" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>PhonePe</em></div></div>
+  <div class="body">
+    <h3>PhonePe Reaches Profitability Powered by Everyday Transactions</h3>
+    <p>Digital payments major PhonePe has turned everyday payment transactions into its first profit, according to a report by YourStory. The milestone marks a major operational turning point for the fintech platform as it scales across India&#x27;s merchant and consumer base.</p><p>While detailed financial figures were not disclosed in the report snippet, the development reflects an increasing focus among mature fintech firms on monetizing high-frequency payments and driving bottom-line sustainability.</p>
+    <div class="why"><b>Why it matters</b>For marketers, PhonePe’s profitability underscores how high-frequency utility apps can convert massive consumer transaction volumes into sustainable business models. As payment platforms focus on monetization, brands should watch for expanding ad inventories and merchant engagement opportunities across these payment ecosystems.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiggFBVV95cUxOYi1ITl9LSi1xWVBYU1JvUkhkZVVCdXJQYTlNQmR1RENNMW1wZGxoNVJlZmtuZXJjODFyemhrbGc4bjdoM0V1a3d1Z2JUS3duZHU0enJadnY3dkY1OEx1OXJTX3RfWkwwWjBnOGlsejNScTVrUXE2LWE1cmVkNFNGQ1Zn?oc=5" target="_blank" rel="noopener">YourStory.com ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>Inc42</small><b>Mainrōse</b></div><img class="photo" src="https://inc42.com/cdn-cgi/image/quality=90/https://asset.inc42.com/2026/12/Mainrose-profiling-Social.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>
+  <div class="body">
+    <h3>Unilever Ventures Backs D2C Fragrance Brand Mainrōse with ₹15 Crore Seed Round</h3>
+    <p>Direct-to-consumer fragrance and body care startup Mainrōse has raised ₹15 crore (around $1.6 million) in seed funding from Unilever Ventures. Founded by Gia Bansal and Samraj Bhatia, the brand targets India&#x27;s mass-premium segment, carving a niche between mass-market personal care and high-end luxury perfumes. The startup plans to deploy the capital towards marketing, product development, team expansion, and distribution as it looks to build beyond mists into the bath and body care category.</p><p>Mainrōse currently sells its products solely via its website, with offerings that include an Eau De Mist line featuring a 9% fragrance concentration (priced at ₹899 for 200 ml against an MRP of ₹999), a discovery set at ₹750, and a Layer &amp; Wear set at ₹1,360. Operating for just three months, the founders reported month-on-month revenue growth of 20% and have set a target of ₹180 crore in annual revenue within two years, though baseline revenue figures were not disclosed.</p><p>Bengaluru serves as Mainrōse’s primary market, followed by Mumbai, Delhi, and growing interest from Tier II cities. Fast-paced consumer demand has led to inventory challenges, with the brand selling out twice despite third-party production by Gurugram-based Stella Industries. Looking ahead, Mainrōse is evaluating omni-channel distribution routes across marketplaces, quick commerce platforms, and offline retail, mirroring the expansion trajectory of Unilever Ventures-backed peer Secret Alchemist.</p>
+    <div class="why"><b>Why it matters</b>Mainrōse’s swift seed round highlights how low-barrier discovery sets and fragrance-led routines can effectively hook consumers in the burgeoning mass-premium personal care segment. Performance and brand marketers should observe how direct-to-consumer fragrance brands leverage trial sampling before expanding into broader body care categories and quick commerce channels.</div>
+    <a class="src" href="https://inc42.com/buzz/mainrose-gets-unilever-ventures-backing-to-take-its-fragrance-bet-beyond-mists/" target="_blank" rel="noopener">Inc42 ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#C2185B"><div class="type"><small>The Federal</small><b>Startups, founders &amp; fintech</b></div></div>
+  <div class="body">
+    <h3>RBI Introduces New Rules to Protect Consumers from Failed UPI Transactions</h3>
+    <p>The Reserve Bank of India has implemented new regulatory guidelines designed to protect consumers when money is debited from their bank accounts during failed UPI transactions, according to a report by The Federal.</p><p>The framework addresses friction points in high-volume digital payments by establishing protections for users experiencing failed transaction debits, reinforcing accountability across the payment ecosystem.</p>
+    <div class="why"><b>Why it matters</b>For consumer brands and e-commerce marketers, stronger consumer protections around failed digital transactions reduce checkout drop-offs and alleviate purchase anxiety. A more dependable digital payment infrastructure ultimately preserves customer trust and improves conversion rates at the final stage of the funnel.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMif0FVX3lxTFBETkFURmRlbjlrbUxhdk5pZ3VPenE1YlA5bDdyNVRyZUczYmV1Q2llaFFEWUxzdG5WYnFWazVSTmFxVXF5em5jcUlGOTFGZ3BoLUxJR3N1VW9WX1NVcUM4ZWtrenNtT1ZCV1B4ZkQtdEtOd2J1bGlXcVJSUk9sUzg?oc=5" target="_blank" rel="noopener">The Federal ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="consumer" style="--c:#EC6FA0">
+  <h2><i>💗</i>Consumer behaviour &amp; trends</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>The Economic Times</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Indian Consumer Shopping Trends in 2026 Reflect Complex Value Trade-offs</h3>
+    <p>An analysis by The Economic Times examines how Indian consumers navigated their shopping choices in 2026, tracking behavioral patterns around trading up, trading down, and category trade-offs.</p><p>The findings point to a nuanced consumer mindset where shoppers actively reallocate household budgets, choosing to spend more on specific priority categories while seeking value or trading down in others.</p>
+    <div class="why"><b>Why it matters</b>Marketers must track where their categories sit on the trade-off spectrum to avoid misaligned premiumization or discounting strategies. Understanding what consumers are willing to sacrifice helps brands position their value proposition more effectively.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi2gFBVV95cUxNbVZZYzdGaGc5SWhPR3NvemRvWVZuVDdScEdybS04MUZSaWlPdlZlU3B6bklneElYQndPNVY0a05mX1IzaW5vd3VzS0NYS2hQNHljTTFINVNXYnIyOUduSnpNU1p1VW5XYjBqOUVBcFJYSFBVdWd4SU9EUFZZNlp6dFA1VksxQWJSS1pVWE8yYkN5amJ4LWtlNGlFRVFOeEh6MWRpVnhTZFFEQVhabV9DcVh6RjFDS2p5ZkZuRUdSYnhvSnlPVnBTT2lVSERDTkFJajhlOVNyNXRKZ9IB3wFBVV95cUxQWWVFSkZ3OVFLMW9pTk5WZDd5eTJuOUkya1p4MFhNd0RfcWZqai1GWHZhdWJ6RlIwRDFuOEZ0a1JiaDNSTnJiLW5uSEhDdm5wcGN1bjU4enUxSjhOeGNYTUZGcjJ6bUtmbU5LMWZQb1JuUXFmZldKMS1ETXhqbGRkNmY5czBFUlpvTXN6V0xKdGRXbXBJVFBKSG1IclJHaXNxTVBpbkduNDB6M0FOakFMZV9pbmRLc2xVb0tXQzZnYzZKdHZLb1FpVFlrR1ZyTGNfNXF2UDFTT3k0ZzJ6QVhR?oc=5" target="_blank" rel="noopener">The Economic Times ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Daily Excelsior</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>India&#x27;s Retail Sector Projected to Grow 10% in 2027 via Quick Commerce, Smaller Cities, and AI</h3>
+    <p>India&#x27;s retail industry is eyeing a 10 percent expansion in 2027, according to a report by Daily Excelsior. The expected growth trajectory is primarily underpinned by rising demand in smaller cities, broader adoption of artificial intelligence, and the continuing expansion of quick commerce networks.</p><p>As retail infrastructure deepens beyond top metros, these operational and technological drivers are combining to unlock new consumption capacity and faster fulfillment options across regional markets.</p>
+    <div class="why"><b>Why it matters</b>Brands looking to outpace baseline growth should actively scale presence on quick commerce channels and strengthen distribution in non-metro markets. Performance marketers will also need to embed AI tools to optimize local targeting and inventory demand.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi1AFBVV95cUxNLTh3Njh3YWxYc2tMS2dtX2ZyRDdSMmw1aDBrMXZWd3pnQlBLaGdaV01MZWZzbTMtc2hQXzhSZVdFdldIWW1kZ2VVdllMYjM0RFNhNjZGaUtISVdVZWVSZm5TVGZWdlR0MmltbDlZM094dllQMjBCaWp6MkJfYThXdmM4YTRmN1FXZlFRTmZUZ1p5dGc5VlB5MVdnZVNTSmdqZDNFMW9lZE5WTkJJbndCWVNueUxRbnJJZFBXajB2Y3NXRUZ6c0pXZXlpODRzenZJOTZ5NtIB1AFBVV95cUxNLTh3Njh3YWxYc2tMS2dtX2ZyRDdSMmw1aDBrMXZWd3pnQlBLaGdaV01MZWZzbTMtc2hQXzhSZVdFdldIWW1kZ2VVdllMYjM0RFNhNjZGaUtISVdVZWVSZm5TVGZWdlR0MmltbDlZM094dllQMjBCaWp6MkJfYThXdmM4YTRmN1FXZlFRTmZUZ1p5dGc5VlB5MVdnZVNTSmdqZDNFMW9lZE5WTkJJbndCWVNueUxRbnJJZFBXajB2Y3NXRUZ6c0pXZXlpODRzenZJOTZ5Ng?oc=5" target="_blank" rel="noopener">Daily Excelsior ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#EC6FA0"><div class="type"><small>Storyboard18</small><b>Consumer behaviour &amp; trends</b></div></div>
+  <div class="body">
+    <h3>Spirits Brands Prioritize Real-World Experiences Over Pure Digital Discovery</h3>
+    <p>Spirits brands are increasingly shifting focus toward experiential initiatives to build deeper consumer connections rather than relying exclusively on digital discovery, reports Storyboard18.</p><p>Given the unique regulatory environment and limitations on traditional alcobev advertising in India, brands are turning to curated physical activations, events, and immersive experiences to drive engagement and affinity directly with consumers.</p>
+    <div class="why"><b>Why it matters</b>When online media pathways are restricted or saturated, offline experiential marketing becomes essential for building brand equity. Marketers should look at experiential activations as powerful anchors for brand storytelling that digital touchpoints can then amplify.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMizAFBVV95cUxPLS1RYTFhcThUU3RiUm56cDloZjdJdjRmM3hvR3otNG9qZE5JeVRGNFFfTi04ZmZPdTZCR0NqdXBPTTluWWNOYjN4VTJBX1NzRGYzd0xDS2xtc25nVkNwM19OejhIek42bmNKaFRHQjRMYWp5eUtOczB6VnkwWmxHbTJ2Q29aa3kyYUhpcUgtTXd1akppcXVZQnJTR1RwODE5VHRxMG10bElPcmNoRFd2STFyVDJudU5hMkl4QVNEY2ZTTVpCUHRXZk0xdUHSAcwBQVVfeXFMTy0tUWExYXE4VFN0YlJuenA5aGY3SXY0ZjN4b0d6LTRvamROSXlURjRRX04tOGZmT3U2QkdDanVwT005blljTmIzeFUyQV9Tc0RmM3dMQ0tsbXNuZ1ZDcDNfTno4SHpONm5jSmhUR0I0TGFqeXlLTnMwelZ5MFpsR20ydkNvWmt5MmFIaXFILU13dWpKaXF1WUJyU0dUcDgxOVR0cTBtdGxJT3JjaERXdkkxclQybnVOYTJJeEFTRGNmU01aQlB0V2ZNMXVB?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="global_economy" style="--c:#9C4F7E">
+  <h2><i>🌍</i>Global marketing &amp; economy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>ET Retail</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>Tight Liquidity and Inflation Expected to Cool Banking Credit Growth in H2 FY27</h3>
+    <p>Banking credit growth is expected to moderate during the second half of FY27, impacted primarily by tight liquidity conditions and persistent inflation concerns across the financial system.</p><p>The confluence of these economic factors is creating headwinds for sustained lending expansion. As financial institutions navigate liquidity constraints and inflation pressures, borrowing activity across commercial and retail sectors is anticipated to see a corresponding slowdown.</p>
+    <div class="why"><b>Why it matters</b>A slowdown in banking credit can directly curb consumer access to financing, dampening demand for big-ticket and discretionary purchases. Performance marketers should prepare for softer conversion rates and consider spotlighting accessible payment terms or value-driven messaging.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxQQWhMbFZZMWZjbmxzbDU3VHRvZU83aGtFY3FmdHZHaDVoOHpJM0V2dzdXNDNlU19VSUZlTGR6T3d5dzlhUnpBVDRXeUpIdXR1NHloTDVIbk5kblhIdFBYTEVQZkpxckQ1NmVXbkNGbkpRUEFPeEdsblNGbEZaMHAxa0ZSOW8xNVlVZ2xYUDAyMklzeG1CTEVFU194UkIzQ0ZqVUhfX1FlcHdmQ2I4aWFDWWF5ZGhuWWw0TnJjUzNEMkhaX1FhZllHQnVKUTZyV0d4dm5iUFFsOEt2NTA4TFRPSEV6blVLRmFQVWtxWGo4RzlHM2VCSGE4NFV30gH_AUFVX3lxTE9hQVk4TGYzYXRRWmN5ZWdkeTQ2Qml2QWc3emtGM3FHcnpiQkRBV0pyM0VlQWlNdUpNUUFMMTZLeW1wazZMMHBRZ3ZuYkxkTi1ZN3V3aVFuQjg2RmJVOXNlZm4zMVhlMFB2RUZpUlhYajU1OG40OWVSU1lRM2twSVV3bHA2MlU0bXVYcUc4dEhPVXhrd0w5WkhZMF8wWVRoSzFYbTJjMS1HaGpPNzlNd3JzU3hSYkNFRWhBc0NaLWZGVmpXVEZudDNiYnl2OVRONU8wVWVkT1RmdTFxYVhlM203dEhrS1J2VkRYZm1pQkhpeXQ5X3BvUWxlVm41T0R3cw?oc=5" target="_blank" rel="noopener">ET Retail ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>Reuters</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>China&#x27;s Lab-Grown Diamond Surge and Weak Demand Strain Global Industry</h3>
+    <p>The global diamond sector is experiencing significant pressure amid a combination of fading worldwide demand and a rapid boom in China&#x27;s lab-grown diamond manufacturing.</p><p>The rapid expansion of lab-grown alternatives from China has increased market supply while fundamentally altering pricing and consumer expectations. Paired with softer broader demand, traditional diamond jewelers and international supply chains are facing intensifying competitive and margin squeezes.</p>
+    <div class="why"><b>Why it matters</b>The surge in lab-grown gems shows how quickly product innovation and alternative supply can disrupt established luxury positioning. Marketers in heritage categories must sharpen their brand differentiation to justify premium pricing against lower-cost, indistinguishable substitutes.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPcC1WVnNjZjV0eEpJTUJfdkNqX3RaZnlWbF92ZjVzc1BCVFZra2drZkNKNklPaEt0LTZLb0RfdkxiZzRpVmZLS3pXc1d0Q2FSbXdIek5LQVlpRVBnVzE5dnNwX2Z1SjAzUksyd0wyc2IxbVAycVVLREFkeW9wbExiWFhPbUlyNFV1RjN5TlFDV1ZiYnZXbHNQQXppZHFDZ2J6dXJDRElOT0x0T2Nmd1ZabDZBdHN2VUo5ZHdHaEhDQnY5SzZGdjhj?oc=5" target="_blank" rel="noopener">Reuters ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#9C4F7E"><div class="type"><small>CEO Magazyn</small><b>Global marketing &amp; economy</b></div></div>
+  <div class="body">
+    <h3>Tokyo Inflation Climbs to 3.1% in December 2026</h3>
+    <p>Inflation in Tokyo reached 3.1% in December 2026, reflecting continuing upward pressure on consumer prices across Japan&#x27;s capital.</p><p>The latest figures highlight persistent price pressures in the regional economy, serving as a critical indicator for nationwide economic trends and cost-of-living adjustments toward the close of the year.</p>
+    <div class="why"><b>Why it matters</b>Rising metropolitan inflation erodes disposable income, often leading shoppers to reprioritize essential spending over lifestyle goods. Brands targeting urban consumers in inflationary markets need to emphasize clear value propositions to preserve basket size.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5iRmVUcm9TVFdvWTA0YzRRTU9jd0Y3NG5UTVlzVHAtTnZIa0I3X2hJbm5Sa3p4Q2RwNmlIMVRqVkpNSjFFbldobVFYR05jSE1INnh4QkwwVkVrbWNRdlgybUtB?oc=5" target="_blank" rel="noopener">CEO Magazyn ↗</a>
+  </div>
+</article></div>
+</section><section class="cat" data-cat="regulation" style="--c:#8E5A8A">
+  <h2><i>⚖️</i>Regulation &amp; policy</h2>
+  <article class="story featured">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Livemint</small><b>Regulation &amp; policy</b></div></div>
+  <div class="body">
+    <h3>India Imposes New E-Commerce Rules Starting January 1, 2027</h3>
+    <p>Beginning January 1, 2027, online platforms in India will face significantly tighter checks regarding misleading advertisements and discounting practices under new e-commerce regulations.</p><p>The updated guidelines are designed to increase transparency across digital marketplaces and protect consumers from deceptive marketing tactics and problematic pricing strategies.</p><p>E-commerce operators and online sellers will need to overhaul their compliance frameworks and promotional calendars ahead of the 2027 enforcement date to align with the stricter standards.</p>
+    <div class="why"><b>Why it matters</b>Marketers must prepare for stricter scrutiny of online promotions and discounting strategies. Brands need to ensure all digital advertising and pricing claims are fully compliant well before the 2027 deadline.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMi_gFBVV95cUxOZ2RTcENBaWxGZ3Qxb0UyUm13QXNkV2NRLWM0clBaRnE3eFY4SnA1dzA5OU9YZ3d1dDJaamdtZ1RGMlpvdllUTUVLcU9hcENyQVMyZ2VKSm0yY0l3dVFpSmFFLWhIRW8tYnhMbmZDVVd0d3Q4S24zbVpuVXdaTzd0ZF9iMEFpNm5YbG5zTXBLNkZEMjB0bDZTXzVJZXlJR1l3aGJ1Y1NHVGFrSmdBbENobkR3bllTQnJlZGpOeDdHNng2ZTlpVlZuRmdpb21iejFjUDF1VjkzVTF0OUd1bkpmYTByVHp3Vmx5dnJJTHJQckhhR3VaODF0RFl6eHpKQdIBgwJBVV95cUxNQ1A0ajlsSzJ6eEZqb2hCeklObkRvVXlzN3l0Y2h3QkRaVmc3d1ZHajRlQmtoUzd0QnVhMDlLOGZpck1STkM3c3JYX05DT01PcUR1WktRUWVoMTFfeW5xMEgzY3N6NURibFlNcmxLUWQwVGxObjgyODRyZE9sMUhxOUdCX3NCNDJicGdBNGRqYzBZLXhwbjR6MS13RkRHUC1GbEQ1MHVuR2pkc3NwdWZZMVRMbmxpMUhUTll1SmYxYXhscFNKRnczQU9nZEZzRzVoZ2NZS1VTd2hVRTdlUWRkbTlfeE51ZXROVkQ2ajVaT3VhZUFMMHBrRWZEYm1HMEY3N1Jv?oc=5" target="_blank" rel="noopener">Livemint ↗</a>
+  </div>
+</article>
+  <div class="grid"><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>BusinessLine</small><b>IDfy</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=idfy.com&amp;sz=256" alt="IDfy" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>IDfy</em></div></div>
+  <div class="body">
+    <h3>IDfy COO Notes DPDP Act Real Impact Will Begin After May 2027</h3>
+    <p>According to IDfy&#x27;s Chief Operating Officer, the true test and implementation game for India&#x27;s Digital Personal Data Protection (DPDP) Act will begin following May 2027.</p><p>This perspective highlights the extended timeline businesses have to fully adjust their data collection, storage, and processing infrastructure to meet the stringent privacy mandates.</p><p>Organizations are currently using the lead-up period to understand the regulatory nuances and build compliant data ecosystems before enforcement fully matures.</p>
+    <div class="why"><b>Why it matters</b>Performance and brand marketers must audit their consumer data pipelines and consent mechanisms now. The post-May 2027 landscape will demand rigorous adherence to privacy laws for all customer acquisition efforts.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMivAFBVV95cUxPM01fbVNYN3VKMElfREQ5d1BQMWFOTzd0eDdqUG9sRDNVWnk4ODBHc1pzTzFISDNyZ0hVZWhjSDlwZzRaRlZGcHpDbF9QeDlqZnRjb0J6RkhyczhQWkYzVjFoQTVrTEJTSE56VVZtT1ZqSTNDRlJYRnpNcm5wME1tX3dsQkhKOVpBbktmemhzR29DRTlkQnZndUtRd3ZwQW91TUxVaURVMWlDMGhJN3RXX0kyRnVFUnV5TmdUMNIBwwFBVV95cUxNaU5JNGJEQ3pYWW5mNUFON3JaNkpfTzI3YTU2aldZYzZjak9fQ2NTWTFjdlZab0dnc2RzTkQ3SFlCU0ZaWXRxZ2N1XzZMbWlzZF85UVJTZVVwOWJmN0N1V3o5RE5WWlVBNzZTajZhZ1g3b0lDY21VUFZ5NjA3SG5BTTU4WWR2bHBHclZDV3B3U1JQcjk5dEhtdnRsZEhSYnBOMUxlM21OY3M3R2dDV01xNC1CNXFqT3MwOS05VlpGaHRPSjA?oc=5" target="_blank" rel="noopener">BusinessLine ↗</a>
+  </div>
+</article><article class="story">
+  <div class="media" style="--c:#8E5A8A"><div class="type"><small>Storyboard18</small><b>Meta</b></div><div class="logo"><div class="tile"><img src="https://www.google.com/s2/favicons?domain=meta.com&amp;sz=256" alt="Meta" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.logo').remove()"></div><em>Meta</em></div></div>
+  <div class="body">
+    <h3>Meta to Meet Ministry Officials Next Week Regarding Online Safety</h3>
+    <p>Tech giant Meta is scheduled to meet with government officials next week to discuss online safety issues, according to MeitY Secretary S. Krishnan.</p><p>The upcoming discussions will focus on platform accountability and safety measures implemented by Meta across its social media ecosystem in India.</p><p>Further policy directions or compliance expectations from the Ministry of Electronics and Information Technology are expected to emerge following the high-level meeting.</p>
+    <div class="why"><b>Why it matters</b>Brands advertising on social platforms should monitor these regulatory discussions closely as they may lead to tighter content moderation and safety policies. Such shifts directly impact brand safety and ad placement environments.</div>
+    <a class="src" href="https://news.google.com/rss/articles/CBMitAFBVV95cUxQMUNRR00wUWdyRGFKZVNaRld5US00N2lZcU9uUzRvb3Y0ZTI2bkh1N3RCRW1XT3lxRGQ0c0ViaHp0Ymsxb3BtMkJMdTBWWlQwVUk1dTctcVVEbG9iaDAtZGs0SkpVTnBkOWhZUVo5NWtoNFJHZThuQTVlOTFsQjU4U3hMUGZUOGktWWZIU3lmVDBFTEViTEVuSWx1VWFzZzZMRmRKUmxrcTJoRE5ZOUFQMEltU3nSAbQBQVVfeXFMUDFDUUdNMFFnckRhSmVTWkZXeVEtNDdpWXFPblM0b292NGUyNm5IdTd0QkVtV095cURkNHNFYmh6dGJrMW9wbTJCTHUwVlpUMFVJNXU3LXFVRGxvYmgwLWRrNEpKVU5wZDloWVFaOTVraDRSR2U4bkE1ZTkxbEI1OFN4TFBmVDhpLVlmSFN5ZlQwRUxFYkxFbklsdVVhc2c2TEZkSlJsa3EyaEROWTlBUDBJbVN5?oc=5" target="_blank" rel="noopener">Storyboard18 ↗</a>
+  </div>
+</article></div>
+</section></main>
+
+  <section class="archive">
+    <h2>Past briefings</h2>
+    <div class="days"><a href="2026-12-26.html">Today</a><a href="2026-12-25.html">Fri, 25 Dec</a><a href="2026-12-23.html">Wed, 23 Dec</a><a href="2026-12-22.html">Tue, 22 Dec</a><a href="2026-12-21.html">Mon, 21 Dec</a><a href="2026-12-20.html">Sun, 20 Dec</a><a href="2026-12-19.html">Sat, 19 Dec</a><a href="2026-12-18.html">Fri, 18 Dec</a><a href="2026-12-17.html">Thu, 17 Dec</a><a href="2026-12-16.html">Wed, 16 Dec</a><a href="2026-12-14.html">Mon, 14 Dec</a><a href="2026-12-13.html">Sun, 13 Dec</a><a href="2026-12-12.html">Sat, 12 Dec</a><a href="2026-12-10.html">Thu, 10 Dec</a><a href="2026-12-09.html">Wed, 09 Dec</a><a href="2026-12-06.html">Sun, 06 Dec</a><a href="2026-12-05.html">Sat, 05 Dec</a><a href="2026-12-04.html">Fri, 04 Dec</a><a href="2026-12-03.html">Thu, 03 Dec</a><a href="2026-12-01.html">Tue, 01 Dec</a><a href="2026-11-30.html">Mon, 30 Nov</a></div>
+  </section>
+  <footer>Updated 26 Dec 2026, 11:56 AM IST · Articles are AI-written summaries; open the source before quoting. 🌸</footer>
+</div>
+<script>
+document.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('on')});
+    c.classList.add('on');
+    var k=c.dataset.cat;
+    document.querySelectorAll('.cat').forEach(function(s){s.style.display=(k==='all'||s.dataset.cat===k)?'':'none'});
+    window.scrollTo({top:document.querySelector('nav').offsetTop,behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
